@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28 15:50:52 KST",
+  "updated": "2026-11-29 04:40:26 KST",
   "hot_issues": [],
   "players": [
     {
@@ -7,42 +7,36 @@
       "team": "FC Schalke 04",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "VfB Stuttgart",
-        "venue": "home",
-        "date": "11.22",
-        "team_score": 0,
-        "opponent_score": 0,
-        "result": "D",
-        "player_status": "PLAYED",
-        "minutes": 66,
-        "goals": 0,
-        "assists": 0,
-        "rating": 7.1
-      },
-      "next": {
-        "event": "Bundesliga",
         "opponent": "SC Paderborn 07",
         "venue": "away",
         "date": "11.28",
-        "time_kst": "23:30"
-      }
+        "team_score": 1,
+        "opponent_score": 8,
+        "result": "L",
+        "player_status": "PLAYED",
+        "minutes": 21,
+        "goals": 0,
+        "assists": 0,
+        "rating": 6.5
+      },
+      "next": null
     },
     {
       "player": "이재성",
       "team": "1. FSV Mainz 05",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "FC Augsburg",
-        "venue": "away",
-        "date": "11.22",
-        "team_score": 1,
-        "opponent_score": 3,
-        "result": "L",
-        "player_status": "DNP",
-        "minutes": 0,
+        "opponent": "1. FC Union Berlin",
+        "venue": "home",
+        "date": "11.28",
+        "team_score": 2,
+        "opponent_score": 1,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 11,
         "goals": 0,
         "assists": 0,
-        "rating": null
+        "rating": 6.6
       },
       "next": null
     },
@@ -70,25 +64,19 @@
       "team": "Stoke City",
       "recent": {
         "event": "Championship",
-        "opponent": "Millwall",
-        "venue": "home",
-        "date": "11.26",
-        "team_score": 2,
-        "opponent_score": 1,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 86,
-        "goals": 0,
-        "assists": 0,
-        "rating": 6
-      },
-      "next": {
-        "event": "Championship",
         "opponent": "West Ham United",
         "venue": "away",
         "date": "11.29",
-        "time_kst": "00:00"
-      }
+        "team_score": 0,
+        "opponent_score": 1,
+        "result": "L",
+        "player_status": "PLAYED",
+        "minutes": 76,
+        "goals": 0,
+        "assists": 0,
+        "rating": 6.6
+      },
+      "next": null
     },
     {
       "player": "오현규",
@@ -114,17 +102,17 @@
       "team": "Birmingham City",
       "recent": {
         "event": "Championship",
-        "opponent": "Burnley",
-        "venue": "away",
-        "date": "11.26",
+        "opponent": "Bolton Wanderers",
+        "venue": "home",
+        "date": "11.29",
         "team_score": 2,
-        "opponent_score": 0,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 15,
+        "opponent_score": 4,
+        "result": "L",
+        "player_status": "DNP",
+        "minutes": 0,
         "goals": 0,
         "assists": 0,
-        "rating": 6.7
+        "rating": null
       },
       "next": null
     },
