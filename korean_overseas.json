@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29 15:13:15 KST",
+  "updated": "2026-11-30 05:04:30 KST",
   "hot_issues": [],
   "players": [
     {
@@ -57,7 +57,13 @@
         "assists": 0,
         "rating": 6.7
       },
-      "next": null
+      "next": {
+        "event": "Liga Portugal Betclic",
+        "opponent": "Sporting CP",
+        "venue": "home",
+        "date": "11.30",
+        "time_kst": "05:30"
+      }
     },
     {
       "player": "배준호",
@@ -127,64 +133,52 @@
       "team": "Swansea City",
       "recent": {
         "event": "Championship",
-        "opponent": "Middlesbrough",
-        "venue": "away",
-        "date": "11.25",
-        "team_score": 1,
-        "opponent_score": 2,
-        "result": "L",
-        "player_status": "PLAYED",
-        "minutes": 61,
-        "goals": 0,
-        "assists": 0,
-        "rating": 6.8
-      },
-      "next": {
-        "event": "Championship",
         "opponent": "Cardiff City",
         "venue": "home",
         "date": "11.29",
-        "time_kst": "21:00"
-      }
+        "team_score": 3,
+        "opponent_score": 0,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 76,
+        "goals": 0,
+        "assists": 0,
+        "rating": 6.9
+      },
+      "next": null
     },
     {
       "player": "조규성",
       "team": "FC Midtjylland",
       "recent": {
-        "event": "UEFA Conference League",
-        "opponent": "Pafos FC",
-        "venue": "away",
-        "date": "11.27",
-        "team_score": 2,
-        "opponent_score": 0,
-        "result": "W",
-        "player_status": "DNP",
-        "minutes": 0,
-        "goals": 0,
-        "assists": 0,
-        "rating": null
-      },
-      "next": {
         "event": "Danish Superliga",
         "opponent": "FC København",
         "venue": "away",
         "date": "11.30",
-        "time_kst": "00:00"
-      }
+        "team_score": 0,
+        "opponent_score": 0,
+        "result": "D",
+        "player_status": "PLAYED",
+        "minutes": 45,
+        "goals": 0,
+        "assists": 0,
+        "rating": 6.5
+      },
+      "next": null
     },
     {
       "player": "설영우",
       "team": "FC Augsburg",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "1. FSV Mainz 05",
-        "venue": "home",
-        "date": "11.22",
-        "team_score": 3,
-        "opponent_score": 1,
+        "opponent": "TSG Hoffenheim",
+        "venue": "away",
+        "date": "11.30",
+        "team_score": 4,
+        "opponent_score": 0,
         "result": "W",
         "player_status": "PLAYED",
-        "minutes": 17,
+        "minutes": 8,
         "goals": 0,
         "assists": 0,
         "rating": 6.8

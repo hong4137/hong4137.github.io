@@ -1,53 +1,47 @@
 {
-  "updated": "2026-11-29 15:13:15 KST",
+  "updated": "2026-11-30 05:04:30 KST",
   "epl": {
     "matchday": 12,
-    "selected_round": 12,
-    "display_matchday": "R12",
+    "selected_round": 13,
+    "display_matchday": "R13",
     "leader": "Arsenal",
     "top4": [
       "Arsenal",
-      "Brighton & Hove Albion",
       "Manchester City",
+      "Brighton & Hove Albion",
       "Liverpool"
     ],
     "matches": [
       {
-        "match_id": 560654,
-        "home": "Arsenal",
-        "away": "Manchester City",
-        "kst_time": "11.30 01:30 (KST)",
-        "uk_time": "Sunday 16:30 (UK)",
+        "match_id": 560667,
+        "home": "Brentford",
+        "away": "Arsenal",
+        "kst_time": "12.03 05:15 (KST)",
+        "uk_time": "Wednesday 20:15 (UK)",
         "local": "",
         "rules": [
-          "Big Match",
-          "Top Tier",
-          "Prime Time",
           "Leader"
         ],
-        "rule_str": "Big Match, Top Tier, Prime Time, Leader",
-        "matchday": 12,
-        "status": "TIMED",
+        "rule_str": "Leader",
+        "matchday": 13,
+        "status": "SCHEDULED",
         "score": "-"
       }
     ],
     "selected_matches": [
       {
-        "match_id": 560654,
-        "home": "Arsenal",
-        "away": "Manchester City",
-        "kst_time": "11.30 01:30 (KST)",
-        "uk_time": "Sunday 16:30 (UK)",
+        "match_id": 560667,
+        "home": "Brentford",
+        "away": "Arsenal",
+        "kst_time": "12.03 05:15 (KST)",
+        "uk_time": "Wednesday 20:15 (UK)",
         "local": "",
         "rules": [
-          "Big Match",
-          "Top Tier",
-          "Prime Time",
           "Leader"
         ],
-        "rule_str": "Big Match, Top Tier, Prime Time, Leader",
-        "matchday": 12,
-        "status": "TIMED",
+        "rule_str": "Leader",
+        "matchday": 13,
+        "status": "SCHEDULED",
         "score": "-"
       }
     ]
@@ -62,15 +56,6 @@
     },
     "schedule": [
       {
-        "opp": "Clippers",
-        "date": "11.30",
-        "kst_time": "10:30",
-        "local_time": "5:30 PM PT",
-        "location": "home",
-        "venue": "Chase Center",
-        "channel": ""
-      },
-      {
         "opp": "Jazz",
         "date": "12.02",
         "kst_time": "12:00",
@@ -78,56 +63,65 @@
         "location": "home",
         "venue": "Chase Center",
         "channel": ""
+      },
+      {
+        "opp": "Pelicans",
+        "date": "12.08",
+        "kst_time": "10:00",
+        "local_time": "5:00 PM PT",
+        "location": "away",
+        "venue": "@ New Orleans",
+        "channel": ""
       }
     ]
   },
   "f1": {
     "next_race": {
-      "round": 23,
-      "name": "Qatar Grand Prix",
-      "circuit": "Lusail International Circuit",
-      "country": "Qatar",
-      "date": "Nov 27-29",
-      "date_from": "2026-11-27",
-      "date_to": "2026-11-29",
-      "status": "This Week",
+      "round": 24,
+      "name": "Abu Dhabi Grand Prix",
+      "circuit": "Yas Marina Circuit",
+      "country": "UAE",
+      "date": "Dec 04-06",
+      "date_from": "2026-12-04",
+      "date_to": "2026-12-06",
+      "status": "Next GP",
       "sprint": false
     },
     "schedule": [
       {
         "name": "FP1",
-        "date": "11.27",
+        "date": "12.04",
         "day_local": "Fri",
-        "kst_time": "22:30",
-        "local_time": "16:30"
+        "kst_time": "18:30",
+        "local_time": "13:30"
       },
       {
         "name": "FP2",
-        "date": "11.28",
+        "date": "12.04",
         "day_local": "Fri",
-        "kst_time": "02:00",
-        "local_time": "20:00"
+        "kst_time": "22:00",
+        "local_time": "17:00"
       },
       {
         "name": "FP3",
-        "date": "11.28",
+        "date": "12.05",
         "day_local": "Sat",
-        "kst_time": "23:30",
-        "local_time": "17:30"
+        "kst_time": "19:30",
+        "local_time": "14:30"
       },
       {
         "name": "Qualifying",
-        "date": "11.29",
+        "date": "12.05",
         "day_local": "Sat",
-        "kst_time": "03:00",
-        "local_time": "21:00"
+        "kst_time": "23:00",
+        "local_time": "18:00"
       },
       {
         "name": "Race",
-        "date": "11.30",
+        "date": "12.06",
         "day_local": "Sun",
-        "kst_time": "01:00",
-        "local_time": "19:00"
+        "kst_time": "22:00",
+        "local_time": "17:00"
       }
     ],
     "standings": [
@@ -135,55 +129,55 @@
         "pos": 1,
         "driver": "Kimi Antonelli",
         "team": "Mercedes",
-        "points": 402
+        "points": 427
       },
       {
         "pos": 2,
         "driver": "Max Verstappen",
         "team": "Red Bull",
-        "points": 304
+        "points": 316
       },
       {
         "pos": 3,
-        "driver": "Lewis Hamilton",
-        "team": "Ferrari",
-        "points": 267
+        "driver": "George Russell",
+        "team": "Mercedes",
+        "points": 282
       },
       {
         "pos": 4,
-        "driver": "George Russell",
-        "team": "Mercedes",
-        "points": 264
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari",
+        "points": 275
       },
       {
         "pos": 5,
         "driver": "Lando Norris",
         "team": "McLaren",
-        "points": 264
+        "points": 274
       },
       {
         "pos": 6,
         "driver": "Charles Leclerc",
         "team": "Ferrari",
-        "points": 250
+        "points": 256
       },
       {
         "pos": 7,
         "driver": "Oscar Piastri",
         "team": "McLaren",
-        "points": 167
+        "points": 182
       },
       {
         "pos": 8,
         "driver": "Isack Hadjar",
         "team": "Racing Bulls",
-        "points": 122
+        "points": 126
       },
       {
         "pos": 9,
         "driver": "Liam Lawson",
         "team": "Red Bull",
-        "points": 89
+        "points": 91
       },
       {
         "pos": 10,
@@ -192,7 +186,7 @@
         "points": 52
       }
     ],
-    "schedule_searched_at": "2026-11-22",
+    "schedule_searched_at": "2026-11-30",
     "schedule_source": "web"
   },
   "web_search_log": {},
@@ -250,7 +244,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-11-29 15:13:15 (KST)",
+      "🚀 [Start] 2026-11-30 05:04:30 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -258,7 +252,7 @@
       "   - AI Parse: Claude claude-haiku-5-5 ✅",
       "\n⚽ [Step 1/5] Premier League 순위...",
       "   ✅ 1위: Arsenal",
-      "   ✅ Top 4: Arsenal, Brighton & Hove Albion, Manchester City, Liverpool",
+      "   ✅ Top 4: Arsenal, Manchester City, Brighton & Hove Albion, Liverpool",
       "   ✅ 현재 라운드: R12",
       "\n⚽ [Step 2/5] Premier League 경기 선정 (v2.4)...",
       "   [티어 우선순위]",
@@ -270,44 +264,45 @@
       "   T6. Leader: 1위 팀 포함",
       "   [최대 선정: 3경기]",
       "   📋 전체: 30경기 (라운드: [12, 13, 14])",
-      "   🎯 선정 대상: R12 (10경기)",
-      "   📊 상태별: {'FINISHED': 4, 'TIMED': 6}",
+      "   🎯 선정 대상: R13 (10경기)",
+      "   📊 상태별: {'TIMED': 10}",
+      "   🔄 라운드 변경: R12 → R13 (새로 선정)",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   📌 기존 선정 유지 (R12)",
-      "      ⏳ Arsenal vs Manchester City [TIMED] -",
-      "   ✅ 기존 선정 유지: 1경기 (R12)",
+      "   🏆 R13에서 1경기 선정:",
+      "      • [T6] Brentford vs Arsenal [Leader] 12.03 05:15 (KST)",
+      "   ✅ 새로 선정됨: 1경기 (R13)",
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   ✅ 전적: 46-54 | 순위: -",
       "   ✅ 최근 경기: vs Trail Blazers L (94-116)",
       "   ✅ 다음 일정: 2경기",
-      "      🏠 11.30 vs Clippers | 10:30 KST | Chase Center",
       "      🏠 12.02 vs Jazz | 12:00 KST | Chase Center",
+      "      ✈️ 12.08 vs Pelicans | 10:00 KST | @ New Orleans",
       "\n🏎️ [Step 4/5] F1 (v2.5: 순위 + 세부 스케줄)...",
       "   [F1] 세부 스케줄 조회...",
-      "   ♻️ 같은 GP 의 웹 검색 시간표 재사용: 5세션",
+      "      🔎 Claude 웹 검색 1회 (usage: ServerToolUsage(web_fetch_requests=0, web_search_requests=1))",
       "   ✅ 검색 기반 스케줄: 5세션",
       "   [F1] 드라이버 순위 조회...",
       "      ✅ 순위 직접 파싱 성공 (www.formula1.com): 22명",
       "   ✅ 순위: 10명",
-      "      1. Kimi Antonelli (Mercedes) 402pts",
-      "      2. Max Verstappen (Red Bull) 304pts",
-      "      3. Lewis Hamilton (Ferrari) 267pts",
-      "      4. George Russell (Mercedes) 264pts",
-      "      5. Lando Norris (McLaren) 264pts",
-      "   ✅ Qatar Grand Prix | Lusail International Circuit | Nov 27-29 [This Week]",
-      "      📅 11.27 22:30 KST | FP1",
-      "      📅 11.28 02:00 KST | FP2",
-      "      📅 11.28 23:30 KST | FP3",
-      "      📅 11.29 03:00 KST | Qualifying",
-      "      📅 11.30 01:00 KST | Race",
+      "      1. Kimi Antonelli (Mercedes) 427pts",
+      "      2. Max Verstappen (Red Bull) 316pts",
+      "      3. George Russell (Mercedes) 282pts",
+      "      4. Lewis Hamilton (Ferrari) 275pts",
+      "      5. Lando Norris (McLaren) 274pts",
+      "   ✅ Abu Dhabi Grand Prix | Yas Marina Circuit | Dec 04-06 [Next GP]",
+      "      📅 12.04 18:30 KST | FP1",
+      "      📅 12.04 22:00 KST | FP2",
+      "      📅 12.05 19:30 KST | FP3",
+      "      📅 12.05 23:00 KST | Qualifying",
+      "      📅 12.06 22:00 KST | Race",
       "   ✅ 순위: 10명 로드",
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
       "   ✅ 이강인 (ATM): vs FC Barcelona | 12.03 05:30 KST",
       "   ✅ 김민재 (Bayern): vs SC Paderborn 07 | 12.05 04:30 KST",
       "   ⚠️ 손흥민 검색 결과가 과거 날짜(11.29) → 폐기",
-      "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 11.29) → 폴백으로 대체",
+      "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
       "\n🎾 [Step 5/5] Tennis (Alcaraz) - v6 (Sofascore)...",
       "   ✅ Web App 응답:",
