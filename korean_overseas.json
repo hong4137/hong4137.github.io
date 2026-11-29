@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29 04:40:26 KST",
+  "updated": "2026-11-29 15:13:15 KST",
   "hot_issues": [],
   "players": [
     {
@@ -33,7 +33,7 @@
         "opponent_score": 1,
         "result": "W",
         "player_status": "PLAYED",
-        "minutes": 11,
+        "minutes": 12,
         "goals": 0,
         "assists": 0,
         "rating": 6.6
@@ -76,7 +76,13 @@
         "assists": 0,
         "rating": 6.6
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "Queens Park Rangers",
+        "venue": "home",
+        "date": "12.06",
+        "time_kst": "00:00"
+      }
     },
     {
       "player": "오현규",
