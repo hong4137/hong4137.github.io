@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30 15:53:51 KST",
+  "updated": "2026-12-01 10:22:10 KST",
   "hot_issues": [],
   "players": [
     {
@@ -88,18 +88,18 @@
       "player": "오현규",
       "team": "Beşiktaş JK",
       "recent": {
-        "event": "UEFA Europa League",
-        "opponent": "Hapoel Be'er Sheva",
+        "event": "Trendyol Süper Lig",
+        "opponent": "Galatasaray",
         "venue": "home",
-        "date": "11.27",
-        "team_score": 2,
+        "date": "12.01",
+        "team_score": 1,
         "opponent_score": 1,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 59,
+        "result": "D",
+        "player_status": "DNP",
+        "minutes": 0,
         "goals": 0,
         "assists": 0,
-        "rating": 5.8
+        "rating": null
       },
       "next": null
     },
@@ -164,7 +164,13 @@
         "assists": 0,
         "rating": 6.5
       },
-      "next": null
+      "next": {
+        "event": "Danish Superliga",
+        "opponent": "Silkeborg IF",
+        "venue": "home",
+        "date": "12.06",
+        "time_kst": "22:00"
+      }
     },
     {
       "player": "설영우",
