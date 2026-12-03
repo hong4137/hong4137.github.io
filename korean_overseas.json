@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 10:33:27 KST",
+  "updated": "2026-12-03 15:31:52 KST",
   "hot_issues": [],
   "players": [
     {
@@ -151,18 +151,18 @@
       "player": "조규성",
       "team": "FC Midtjylland",
       "recent": {
-        "event": "Danish Superliga",
+        "event": "Betano Pokalen",
         "opponent": "FC København",
         "venue": "away",
-        "date": "11.30",
-        "team_score": 0,
+        "date": "12.03",
+        "team_score": 2,
         "opponent_score": 0,
-        "result": "D",
-        "player_status": "PLAYED",
-        "minutes": 45,
+        "result": "W",
+        "player_status": "DNP",
+        "minutes": 0,
         "goals": 0,
         "assists": 0,
-        "rating": 6.5
+        "rating": null
       },
       "next": {
         "event": "Danish Superliga",
@@ -176,26 +176,20 @@
       "player": "설영우",
       "team": "FC Augsburg",
       "recent": {
-        "event": "Bundesliga",
-        "opponent": "TSG Hoffenheim",
-        "venue": "away",
-        "date": "11.30",
-        "team_score": 4,
-        "opponent_score": 0,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 8,
-        "goals": 0,
-        "assists": 0,
-        "rating": 6.8
-      },
-      "next": {
         "event": "DFB Pokal",
         "opponent": "VfL Bochum 1848",
         "venue": "away",
         "date": "12.03",
-        "time_kst": "04:45"
-      }
+        "team_score": 2,
+        "opponent_score": 1,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 89,
+        "goals": 0,
+        "assists": 0,
+        "rating": 7
+      },
+      "next": null
     }
   ]
 }
