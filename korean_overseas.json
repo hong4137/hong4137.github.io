@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05 05:28:08 KST",
+  "updated": "2026-12-05 15:37:59 KST",
   "hot_issues": [],
   "players": [
     {
@@ -38,7 +38,13 @@
         "assists": 0,
         "rating": 6.6
       },
-      "next": null
+      "next": {
+        "event": "Bundesliga",
+        "opponent": "RB Leipzig",
+        "venue": "away",
+        "date": "12.05",
+        "time_kst": "23:30"
+      }
     },
     {
       "player": "황인범",
