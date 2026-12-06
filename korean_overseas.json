@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06 05:00:41 KST",
+  "updated": "2026-12-06 15:24:24 KST",
   "hot_issues": [
     {
       "headline": "엄지성 2골 (Swansea City 4-2 승) · 12.05",
@@ -58,13 +58,13 @@
         "venue": "away",
         "date": "12.06",
         "team_score": 2,
-        "opponent_score": 1,
-        "result": "W",
+        "opponent_score": 2,
+        "result": "D",
         "player_status": "PLAYED",
-        "minutes": 35,
+        "minutes": 29,
         "goals": 0,
         "assists": 0,
-        "rating": 6.6
+        "rating": 6.7
       },
       "next": null
     },
@@ -142,7 +142,13 @@
         "assists": 0,
         "rating": 9.8
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "Bolton Wanderers",
+        "venue": "home",
+        "date": "12.09",
+        "time_kst": "04:45"
+      }
     },
     {
       "player": "조규성",

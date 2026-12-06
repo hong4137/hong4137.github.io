@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06 05:00:41 KST",
+  "updated": "2026-12-06 15:24:24 KST",
   "epl": {
     "matchday": 14,
     "selected_round": 14,
@@ -26,7 +26,7 @@
         "rule_str": "Big Match, Early KO",
         "matchday": 14,
         "status": "FINISHED",
-        "score": "N/A"
+        "score": "3-0"
       },
       {
         "match_id": 560672,
@@ -61,7 +61,7 @@
         "rule_str": "Big Match, Early KO",
         "matchday": 14,
         "status": "FINISHED",
-        "score": "N/A"
+        "score": "3-0"
       },
       {
         "match_id": 560672,
@@ -282,7 +282,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-06 05:00:41 (KST)",
+      "🚀 [Start] 2026-12-06 15:24:24 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -303,14 +303,11 @@
       "   [최대 선정: 3경기]",
       "   📋 전체: 19경기 (라운드: [14, 15])",
       "   🎯 선정 대상: R14 (10경기)",
-      "   📊 상태별: {'TIMED': 10}",
-      "      ⏰ 강제 FINISHED: Chelsea vs Liverpool",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   📊 상태별: {'FINISHED': 7, 'TIMED': 3}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   📌 기존 선정 유지 (R14)",
-      "      ✅ Chelsea vs Liverpool [FINISHED] N/A",
+      "      ✅ Chelsea vs Liverpool [FINISHED] 3-0",
       "      ⏳ Tottenham vs Arsenal [TIMED] -",
       "   ✅ 기존 선정 유지: 2경기 (R14)",
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
@@ -342,7 +339,7 @@
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
       "   ✅ 이강인 (ATM): vs Real Betis Balompié | 12.07 05:00 KST",
       "   ✅ 김민재 (Bayern): vs SK Slavia Praha | 12.09 05:00 KST",
-      "      🔎 Claude 웹 검색 2회 (usage: ServerToolUsage(web_fetch_requests=0, web_search_requests=2))",
+      "      ⏭️ 'kr_next:LAFC' 웹 검색은 오늘 이미 함 (하루 1회) → 저장된 값 사용",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
       "\n🎾 [Step 5/5] Tennis (Alcaraz) - v6 (Sofascore)...",
