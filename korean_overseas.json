@@ -1,6 +1,10 @@
 {
-  "updated": "2026-12-06 15:24:24 KST",
+  "updated": "2026-12-07 04:59:51 KST",
   "hot_issues": [
+    {
+      "headline": "오현규 2골 1도움 (Beşiktaş JK 6-2 승) · 12.06",
+      "detail": "Trendyol Süper Lig vs Samsunspor | 45분 출전 | 평점 9.3"
+    },
     {
       "headline": "엄지성 2골 (Swansea City 4-2 승) · 12.05",
       "detail": "Championship vs Bristol City | 89분 출전 | 평점 9.8"
@@ -8,6 +12,10 @@
     {
       "headline": "이재성 1골 (1. FSV Mainz 05 3-1 승) · 12.05",
       "detail": "Bundesliga vs RB Leipzig | 11분 출전 | 평점 7.9"
+    },
+    {
+      "headline": "조규성 1도움 (FC Midtjylland 3-1 승) · 12.06",
+      "detail": "Danish Superliga vs Silkeborg IF | 65분 출전 | 평점 6.8"
     }
   ],
   "players": [
@@ -16,17 +24,17 @@
       "team": "FC Schalke 04",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "SC Paderborn 07",
-        "venue": "away",
-        "date": "11.28",
-        "team_score": 1,
-        "opponent_score": 8,
+        "opponent": "Borussia Dortmund",
+        "venue": "home",
+        "date": "12.06",
+        "team_score": 0,
+        "opponent_score": 1,
         "result": "L",
         "player_status": "PLAYED",
-        "minutes": 21,
+        "minutes": 45,
         "goals": 0,
         "assists": 0,
-        "rating": 6.5
+        "rating": 7.3
       },
       "next": null
     },
@@ -92,17 +100,17 @@
       "team": "Beşiktaş JK",
       "recent": {
         "event": "Trendyol Süper Lig",
-        "opponent": "Galatasaray",
+        "opponent": "Samsunspor",
         "venue": "home",
-        "date": "12.01",
-        "team_score": 1,
-        "opponent_score": 1,
-        "result": "D",
-        "player_status": "DNP",
-        "minutes": 0,
-        "goals": 0,
-        "assists": 0,
-        "rating": null
+        "date": "12.06",
+        "team_score": 6,
+        "opponent_score": 2,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 45,
+        "goals": 2,
+        "assists": 1,
+        "rating": 9.3
       },
       "next": null
     },
@@ -154,26 +162,20 @@
       "player": "조규성",
       "team": "FC Midtjylland",
       "recent": {
-        "event": "Betano Pokalen",
-        "opponent": "FC København",
-        "venue": "away",
-        "date": "12.03",
-        "team_score": 2,
-        "opponent_score": 0,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 36,
-        "goals": 0,
-        "assists": 0,
-        "rating": 6.5
-      },
-      "next": {
         "event": "Danish Superliga",
         "opponent": "Silkeborg IF",
         "venue": "home",
         "date": "12.06",
-        "time_kst": "22:00"
-      }
+        "team_score": 3,
+        "opponent_score": 1,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 65,
+        "goals": 0,
+        "assists": 1,
+        "rating": 6.8
+      },
+      "next": null
     },
     {
       "player": "설영우",
