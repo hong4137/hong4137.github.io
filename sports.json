@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 04:59:51 KST",
+  "updated": "2026-12-07 15:53:34 KST",
   "epl": {
     "matchday": 14,
     "selected_round": 15,
@@ -24,7 +24,7 @@
         ],
         "rule_str": "Big Match",
         "matchday": 15,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       },
       {
@@ -39,7 +39,7 @@
         ],
         "rule_str": "Prime Time",
         "matchday": 15,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       },
       {
@@ -54,7 +54,7 @@
         ],
         "rule_str": "Leader",
         "matchday": 15,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       }
     ],
@@ -71,7 +71,7 @@
         ],
         "rule_str": "Big Match",
         "matchday": 15,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       },
       {
@@ -86,7 +86,7 @@
         ],
         "rule_str": "Prime Time",
         "matchday": 15,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       },
       {
@@ -101,7 +101,7 @@
         ],
         "rule_str": "Leader",
         "matchday": 15,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       }
     ]
@@ -229,11 +229,11 @@
     {
       "player": "이강인",
       "team": "ATM",
-      "opponent": "Real Betis Balompié",
-      "venue": "home",
-      "kst_date": "12.07",
+      "opponent": "PSV",
+      "venue": "away",
+      "kst_date": "12.10",
       "kst_time": "05:00",
-      "competition": "La Liga R15",
+      "competition": "UCL R6",
       "status": "SCHEDULED"
     },
     {
@@ -263,7 +263,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-07 04:59:51 (KST)",
+      "🚀 [Start] 2026-12-07 15:53:34 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -285,18 +285,17 @@
       "   📋 전체: 20경기 (라운드: [14, 15])",
       "   🎯 선정 대상: R15 (10경기)",
       "   📊 상태별: {'TIMED': 10}",
-      "   🔄 라운드 변경: R14 → R15 (새로 선정)",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   🏆 R15에서 3경기 선정:",
-      "      • [T1] Manchester City vs Chelsea [Big Match] 12.13 02:30 (KST)",
-      "      • [T4] Coventry City vs Aston Villa [Prime Time] 12.14 01:30 (KST)",
-      "      • [T6] Arsenal vs AFC Bournemouth [Leader] 12.13 23:00 (KST)",
-      "   ✅ 새로 선정됨: 3경기 (R15)",
+      "   📌 기존 선정 유지 (R15)",
+      "      ⏳ Manchester City vs Chelsea [TIMED] -",
+      "      ⏳ Coventry City vs Aston Villa [TIMED] -",
+      "      ⏳ Arsenal vs AFC Bournemouth [TIMED] -",
+      "   ✅ 기존 선정 유지: 3경기 (R15)",
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   ✅ 전적: 46-54 | 순위: -",
@@ -316,10 +315,9 @@
       "   ✅ Season Complete | - | - [Off-Season]",
       "   ✅ 순위: 10명 로드",
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
-      "   ✅ 이강인 (ATM): vs Real Betis Balompié | 12.07 05:00 KST",
+      "   ✅ 이강인 (ATM): vs PSV | 12.10 05:00 KST",
       "   ✅ 김민재 (Bayern): vs SK Slavia Praha | 12.09 05:00 KST",
-      "      🔎 Claude 웹 검색 2회 (usage: ServerToolUsage(web_fetch_requests=0, web_search_requests=2))",
-      "   ⚠️ 손흥민 검색 결과가 과거 날짜(02.22) → 폐기",
+      "      ⏭️ 'kr_next:LAFC' 웹 검색은 오늘 이미 함 (하루 1회) → 저장된 값 사용",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
       "\n🎾 [Step 5/5] Tennis (Alcaraz) - v6 (Sofascore)...",

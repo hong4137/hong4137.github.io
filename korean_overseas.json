@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 04:59:51 KST",
+  "updated": "2026-12-07 15:53:34 KST",
   "hot_issues": [
     {
       "headline": "오현규 2골 1도움 (Beşiktaş JK 6-2 승) · 12.06",
@@ -112,7 +112,13 @@
         "assists": 1,
         "rating": 9.3
       },
-      "next": null
+      "next": {
+        "event": "UEFA Europa League",
+        "opponent": "Bayer 04 Leverkusen",
+        "venue": "away",
+        "date": "12.11",
+        "time_kst": "05:00"
+      }
     },
     {
       "player": "백승호",
