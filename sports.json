@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 15:53:34 KST",
+  "updated": "2026-12-08 10:30:05 KST",
   "epl": {
     "matchday": 14,
     "selected_round": 15,
@@ -116,21 +116,21 @@
     },
     "schedule": [
       {
-        "opp": "Pelicans",
-        "date": "12.08",
-        "kst_time": "10:00",
-        "local_time": "5:00 PM PT",
-        "location": "away",
-        "venue": "@ New Orleans",
-        "channel": ""
-      },
-      {
         "opp": "Nuggets",
         "date": "12.11",
         "kst_time": "12:00",
         "local_time": "7:00 PM PT",
         "location": "home",
         "venue": "Chase Center",
+        "channel": ""
+      },
+      {
+        "opp": "Cavaliers",
+        "date": "12.13",
+        "kst_time": "10:00",
+        "local_time": "5:00 PM PT",
+        "location": "away",
+        "venue": "@ Cleveland",
         "channel": ""
       }
     ]
@@ -207,7 +207,7 @@
     ]
   },
   "web_search_log": {
-    "kr_next:LAFC": "2026-12-07"
+    "kr_next:LAFC": "2026-12-08"
   },
   "tennis": {
     "recent": {
@@ -263,7 +263,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-07 15:53:34 (KST)",
+      "🚀 [Start] 2026-12-08 10:30:05 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -301,8 +301,8 @@
       "   ✅ 전적: 46-54 | 순위: -",
       "   ✅ 최근 경기: vs Jazz L (110-114)",
       "   ✅ 다음 일정: 2경기",
-      "      ✈️ 12.08 vs Pelicans | 10:00 KST | @ New Orleans",
       "      🏠 12.11 vs Nuggets | 12:00 KST | Chase Center",
+      "      ✈️ 12.13 vs Cavaliers | 10:00 KST | @ Cleveland",
       "\n🏎️ [Step 4/5] F1 (v2.5: 순위 + 세부 스케줄)...",
       "   [F1] 드라이버 순위 조회...",
       "      ✅ 순위 직접 파싱 성공 (www.formula1.com): 22명",
@@ -317,7 +317,7 @@
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
       "   ✅ 이강인 (ATM): vs PSV | 12.10 05:00 KST",
       "   ✅ 김민재 (Bayern): vs SK Slavia Praha | 12.09 05:00 KST",
-      "      ⏭️ 'kr_next:LAFC' 웹 검색은 오늘 이미 함 (하루 1회) → 저장된 값 사용",
+      "      🔎 Claude 웹 검색 2회 (usage: ServerToolUsage(web_fetch_requests=0, web_search_requests=2))",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
       "\n🎾 [Step 5/5] Tennis (Alcaraz) - v6 (Sofascore)...",
