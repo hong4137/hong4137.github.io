@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 12:23:59 KST",
+  "updated": "2026-12-10 05:10:18 KST",
   "hot_issues": [
     {
       "headline": "오현규 2골 1도움 (Beşiktaş JK 6-2 승) · 12.06",
@@ -70,24 +70,30 @@
         "assists": 0,
         "rating": 6.7
       },
-      "next": null
+      "next": {
+        "event": "UEFA Champions League",
+        "opponent": "Liverpool FC",
+        "venue": "away",
+        "date": "12.10",
+        "time_kst": "05:00"
+      }
     },
     {
       "player": "배준호",
       "team": "Stoke City",
       "recent": {
         "event": "Championship",
-        "opponent": "Queens Park Rangers",
-        "venue": "home",
-        "date": "12.06",
-        "team_score": 1,
+        "opponent": "Lincoln City",
+        "venue": "away",
+        "date": "12.10",
+        "team_score": 0,
         "opponent_score": 0,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 20,
+        "result": "D",
+        "player_status": "DNP",
+        "minutes": 0,
         "goals": 0,
         "assists": 0,
-        "rating": 6.5
+        "rating": null
       },
       "next": null
     },
@@ -152,7 +158,13 @@
         "assists": 0,
         "rating": 7.5
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "Charlton Athletic",
+        "venue": "away",
+        "date": "12.13",
+        "time_kst": "00:00"
+      }
     },
     {
       "player": "조규성",
