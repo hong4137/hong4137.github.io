@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 02:50:15 KST",
+  "updated": "2026-12-09 12:23:59 KST",
   "epl": {
     "matchday": 14,
     "selected_round": 15,
@@ -239,11 +239,11 @@
     {
       "player": "김민재",
       "team": "Bayern",
-      "opponent": "SK Slavia Praha",
-      "venue": "home",
-      "kst_date": "12.09",
-      "kst_time": "05:00",
-      "competition": "UCL R6",
+      "opponent": "TSG 1899 Hoffenheim",
+      "venue": "away",
+      "kst_date": "12.14",
+      "kst_time": "01:30",
+      "competition": "Bundesliga R13",
       "status": "SCHEDULED"
     },
     {
@@ -263,7 +263,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-09 02:50:15 (KST)",
+      "🚀 [Start] 2026-12-09 12:23:59 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -316,9 +316,8 @@
       "   ✅ 순위: 10명 로드",
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
       "   ✅ 이강인 (ATM): vs PSV | 12.10 05:00 KST",
-      "   ✅ 김민재 (Bayern): vs SK Slavia Praha | 12.09 05:00 KST",
-      "      🔎 Claude 웹 검색 2회 (usage: ServerToolUsage(web_fetch_requests=0, web_search_requests=2))",
-      "   ⚠️ 손흥민 검색 결과가 과거 날짜(02.22) → 폐기",
+      "   ✅ 김민재 (Bayern): vs TSG 1899 Hoffenheim | 12.14 01:30 KST",
+      "      ⏭️ 'kr_next:LAFC' 웹 검색은 오늘 이미 함 (하루 1회) → 저장된 값 사용",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
       "\n🎾 [Step 5/5] Tennis (Alcaraz) - v6 (Sofascore)...",
@@ -329,7 +328,7 @@
       "      Recent: ATP Finals vs Alexander Zverev W (6-2, 7-6) | Nov 23",
       "      Next: - | - | TBD",
       "\n🌍 [Step 6] 해외파 코리안리거 돋보기...",
-      "   ✅ 해외파 9명 수집, 핫이슈 4건",
+      "   ✅ 해외파 9명 수집, 핫이슈 3건",
       "   ℹ️ All-Star 표시 기간 아님 (표시: 2026-02-13 ~ 2026-02-17)",
       "\n💾 [Save] 데이터 저장..."
     ]
