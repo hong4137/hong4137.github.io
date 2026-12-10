@@ -20,3 +20,15 @@ mgmt-2026
 *.md
 *.txt
 scripts
+
+# ★ 2026-12-11: 다른 워커·위키 폴더와 비밀이 든 설정 파일
+#   assets.directory 가 폴더 전체라, 로컬에서 wrangler 로 올리면 같이 섞여 올라간다
+namecard-bot
+아이교육_LLM위키
+*.toml
+.cf-*
+.env*
+.dev.vars*
+node_modules
+__pycache__
+*.py
