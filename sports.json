@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 05:10:18 KST",
+  "updated": "2026-12-10 22:34:12 KST",
   "epl": {
     "matchday": 15,
     "selected_round": 15,
@@ -263,7 +263,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-10 05:10:18 (KST)",
+      "🚀 [Start] 2026-12-10 22:34:12 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -317,8 +317,7 @@
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
       "   ✅ 이강인 (ATM): vs Valencia CF | 12.13 22:00 KST",
       "   ✅ 김민재 (Bayern): vs TSG 1899 Hoffenheim | 12.14 01:30 KST",
-      "      🔎 Claude 웹 검색 2회 (usage: ServerToolUsage(web_fetch_requests=0, web_search_requests=2))",
-      "   ⚠️ 손흥민 검색 결과가 과거 날짜(02.22) → 폐기",
+      "      ⏭️ 'kr_next:LAFC' 웹 검색은 오늘 이미 함 (하루 1회) → 저장된 값 사용",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
       "\n🎾 [Step 5/5] Tennis (Alcaraz) - v6 (Sofascore)...",

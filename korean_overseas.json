@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 05:10:18 KST",
+  "updated": "2026-12-10 22:34:12 KST",
   "hot_issues": [
     {
       "headline": "오현규 2골 1도움 (Beşiktaş JK 6-2 승) · 12.06",
@@ -57,26 +57,20 @@
       "player": "황인범",
       "team": "FC Porto",
       "recent": {
-        "event": "Liga Portugal Betclic",
-        "opponent": "Santa Clara",
-        "venue": "away",
-        "date": "12.06",
-        "team_score": 2,
-        "opponent_score": 2,
-        "result": "D",
-        "player_status": "PLAYED",
-        "minutes": 29,
-        "goals": 0,
-        "assists": 0,
-        "rating": 6.7
-      },
-      "next": {
         "event": "UEFA Champions League",
         "opponent": "Liverpool FC",
         "venue": "away",
         "date": "12.10",
-        "time_kst": "05:00"
-      }
+        "team_score": 2,
+        "opponent_score": 1,
+        "result": "W",
+        "player_status": "DNP",
+        "minutes": 0,
+        "goals": 0,
+        "assists": 0,
+        "rating": null
+      },
+      "next": null
     },
     {
       "player": "배준호",
@@ -87,8 +81,8 @@
         "venue": "away",
         "date": "12.10",
         "team_score": 0,
-        "opponent_score": 0,
-        "result": "D",
+        "opponent_score": 2,
+        "result": "L",
         "player_status": "DNP",
         "minutes": 0,
         "goals": 0,
