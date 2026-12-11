@@ -1,10 +1,6 @@
 {
-  "updated": "2026-12-10 22:34:12 KST",
+  "updated": "2026-12-11 17:58:26 KST",
   "hot_issues": [
-    {
-      "headline": "오현규 2골 1도움 (Beşiktaş JK 6-2 승) · 12.06",
-      "detail": "Trendyol Süper Lig vs Samsunspor | 45분 출전 | 평점 9.3"
-    },
     {
       "headline": "이재성 1골 (1. FSV Mainz 05 3-1 승) · 12.05",
       "detail": "Bundesliga vs RB Leipzig | 11분 출전 | 평점 7.9"
@@ -32,7 +28,13 @@
         "assists": 0,
         "rating": 7.3
       },
-      "next": null
+      "next": {
+        "event": "Bundesliga",
+        "opponent": "Hamburger SV",
+        "venue": "away",
+        "date": "12.12",
+        "time_kst": "04:30"
+      }
     },
     {
       "player": "이재성",
@@ -95,25 +97,25 @@
       "player": "오현규",
       "team": "Beşiktaş JK",
       "recent": {
-        "event": "Trendyol Süper Lig",
-        "opponent": "Samsunspor",
-        "venue": "home",
-        "date": "12.06",
-        "team_score": 6,
-        "opponent_score": 2,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 45,
-        "goals": 2,
-        "assists": 1,
-        "rating": 9.3
-      },
-      "next": {
         "event": "UEFA Europa League",
         "opponent": "Bayer 04 Leverkusen",
         "venue": "away",
         "date": "12.11",
-        "time_kst": "05:00"
+        "team_score": 0,
+        "opponent_score": 4,
+        "result": "L",
+        "player_status": "PLAYED",
+        "minutes": 90,
+        "goals": 0,
+        "assists": 0,
+        "rating": 6.8
+      },
+      "next": {
+        "event": "Trendyol Süper Lig",
+        "opponent": "Gaziantep FK",
+        "venue": "away",
+        "date": "12.15",
+        "time_kst": "02:00"
       }
     },
     {
