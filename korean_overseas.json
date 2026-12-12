@@ -1,6 +1,10 @@
 {
-  "updated": "2026-12-11 17:58:26 KST",
+  "updated": "2026-12-12 14:23:04 KST",
   "hot_issues": [
+    {
+      "headline": "황희찬 1골 (FC Schalke 04 3-1 승) · 12.12",
+      "detail": "Bundesliga vs Hamburger SV | 65분 출전 | 평점 7.6"
+    },
     {
       "headline": "이재성 1골 (1. FSV Mainz 05 3-1 승) · 12.05",
       "detail": "Bundesliga vs RB Leipzig | 11분 출전 | 평점 7.9"
@@ -16,25 +20,19 @@
       "team": "FC Schalke 04",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "Borussia Dortmund",
-        "venue": "home",
-        "date": "12.06",
-        "team_score": 0,
-        "opponent_score": 1,
-        "result": "L",
-        "player_status": "PLAYED",
-        "minutes": 45,
-        "goals": 0,
-        "assists": 0,
-        "rating": 7.3
-      },
-      "next": {
-        "event": "Bundesliga",
         "opponent": "Hamburger SV",
         "venue": "away",
         "date": "12.12",
-        "time_kst": "04:30"
-      }
+        "team_score": 3,
+        "opponent_score": 1,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 65,
+        "goals": 1,
+        "assists": 0,
+        "rating": 7.6
+      },
+      "next": null
     },
     {
       "player": "이재성",
