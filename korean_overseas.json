@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13 06:44:57 KST",
+  "updated": "2026-12-13 21:13:15 KST",
   "hot_issues": [
     {
       "headline": "황희찬 1골 (FC Schalke 04 3-1 승) · 12.12",
@@ -93,7 +93,13 @@
         "assists": 0,
         "rating": 7
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "Burnley",
+        "venue": "away",
+        "date": "12.20",
+        "time_kst": "00:00"
+      }
     },
     {
       "player": "오현규",
@@ -156,7 +162,13 @@
         "assists": 0,
         "rating": 9.4
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "Preston North End",
+        "venue": "home",
+        "date": "12.19",
+        "time_kst": "21:30"
+      }
     },
     {
       "player": "조규성",
