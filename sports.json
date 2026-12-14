@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13 21:13:15 KST",
+  "updated": "2026-12-14 16:26:42 KST",
   "epl": {
     "matchday": 15,
     "selected_round": 15,
@@ -8,8 +8,8 @@
     "top4": [
       "Arsenal",
       "Manchester City",
-      "Liverpool",
-      "Brentford"
+      "Brighton & Hove Albion",
+      "Liverpool"
     ],
     "matches": [
       {
@@ -39,8 +39,8 @@
         ],
         "rule_str": "Prime Time",
         "matchday": 15,
-        "status": "TIMED",
-        "score": "-"
+        "status": "FINISHED",
+        "score": "0-6"
       },
       {
         "match_id": 560688,
@@ -54,8 +54,8 @@
         ],
         "rule_str": "Leader",
         "matchday": 15,
-        "status": "TIMED",
-        "score": "-"
+        "status": "FINISHED",
+        "score": "4-1"
       }
     ],
     "selected_matches": [
@@ -86,8 +86,8 @@
         ],
         "rule_str": "Prime Time",
         "matchday": 15,
-        "status": "TIMED",
-        "score": "-"
+        "status": "FINISHED",
+        "score": "0-6"
       },
       {
         "match_id": 560688,
@@ -101,8 +101,8 @@
         ],
         "rule_str": "Leader",
         "matchday": 15,
-        "status": "TIMED",
-        "score": "-"
+        "status": "FINISHED",
+        "score": "4-1"
       }
     ]
   },
@@ -229,21 +229,21 @@
     {
       "player": "이강인",
       "team": "ATM",
-      "opponent": "Valencia CF",
-      "venue": "home",
-      "kst_date": "12.13",
-      "kst_time": "22:00",
-      "competition": "La Liga R16",
+      "opponent": "RC Celta de Vigo",
+      "venue": "away",
+      "kst_date": "12.21",
+      "kst_time": "00:15",
+      "competition": "La Liga R17",
       "status": "SCHEDULED"
     },
     {
       "player": "김민재",
       "team": "Bayern",
-      "opponent": "TSG 1899 Hoffenheim",
-      "venue": "away",
-      "kst_date": "12.14",
-      "kst_time": "01:30",
-      "competition": "Bundesliga R13",
+      "opponent": "SV Werder Bremen",
+      "venue": "home",
+      "kst_date": "12.19",
+      "kst_time": "04:30",
+      "competition": "Bundesliga R14",
       "status": "SCHEDULED"
     },
     {
@@ -263,7 +263,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-13 21:13:15 (KST)",
+      "🚀 [Start] 2026-12-14 16:26:42 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -271,7 +271,7 @@
       "   - AI Parse: Claude claude-haiku-5-5 ✅",
       "\n⚽ [Step 1/5] Premier League 순위...",
       "   ✅ 1위: Arsenal",
-      "   ✅ Top 4: Arsenal, Manchester City, Liverpool, Brentford",
+      "   ✅ Top 4: Arsenal, Manchester City, Brighton & Hove Albion, Liverpool",
       "   ✅ 현재 라운드: R15",
       "\n⚽ [Step 2/5] Premier League 경기 선정 (v2.4)...",
       "   [티어 우선순위]",
@@ -282,17 +282,10 @@
       "   T5. Early KO: 토요일 12:30 UK",
       "   T6. Leader: 1위 팀 포함",
       "   [최대 선정: 3경기]",
-      "   📋 전체: 19경기 (라운드: [15, 16])",
+      "   📋 전체: 20경기 (라운드: [15, 16])",
       "   🎯 선정 대상: R15 (10경기)",
-      "   📊 상태별: {'FINISHED': 4, 'TIMED': 6}",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   📌 기존 선정 유지 (R15)",
-      "      ✅ Manchester City vs Chelsea [FINISHED] 3-3",
-      "      ⏳ Coventry City vs Aston Villa [TIMED] -",
-      "      ⏳ Arsenal vs AFC Bournemouth [TIMED] -",
+      "   📊 상태별: {'FINISHED': 9, 'TIMED': 1}",
+      "   🔄 R15 경기 모두 종료 → 새로 선정 불필요",
       "   ✅ 기존 선정 유지: 3경기 (R15)",
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
@@ -313,8 +306,8 @@
       "   ✅ Season Complete | - | - [Off-Season]",
       "   ✅ 순위: 10명 로드",
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
-      "   ✅ 이강인 (ATM): vs Valencia CF | 12.13 22:00 KST",
-      "   ✅ 김민재 (Bayern): vs TSG 1899 Hoffenheim | 12.14 01:30 KST",
+      "   ✅ 이강인 (ATM): vs RC Celta de Vigo | 12.21 00:15 KST",
+      "   ✅ 김민재 (Bayern): vs SV Werder Bremen | 12.19 04:30 KST",
       "   ⚠️ 손흥민 검색 결과가 과거 날짜(08.04) → 폐기",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
@@ -326,7 +319,7 @@
       "      Recent: ATP Finals vs Alexander Zverev W (6-2, 7-6) | Nov 23",
       "      Next: - | - | TBD",
       "\n🌍 [Step 6] 해외파 코리안리거 돋보기...",
-      "   ✅ 해외파 9명 수집, 핫이슈 4건",
+      "   ✅ 해외파 9명 수집, 핫이슈 2건",
       "   ℹ️ All-Star 표시 기간 아님 (표시: 2026-02-13 ~ 2026-02-17)",
       "\n💾 [Save] 데이터 저장..."
     ]

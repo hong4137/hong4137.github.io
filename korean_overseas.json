@@ -1,21 +1,13 @@
 {
-  "updated": "2026-12-13 21:13:15 KST",
+  "updated": "2026-12-14 16:26:42 KST",
   "hot_issues": [
     {
       "headline": "황희찬 1골 (FC Schalke 04 3-1 승) · 12.12",
       "detail": "Bundesliga vs Hamburger SV | 65분 출전 | 평점 7.6"
     },
     {
-      "headline": "이재성 1골 (1. FSV Mainz 05 3-1 승) · 12.05",
-      "detail": "Bundesliga vs RB Leipzig | 11분 출전 | 평점 7.9"
-    },
-    {
       "headline": "엄지성 1골 (Swansea City 1-1 무) · 12.13",
       "detail": "Championship vs Charlton Athletic | 90분 출전 | 평점 9.4"
-    },
-    {
-      "headline": "조규성 1도움 (FC Midtjylland 3-1 승) · 12.06",
-      "detail": "Danish Superliga vs Silkeborg IF | 65분 출전 | 평점 6.8"
     }
   ],
   "players": [
@@ -43,17 +35,17 @@
       "team": "1. FSV Mainz 05",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "RB Leipzig",
-        "venue": "away",
-        "date": "12.05",
-        "team_score": 3,
-        "opponent_score": 1,
-        "result": "W",
+        "opponent": "SC Freiburg",
+        "venue": "home",
+        "date": "12.13",
+        "team_score": 1,
+        "opponent_score": 4,
+        "result": "L",
         "player_status": "PLAYED",
-        "minutes": 11,
-        "goals": 1,
+        "minutes": 9,
+        "goals": 0,
         "assists": 0,
-        "rating": 7.9
+        "rating": 6.3
       },
       "next": null
     },
@@ -61,12 +53,12 @@
       "player": "황인범",
       "team": "FC Porto",
       "recent": {
-        "event": "UEFA Champions League",
-        "opponent": "Liverpool FC",
-        "venue": "away",
-        "date": "12.10",
-        "team_score": 2,
-        "opponent_score": 1,
+        "event": "Liga Portugal Betclic",
+        "opponent": "CF Estrela Amadora",
+        "venue": "home",
+        "date": "12.14",
+        "team_score": 3,
+        "opponent_score": 2,
         "result": "W",
         "player_status": "DNP",
         "minutes": 0,
@@ -174,18 +166,18 @@
       "player": "조규성",
       "team": "FC Midtjylland",
       "recent": {
-        "event": "Danish Superliga",
-        "opponent": "Silkeborg IF",
+        "event": "Betano Pokalen",
+        "opponent": "FC København",
         "venue": "home",
-        "date": "12.06",
+        "date": "12.14",
         "team_score": 3,
-        "opponent_score": 1,
+        "opponent_score": 0,
         "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 65,
-        "goals": 0,
-        "assists": 1,
-        "rating": 6.8
+        "player_status": "DNP",
+        "minutes": 0,
+        "goals": 1,
+        "assists": 0,
+        "rating": null
       },
       "next": null
     },
