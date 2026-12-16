@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15 18:41:14 KST",
+  "updated": "2026-12-16 14:40:37 KST",
   "hot_issues": [
     {
       "headline": "오현규 2골 (Beşiktaş JK 3-1 승) · 12.15",
@@ -12,6 +12,10 @@
     {
       "headline": "엄지성 1골 (Swansea City 1-1 무) · 12.13",
       "detail": "Championship vs Charlton Athletic | 90분 출전 | 평점 9.4"
+    },
+    {
+      "headline": "조규성 1골 (FC Midtjylland 3-0 승) · 12.14",
+      "detail": "Betano Pokalen vs FC København | 62분 출전 | 평점 7.2"
     }
   ],
   "players": [
@@ -177,11 +181,11 @@
         "team_score": 3,
         "opponent_score": 0,
         "result": "W",
-        "player_status": "DNP",
-        "minutes": 0,
+        "player_status": "PLAYED",
+        "minutes": 62,
         "goals": 1,
         "assists": 0,
-        "rating": null
+        "rating": 7.2
       },
       "next": null
     },
