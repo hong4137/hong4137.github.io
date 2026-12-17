@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 08:50:22 KST",
+  "updated": "2026-12-17 14:00:45 KST",
   "epl": {
     "matchday": 15,
     "selected_round": 16,
@@ -114,9 +114,9 @@
     "record": "46-54",
     "rank": "-",
     "last": {
-      "opp": "Grizzlies",
+      "opp": "Pacers",
       "result": "L",
-      "score": "129-135"
+      "score": "106-129"
     },
     "schedule": [
       {
@@ -267,7 +267,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-17 08:50:22 (KST)",
+      "🚀 [Start] 2026-12-17 14:00:45 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -303,7 +303,7 @@
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   ✅ 전적: 46-54 | 순위: -",
-      "   ✅ 최근 경기: vs Grizzlies L (129-135)",
+      "   ✅ 최근 경기: vs Pacers L (106-129)",
       "   ✅ 다음 일정: 2경기",
       "      ✈️ 12.19 vs Raptors | 09:00 KST | @ Toronto",
       "      ✈️ 12.21 vs Bucks | 10:00 KST | @ Milwaukee",
