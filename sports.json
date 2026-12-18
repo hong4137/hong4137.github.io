@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 21:10:45 KST",
+  "updated": "2026-12-19 06:40:53 KST",
   "epl": {
     "matchday": 16,
     "selected_round": 16,
@@ -120,21 +120,21 @@
     },
     "schedule": [
       {
-        "opp": "Raptors",
-        "date": "12.19",
-        "kst_time": "09:00",
-        "local_time": "4:00 PM PT",
-        "location": "away",
-        "venue": "@ Toronto",
-        "channel": ""
-      },
-      {
         "opp": "Bucks",
         "date": "12.21",
         "kst_time": "10:00",
         "local_time": "5:00 PM PT",
         "location": "away",
         "venue": "@ Milwaukee",
+        "channel": ""
+      },
+      {
+        "opp": "Mavericks",
+        "date": "12.23",
+        "kst_time": "12:30",
+        "local_time": "7:30 PM PT",
+        "location": "home",
+        "venue": "Chase Center",
         "channel": ""
       }
     ]
@@ -267,7 +267,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-18 21:10:45 (KST)",
+      "🚀 [Start] 2026-12-19 06:40:53 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -286,7 +286,7 @@
       "   T5. Early KO: 토요일 12:30 UK",
       "   T6. Leader: 1위 팀 포함",
       "   [최대 선정: 3경기]",
-      "   📋 전체: 10경기 (라운드: [16])",
+      "   📋 전체: 17경기 (라운드: [16, 17])",
       "   🎯 선정 대상: R16 (10경기)",
       "   📊 상태별: {'TIMED': 10}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
@@ -305,8 +305,8 @@
       "   ✅ 전적: 46-54 | 순위: -",
       "   ✅ 최근 경기: vs Pacers L (106-129)",
       "   ✅ 다음 일정: 2경기",
-      "      ✈️ 12.19 vs Raptors | 09:00 KST | @ Toronto",
       "      ✈️ 12.21 vs Bucks | 10:00 KST | @ Milwaukee",
+      "      🏠 12.23 vs Mavericks | 12:30 KST | Chase Center",
       "\n🏎️ [Step 4/5] F1 (v2.5: 순위 + 세부 스케줄)...",
       "   [F1] 드라이버 순위 조회...",
       "      ✅ 순위 직접 파싱 성공 (www.formula1.com): 22명",
@@ -320,7 +320,8 @@
       "   ✅ 순위: 10명 로드",
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
       "   ✅ 이강인 (ATM): vs RC Celta de Vigo | 12.21 00:15 KST",
-      "   ✅ 김민재 (Bayern): vs SV Werder Bremen | 12.19 04:30 KST",
+      "   ⚠️ 김민재 검색 결과가 과거 날짜(01.10) → 폐기",
+      "   ⚠️ 김민재 수집 실패 → 기존 데이터 유지 (vs SV Werder Bremen)",
       "   ⚠️ 손흥민 검색 결과가 과거 날짜(08.04) → 폐기",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
