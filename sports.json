@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 06:40:53 KST",
+  "updated": "2026-12-19 13:21:19 KST",
   "epl": {
     "matchday": 16,
     "selected_round": 16,
@@ -114,9 +114,9 @@
     "record": "46-54",
     "rank": "-",
     "last": {
-      "opp": "Pacers",
+      "opp": "Raptors",
       "result": "L",
-      "score": "106-129"
+      "score": "112-115"
     },
     "schedule": [
       {
@@ -243,12 +243,12 @@
     {
       "player": "김민재",
       "team": "Bayern",
-      "opponent": "SV Werder Bremen",
+      "opponent": "VfB Stuttgart",
       "venue": "home",
-      "kst_date": "12.19",
-      "kst_time": "04:30",
-      "competition": "Bundesliga R14",
-      "status": "SCHEDULED"
+      "kst_date": "08.29",
+      "kst_time": "03:30",
+      "competition": "Bundesliga R1",
+      "status": "ESTIMATED"
     },
     {
       "player": "손흥민",
@@ -267,7 +267,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-19 06:40:53 (KST)",
+      "🚀 [Start] 2026-12-19 13:21:19 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -303,7 +303,7 @@
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   ✅ 전적: 46-54 | 순위: -",
-      "   ✅ 최근 경기: vs Pacers L (106-129)",
+      "   ✅ 최근 경기: vs Raptors L (112-115)",
       "   ✅ 다음 일정: 2경기",
       "      ✈️ 12.21 vs Bucks | 10:00 KST | @ Milwaukee",
       "      🏠 12.23 vs Mavericks | 12:30 KST | Chase Center",
@@ -321,7 +321,8 @@
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
       "   ✅ 이강인 (ATM): vs RC Celta de Vigo | 12.21 00:15 KST",
       "   ⚠️ 김민재 검색 결과가 과거 날짜(01.10) → 폐기",
-      "   ⚠️ 김민재 수집 실패 → 기존 데이터 유지 (vs SV Werder Bremen)",
+      "   ⚠️ 김민재 기존 데이터 만료(과거 경기: 12.19) → 폴백으로 대체",
+      "   🚨 김민재 폴백 데이터도 만료됨(과거: 08.29 03:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs VfB Stuttgart)",
       "   ⚠️ 손흥민 검색 결과가 과거 날짜(08.04) → 폐기",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
