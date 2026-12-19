@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 20:38:07 KST",
+  "updated": "2026-12-20 01:40:30 KST",
   "hot_issues": [
     {
       "headline": "오현규 2골 (Beşiktaş JK 3-1 승) · 12.15",
@@ -10,8 +10,8 @@
       "detail": "Bundesliga vs Hamburger SV | 65분 출전 | 평점 7.6"
     },
     {
-      "headline": "엄지성 1골 (Swansea City 1-1 무) · 12.13",
-      "detail": "Championship vs Charlton Athletic | 90분 출전 | 평점 9.4"
+      "headline": "엄지성 1골 (Swansea City 1-1 무) · 12.19",
+      "detail": "Championship vs Preston North End | 90분 출전 | 평점 7.6"
     }
   ],
   "players": [
@@ -45,17 +45,17 @@
       "team": "1. FSV Mainz 05",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "SC Freiburg",
+        "opponent": "1. FC Köln",
         "venue": "home",
-        "date": "12.13",
-        "team_score": 1,
-        "opponent_score": 4,
-        "result": "L",
+        "date": "12.19",
+        "team_score": 2,
+        "opponent_score": 2,
+        "result": "D",
         "player_status": "PLAYED",
-        "minutes": 9,
+        "minutes": 71,
         "goals": 0,
         "assists": 0,
-        "rating": 6.3
+        "rating": 6.9
       },
       "next": null
     },
@@ -83,25 +83,19 @@
       "team": "Stoke City",
       "recent": {
         "event": "Championship",
-        "opponent": "West Bromwich Albion",
-        "venue": "home",
-        "date": "12.12",
-        "team_score": 1,
-        "opponent_score": 0,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 83,
-        "goals": 0,
-        "assists": 0,
-        "rating": 7
-      },
-      "next": {
-        "event": "Championship",
         "opponent": "Burnley",
         "venue": "away",
         "date": "12.20",
-        "time_kst": "00:00"
-      }
+        "team_score": 3,
+        "opponent_score": 2,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 63,
+        "goals": 0,
+        "assists": 0,
+        "rating": 7.7
+      },
+      "next": null
     },
     {
       "player": "오현규",
@@ -120,21 +114,27 @@
         "assists": 0,
         "rating": 7.8
       },
-      "next": null
+      "next": {
+        "event": "Trendyol Süper Lig",
+        "opponent": "Çaykur Rizespor",
+        "venue": "home",
+        "date": "12.21",
+        "time_kst": "01:00"
+      }
     },
     {
       "player": "백승호",
       "team": "Birmingham City",
       "recent": {
         "event": "Championship",
-        "opponent": "Portsmouth",
-        "venue": "away",
-        "date": "12.13",
-        "team_score": 1,
-        "opponent_score": 0,
-        "result": "W",
+        "opponent": "West Ham United",
+        "venue": "home",
+        "date": "12.19",
+        "team_score": 0,
+        "opponent_score": 2,
+        "result": "L",
         "player_status": "PLAYED",
-        "minutes": 12,
+        "minutes": 13,
         "goals": 0,
         "assists": 0,
         "rating": 6.5
@@ -146,9 +146,9 @@
       "team": "Swansea City",
       "recent": {
         "event": "Championship",
-        "opponent": "Charlton Athletic",
-        "venue": "away",
-        "date": "12.13",
+        "opponent": "Preston North End",
+        "venue": "home",
+        "date": "12.19",
         "team_score": 1,
         "opponent_score": 1,
         "result": "D",
@@ -156,15 +156,9 @@
         "minutes": 90,
         "goals": 1,
         "assists": 0,
-        "rating": 9.4
+        "rating": 7.6
       },
-      "next": {
-        "event": "Championship",
-        "opponent": "Preston North End",
-        "venue": "home",
-        "date": "12.19",
-        "time_kst": "21:30"
-      }
+      "next": null
     },
     {
       "player": "조규성",
@@ -190,17 +184,17 @@
       "team": "FC Augsburg",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "Borussia Dortmund",
-        "venue": "away",
-        "date": "12.12",
-        "team_score": 2,
-        "opponent_score": 4,
-        "result": "L",
+        "opponent": "SC Paderborn 07",
+        "venue": "home",
+        "date": "12.19",
+        "team_score": 3,
+        "opponent_score": 2,
+        "result": "W",
         "player_status": "PLAYED",
-        "minutes": 45,
+        "minutes": 12,
         "goals": 0,
         "assists": 0,
-        "rating": 6.7
+        "rating": 6.3
       },
       "next": null
     }
