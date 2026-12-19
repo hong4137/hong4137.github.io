@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 13:21:19 KST",
+  "updated": "2026-12-19 20:38:07 KST",
   "epl": {
     "matchday": 16,
     "selected_round": 16,
@@ -267,7 +267,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-19 13:21:19 (KST)",
+      "🚀 [Start] 2026-12-19 20:38:07 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -321,7 +321,7 @@
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
       "   ✅ 이강인 (ATM): vs RC Celta de Vigo | 12.21 00:15 KST",
       "   ⚠️ 김민재 검색 결과가 과거 날짜(01.10) → 폐기",
-      "   ⚠️ 김민재 기존 데이터 만료(과거 경기: 12.19) → 폴백으로 대체",
+      "   ⚠️ 김민재 기존 데이터 만료(과거 경기: 08.29) → 폴백으로 대체",
       "   🚨 김민재 폴백 데이터도 만료됨(과거: 08.29 03:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs VfB Stuttgart)",
       "   ⚠️ 손흥민 검색 결과가 과거 날짜(08.04) → 폐기",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
