@@ -37,7 +37,8 @@
       ['School ToDo', 'pack', '5', 'https://hong4137.github.io/schooltodo/', ['school', 'school-bot']],
       ['도형 놀이터', 'shapes', '6', 'https://shape.sharktalk.co.kr/', ['shape']],
       ['바둑 공부', 'stones', '', 'https://baduk.sharktalk.co.kr/', ['baduk']],
-      ['아이 독서기록', 'kidbook', '', 'https://kid.sharktalk.co.kr/', ['kid']]]],
+      ['아이 독서기록', 'kidbook', '', 'https://kid.sharktalk.co.kr/', ['kid']],
+      ['눈사람 게임기', 'snowman', '', 'https://snowman.sharktalk.co.kr/', []]]],   // 12-19 게임 만들기 창(game-studio) 작품, 주소로만 연다
     ['생활', [
       ['밑줄', 'under', '', 'https://books.sharktalk.co.kr/', ['books']],
       ['약속 잡기', 'cal', '8', 'https://when.sharktalk.co.kr/', ['when']],
@@ -89,6 +90,7 @@
     kidbook: '<path d="M12 7c-2-1.5-5-2-8-1.5v12c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-12C17 5 14 5.5 12 7z"/><path d="M12 7v12"/>',
     under: '<path d="M7 4v7a5 5 0 0 0 10 0V4"/><path d="M5 20h14"/>',
     radar: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18 6"/>',
+    snowman: '<circle cx="12" cy="7.5" r="3.5"/><circle cx="12" cy="16" r="5"/><path d="M8.5 3.8h7M10 3.8V2.5h4v1.3"/>',
     play: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>'
   };
 
