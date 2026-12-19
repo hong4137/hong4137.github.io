@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 01:40:30 KST",
+  "updated": "2026-12-20 05:58:19 KST",
   "hot_issues": [
     {
       "headline": "오현규 2골 (Beşiktaş JK 3-1 승) · 12.15",
@@ -55,7 +55,7 @@
         "minutes": 71,
         "goals": 0,
         "assists": 0,
-        "rating": 6.9
+        "rating": 6.8
       },
       "next": null
     },
@@ -87,8 +87,8 @@
         "venue": "away",
         "date": "12.20",
         "team_score": 3,
-        "opponent_score": 2,
-        "result": "W",
+        "opponent_score": 3,
+        "result": "D",
         "player_status": "PLAYED",
         "minutes": 63,
         "goals": 0,

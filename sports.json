@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 01:40:30 KST",
+  "updated": "2026-12-20 05:58:19 KST",
   "epl": {
     "matchday": 16,
     "selected_round": 16,
@@ -8,8 +8,8 @@
     "top4": [
       "Arsenal",
       "Manchester City",
-      "Brighton & Hove Albion",
-      "Liverpool"
+      "Liverpool",
+      "Brighton & Hove Albion"
     ],
     "matches": [
       {
@@ -24,8 +24,8 @@
         ],
         "rule_str": "Big Match",
         "matchday": 16,
-        "status": "TIMED",
-        "score": "-"
+        "status": "FINISHED",
+        "score": "2-1"
       },
       {
         "match_id": 560699,
@@ -57,7 +57,7 @@
         "rule_str": "Early KO",
         "matchday": 16,
         "status": "FINISHED",
-        "score": "N/A"
+        "score": "1-4"
       }
     ],
     "selected_matches": [
@@ -73,8 +73,8 @@
         ],
         "rule_str": "Big Match",
         "matchday": 16,
-        "status": "TIMED",
-        "score": "-"
+        "status": "FINISHED",
+        "score": "2-1"
       },
       {
         "match_id": 560699,
@@ -106,7 +106,7 @@
         "rule_str": "Early KO",
         "matchday": 16,
         "status": "FINISHED",
-        "score": "N/A"
+        "score": "1-4"
       }
     ]
   },
@@ -267,7 +267,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-20 01:40:30 (KST)",
+      "🚀 [Start] 2026-12-20 05:58:19 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -275,7 +275,7 @@
       "   - AI Parse: Claude claude-haiku-5-5 ✅",
       "\n⚽ [Step 1/5] Premier League 순위...",
       "   ✅ 1위: Arsenal",
-      "   ✅ Top 4: Arsenal, Manchester City, Brighton & Hove Albion, Liverpool",
+      "   ✅ Top 4: Arsenal, Manchester City, Liverpool, Brighton & Hove Albion",
       "   ✅ 현재 라운드: R16",
       "\n⚽ [Step 2/5] Premier League 경기 선정 (v2.4)...",
       "   [티어 우선순위]",
@@ -288,18 +288,13 @@
       "   [최대 선정: 3경기]",
       "   📋 전체: 20경기 (라운드: [16, 17])",
       "   🎯 선정 대상: R16 (10경기)",
-      "   📊 상태별: {'TIMED': 10}",
-      "      ⏰ 강제 FINISHED: Brentford vs Newcastle United",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   📊 상태별: {'FINISHED': 5, 'TIMED': 5}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   📌 기존 선정 유지 (R16)",
-      "      ⏳ Liverpool vs Tottenham [TIMED] -",
+      "      ✅ Liverpool vs Tottenham [FINISHED] 2-1",
       "      ⏳ Arsenal vs Manchester United [TIMED] -",
-      "      ✅ Brentford vs Newcastle United [FINISHED] N/A",
+      "      ✅ Brentford vs Newcastle United [FINISHED] 1-4",
       "   ✅ 기존 선정 유지: 3경기 (R16)",
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
