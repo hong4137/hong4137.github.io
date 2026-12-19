@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-10 22:34:12 KST",
+  "updated": "2026-12-19 13:21:19 KST",
   "hot_issues": [
     {
-      "headline": "오현규 2골 1도움 (Beşiktaş JK 6-2 승) · 12.06",
-      "detail": "Trendyol Süper Lig vs Samsunspor | 45분 출전 | 평점 9.3"
+      "headline": "오현규 2골 (Beşiktaş JK 3-1 승) · 12.15",
+      "detail": "Trendyol Süper Lig vs Gaziantep FK | 21분 출전 | 평점 7.8"
     },
     {
-      "headline": "이재성 1골 (1. FSV Mainz 05 3-1 승) · 12.05",
-      "detail": "Bundesliga vs RB Leipzig | 11분 출전 | 평점 7.9"
+      "headline": "황희찬 1골 (FC Schalke 04 3-1 승) · 12.12",
+      "detail": "Bundesliga vs Hamburger SV | 65분 출전 | 평점 7.6"
     },
     {
-      "headline": "조규성 1도움 (FC Midtjylland 3-1 승) · 12.06",
-      "detail": "Danish Superliga vs Silkeborg IF | 65분 출전 | 평점 6.8"
+      "headline": "엄지성 1골 (Swansea City 1-1 무) · 12.13",
+      "detail": "Championship vs Charlton Athletic | 90분 출전 | 평점 9.4"
     }
   ],
   "players": [
@@ -20,36 +20,42 @@
       "team": "FC Schalke 04",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "Borussia Dortmund",
-        "venue": "home",
-        "date": "12.06",
-        "team_score": 0,
+        "opponent": "Hamburger SV",
+        "venue": "away",
+        "date": "12.12",
+        "team_score": 3,
         "opponent_score": 1,
-        "result": "L",
+        "result": "W",
         "player_status": "PLAYED",
-        "minutes": 45,
-        "goals": 0,
+        "minutes": 65,
+        "goals": 1,
         "assists": 0,
-        "rating": 7.3
+        "rating": 7.6
       },
-      "next": null
+      "next": {
+        "event": "Bundesliga",
+        "opponent": "Borussia M'gladbach",
+        "venue": "home",
+        "date": "12.21",
+        "time_kst": "03:30"
+      }
     },
     {
       "player": "이재성",
       "team": "1. FSV Mainz 05",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "RB Leipzig",
-        "venue": "away",
-        "date": "12.05",
-        "team_score": 3,
-        "opponent_score": 1,
-        "result": "W",
+        "opponent": "SC Freiburg",
+        "venue": "home",
+        "date": "12.13",
+        "team_score": 1,
+        "opponent_score": 4,
+        "result": "L",
         "player_status": "PLAYED",
-        "minutes": 11,
-        "goals": 1,
+        "minutes": 9,
+        "goals": 0,
         "assists": 0,
-        "rating": 7.9
+        "rating": 6.3
       },
       "next": null
     },
@@ -57,14 +63,14 @@
       "player": "황인범",
       "team": "FC Porto",
       "recent": {
-        "event": "UEFA Champions League",
-        "opponent": "Liverpool FC",
+        "event": "Taça de Portugal",
+        "opponent": "União de Leiria",
         "venue": "away",
-        "date": "12.10",
+        "date": "12.18",
         "team_score": 2,
-        "opponent_score": 1,
+        "opponent_score": 0,
         "result": "W",
-        "player_status": "DNP",
+        "player_status": "NOT_IN_SQUAD",
         "minutes": 0,
         "goals": 0,
         "assists": 0,
@@ -77,61 +83,61 @@
       "team": "Stoke City",
       "recent": {
         "event": "Championship",
-        "opponent": "Lincoln City",
-        "venue": "away",
-        "date": "12.10",
-        "team_score": 0,
-        "opponent_score": 2,
-        "result": "L",
-        "player_status": "DNP",
-        "minutes": 0,
+        "opponent": "West Bromwich Albion",
+        "venue": "home",
+        "date": "12.12",
+        "team_score": 1,
+        "opponent_score": 0,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 83,
         "goals": 0,
         "assists": 0,
-        "rating": null
+        "rating": 7
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "Burnley",
+        "venue": "away",
+        "date": "12.20",
+        "time_kst": "00:00"
+      }
     },
     {
       "player": "오현규",
       "team": "Beşiktaş JK",
       "recent": {
         "event": "Trendyol Süper Lig",
-        "opponent": "Samsunspor",
-        "venue": "home",
-        "date": "12.06",
-        "team_score": 6,
-        "opponent_score": 2,
+        "opponent": "Gaziantep FK",
+        "venue": "away",
+        "date": "12.15",
+        "team_score": 3,
+        "opponent_score": 1,
         "result": "W",
         "player_status": "PLAYED",
-        "minutes": 45,
+        "minutes": 21,
         "goals": 2,
-        "assists": 1,
-        "rating": 9.3
+        "assists": 0,
+        "rating": 7.8
       },
-      "next": {
-        "event": "UEFA Europa League",
-        "opponent": "Bayer 04 Leverkusen",
-        "venue": "away",
-        "date": "12.11",
-        "time_kst": "05:00"
-      }
+      "next": null
     },
     {
       "player": "백승호",
       "team": "Birmingham City",
       "recent": {
         "event": "Championship",
-        "opponent": "Watford",
-        "venue": "home",
-        "date": "12.09",
-        "team_score": 3,
-        "opponent_score": 3,
-        "result": "D",
-        "player_status": "DNP",
-        "minutes": 0,
+        "opponent": "Portsmouth",
+        "venue": "away",
+        "date": "12.13",
+        "team_score": 1,
+        "opponent_score": 0,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 12,
         "goals": 0,
         "assists": 0,
-        "rating": null
+        "rating": 6.5
       },
       "next": null
     },
@@ -140,42 +146,42 @@
       "team": "Swansea City",
       "recent": {
         "event": "Championship",
-        "opponent": "Bolton Wanderers",
-        "venue": "home",
-        "date": "12.09",
-        "team_score": 1,
-        "opponent_score": 2,
-        "result": "L",
-        "player_status": "PLAYED",
-        "minutes": 90,
-        "goals": 0,
-        "assists": 0,
-        "rating": 7.5
-      },
-      "next": {
-        "event": "Championship",
         "opponent": "Charlton Athletic",
         "venue": "away",
         "date": "12.13",
-        "time_kst": "00:00"
+        "team_score": 1,
+        "opponent_score": 1,
+        "result": "D",
+        "player_status": "PLAYED",
+        "minutes": 90,
+        "goals": 1,
+        "assists": 0,
+        "rating": 9.4
+      },
+      "next": {
+        "event": "Championship",
+        "opponent": "Preston North End",
+        "venue": "home",
+        "date": "12.19",
+        "time_kst": "21:30"
       }
     },
     {
       "player": "조규성",
       "team": "FC Midtjylland",
       "recent": {
-        "event": "Danish Superliga",
-        "opponent": "Silkeborg IF",
+        "event": "UEFA Conference League",
+        "opponent": "HNK Hajduk Split",
         "venue": "home",
-        "date": "12.06",
-        "team_score": 3,
-        "opponent_score": 1,
-        "result": "W",
+        "date": "12.18",
+        "team_score": 0,
+        "opponent_score": 0,
+        "result": "D",
         "player_status": "PLAYED",
-        "minutes": 65,
+        "minutes": 45,
         "goals": 0,
-        "assists": 1,
-        "rating": 6.8
+        "assists": 0,
+        "rating": 6.4
       },
       "next": null
     },
@@ -184,17 +190,17 @@
       "team": "FC Augsburg",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "1. FC Köln",
-        "venue": "home",
-        "date": "12.05",
+        "opponent": "Borussia Dortmund",
+        "venue": "away",
+        "date": "12.12",
         "team_score": 2,
-        "opponent_score": 0,
-        "result": "W",
+        "opponent_score": 4,
+        "result": "L",
         "player_status": "PLAYED",
-        "minutes": 19,
+        "minutes": 45,
         "goals": 0,
         "assists": 0,
-        "rating": 6.9
+        "rating": 6.7
       },
       "next": null
     }

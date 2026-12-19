@@ -1,106 +1,110 @@
 {
-  "updated": "2026-12-10 22:34:12 KST",
+  "updated": "2026-12-19 13:21:19 KST",
   "epl": {
-    "matchday": 15,
-    "selected_round": 15,
-    "display_matchday": "R15",
+    "matchday": 16,
+    "selected_round": 16,
+    "display_matchday": "R16",
     "leader": "Arsenal",
     "top4": [
       "Arsenal",
       "Manchester City",
-      "Liverpool",
-      "Brighton & Hove Albion"
+      "Brighton & Hove Albion",
+      "Liverpool"
     ],
     "matches": [
       {
-        "match_id": 560689,
-        "home": "Manchester City",
-        "away": "Chelsea",
-        "kst_time": "12.13 02:30 (KST)",
+        "match_id": 560700,
+        "home": "Liverpool",
+        "away": "Tottenham",
+        "kst_time": "12.20 02:30 (KST)",
         "uk_time": "Saturday 17:30 (UK)",
         "local": "",
         "rules": [
           "Big Match"
         ],
         "rule_str": "Big Match",
-        "matchday": 15,
+        "matchday": 16,
         "status": "TIMED",
         "score": "-"
       },
       {
-        "match_id": 560687,
-        "home": "Coventry City",
-        "away": "Aston Villa",
-        "kst_time": "12.14 01:30 (KST)",
+        "match_id": 560699,
+        "home": "Arsenal",
+        "away": "Manchester United",
+        "kst_time": "12.21 01:30 (KST)",
         "uk_time": "Sunday 16:30 (UK)",
         "local": "",
         "rules": [
-          "Prime Time"
+          "Big Match",
+          "Prime Time",
+          "Leader"
         ],
-        "rule_str": "Prime Time",
-        "matchday": 15,
+        "rule_str": "Big Match, Prime Time, Leader",
+        "matchday": 16,
         "status": "TIMED",
         "score": "-"
       },
       {
-        "match_id": 560688,
-        "home": "Arsenal",
-        "away": "AFC Bournemouth",
-        "kst_time": "12.13 23:00 (KST)",
-        "uk_time": "Sunday 14:00 (UK)",
+        "match_id": 560695,
+        "home": "Brentford",
+        "away": "Newcastle United",
+        "kst_time": "12.19 21:30 (KST)",
+        "uk_time": "Saturday 12:30 (UK)",
         "local": "",
         "rules": [
-          "Leader"
+          "Early KO"
         ],
-        "rule_str": "Leader",
-        "matchday": 15,
+        "rule_str": "Early KO",
+        "matchday": 16,
         "status": "TIMED",
         "score": "-"
       }
     ],
     "selected_matches": [
       {
-        "match_id": 560689,
-        "home": "Manchester City",
-        "away": "Chelsea",
-        "kst_time": "12.13 02:30 (KST)",
+        "match_id": 560700,
+        "home": "Liverpool",
+        "away": "Tottenham",
+        "kst_time": "12.20 02:30 (KST)",
         "uk_time": "Saturday 17:30 (UK)",
         "local": "",
         "rules": [
           "Big Match"
         ],
         "rule_str": "Big Match",
-        "matchday": 15,
+        "matchday": 16,
         "status": "TIMED",
         "score": "-"
       },
       {
-        "match_id": 560687,
-        "home": "Coventry City",
-        "away": "Aston Villa",
-        "kst_time": "12.14 01:30 (KST)",
+        "match_id": 560699,
+        "home": "Arsenal",
+        "away": "Manchester United",
+        "kst_time": "12.21 01:30 (KST)",
         "uk_time": "Sunday 16:30 (UK)",
         "local": "",
         "rules": [
-          "Prime Time"
+          "Big Match",
+          "Prime Time",
+          "Leader"
         ],
-        "rule_str": "Prime Time",
-        "matchday": 15,
+        "rule_str": "Big Match, Prime Time, Leader",
+        "matchday": 16,
         "status": "TIMED",
         "score": "-"
       },
       {
-        "match_id": 560688,
-        "home": "Arsenal",
-        "away": "AFC Bournemouth",
-        "kst_time": "12.13 23:00 (KST)",
-        "uk_time": "Sunday 14:00 (UK)",
+        "match_id": 560695,
+        "home": "Brentford",
+        "away": "Newcastle United",
+        "kst_time": "12.19 21:30 (KST)",
+        "uk_time": "Saturday 12:30 (UK)",
         "local": "",
         "rules": [
-          "Leader"
+          "Early KO"
         ],
-        "rule_str": "Leader",
-        "matchday": 15,
+        "rule_str": "Early KO",
+        "matchday": 16,
         "status": "TIMED",
         "score": "-"
       }
@@ -110,27 +114,27 @@
     "record": "46-54",
     "rank": "-",
     "last": {
-      "opp": "Pelicans",
-      "result": "W",
-      "score": "120-119"
+      "opp": "Raptors",
+      "result": "L",
+      "score": "112-115"
     },
     "schedule": [
       {
-        "opp": "Nuggets",
-        "date": "12.11",
-        "kst_time": "12:00",
-        "local_time": "7:00 PM PT",
-        "location": "home",
-        "venue": "Chase Center",
-        "channel": ""
-      },
-      {
-        "opp": "Cavaliers",
-        "date": "12.13",
+        "opp": "Bucks",
+        "date": "12.21",
         "kst_time": "10:00",
         "local_time": "5:00 PM PT",
         "location": "away",
-        "venue": "@ Cleveland",
+        "venue": "@ Milwaukee",
+        "channel": ""
+      },
+      {
+        "opp": "Mavericks",
+        "date": "12.23",
+        "kst_time": "12:30",
+        "local_time": "7:30 PM PT",
+        "location": "home",
+        "venue": "Chase Center",
         "channel": ""
       }
     ]
@@ -207,7 +211,7 @@
     ]
   },
   "web_search_log": {
-    "kr_next:LAFC": "2026-12-10"
+    "kr_next:LAFC": "2026-12-11"
   },
   "tennis": {
     "recent": {
@@ -229,22 +233,22 @@
     {
       "player": "이강인",
       "team": "ATM",
-      "opponent": "Valencia CF",
-      "venue": "home",
-      "kst_date": "12.13",
-      "kst_time": "22:00",
-      "competition": "La Liga R16",
+      "opponent": "RC Celta de Vigo",
+      "venue": "away",
+      "kst_date": "12.21",
+      "kst_time": "00:15",
+      "competition": "La Liga R17",
       "status": "SCHEDULED"
     },
     {
       "player": "김민재",
       "team": "Bayern",
-      "opponent": "TSG 1899 Hoffenheim",
-      "venue": "away",
-      "kst_date": "12.14",
-      "kst_time": "01:30",
-      "competition": "Bundesliga R13",
-      "status": "SCHEDULED"
+      "opponent": "VfB Stuttgart",
+      "venue": "home",
+      "kst_date": "08.29",
+      "kst_time": "03:30",
+      "competition": "Bundesliga R1",
+      "status": "ESTIMATED"
     },
     {
       "player": "손흥민",
@@ -263,7 +267,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-10 22:34:12 (KST)",
+      "🚀 [Start] 2026-12-19 13:21:19 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -271,8 +275,8 @@
       "   - AI Parse: Claude claude-haiku-5-5 ✅",
       "\n⚽ [Step 1/5] Premier League 순위...",
       "   ✅ 1위: Arsenal",
-      "   ✅ Top 4: Arsenal, Manchester City, Liverpool, Brighton & Hove Albion",
-      "   ✅ 현재 라운드: R15",
+      "   ✅ Top 4: Arsenal, Manchester City, Brighton & Hove Albion, Liverpool",
+      "   ✅ 현재 라운드: R16",
       "\n⚽ [Step 2/5] Premier League 경기 선정 (v2.4)...",
       "   [티어 우선순위]",
       "   T1. Big Match: Big 6 vs Big 6",
@@ -282,8 +286,8 @@
       "   T5. Early KO: 토요일 12:30 UK",
       "   T6. Leader: 1위 팀 포함",
       "   [최대 선정: 3경기]",
-      "   📋 전체: 10경기 (라운드: [15])",
-      "   🎯 선정 대상: R15 (10경기)",
+      "   📋 전체: 17경기 (라운드: [16, 17])",
+      "   🎯 선정 대상: R16 (10경기)",
       "   📊 상태별: {'TIMED': 10}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
@@ -291,18 +295,18 @@
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   📌 기존 선정 유지 (R15)",
-      "      ⏳ Manchester City vs Chelsea [TIMED] -",
-      "      ⏳ Coventry City vs Aston Villa [TIMED] -",
-      "      ⏳ Arsenal vs AFC Bournemouth [TIMED] -",
-      "   ✅ 기존 선정 유지: 3경기 (R15)",
+      "   📌 기존 선정 유지 (R16)",
+      "      ⏳ Liverpool vs Tottenham [TIMED] -",
+      "      ⏳ Arsenal vs Manchester United [TIMED] -",
+      "      ⏳ Brentford vs Newcastle United [TIMED] -",
+      "   ✅ 기존 선정 유지: 3경기 (R16)",
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   ✅ 전적: 46-54 | 순위: -",
-      "   ✅ 최근 경기: vs Pelicans W (120-119)",
+      "   ✅ 최근 경기: vs Raptors L (112-115)",
       "   ✅ 다음 일정: 2경기",
-      "      🏠 12.11 vs Nuggets | 12:00 KST | Chase Center",
-      "      ✈️ 12.13 vs Cavaliers | 10:00 KST | @ Cleveland",
+      "      ✈️ 12.21 vs Bucks | 10:00 KST | @ Milwaukee",
+      "      🏠 12.23 vs Mavericks | 12:30 KST | Chase Center",
       "\n🏎️ [Step 4/5] F1 (v2.5: 순위 + 세부 스케줄)...",
       "   [F1] 드라이버 순위 조회...",
       "      ✅ 순위 직접 파싱 성공 (www.formula1.com): 22명",
@@ -315,9 +319,11 @@
       "   ✅ Season Complete | - | - [Off-Season]",
       "   ✅ 순위: 10명 로드",
       "\n🇰🇷 [Step 5a] Korean Players (이강인·김민재·손흥민)...",
-      "   ✅ 이강인 (ATM): vs Valencia CF | 12.13 22:00 KST",
-      "   ✅ 김민재 (Bayern): vs TSG 1899 Hoffenheim | 12.14 01:30 KST",
-      "      ⏭️ 'kr_next:LAFC' 웹 검색은 오늘 이미 함 (하루 1회) → 저장된 값 사용",
+      "   ✅ 이강인 (ATM): vs RC Celta de Vigo | 12.21 00:15 KST",
+      "   ⚠️ 김민재 검색 결과가 과거 날짜(01.10) → 폐기",
+      "   ⚠️ 김민재 기존 데이터 만료(과거 경기: 12.19) → 폴백으로 대체",
+      "   🚨 김민재 폴백 데이터도 만료됨(과거: 08.29 03:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs VfB Stuttgart)",
+      "   ⚠️ 손흥민 검색 결과가 과거 날짜(08.04) → 폐기",
       "   ⚠️ 손흥민 기존 데이터 만료(과거 경기: 08.23) → 폴백으로 대체",
       "   🚨 손흥민 폴백 데이터도 만료됨(과거: 08.23 11:30) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs Portland Timbers)",
       "\n🎾 [Step 5/5] Tennis (Alcaraz) - v6 (Sofascore)...",
