@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-21 01:58:39 KST",
+  "updated": "2026-12-21 06:13:23 KST",
   "hot_issues": [
     {
-      "headline": "황희찬 1골 (FC Schalke 04 3-1 승) · 12.12",
-      "detail": "Bundesliga vs Hamburger SV | 65분 출전 | 평점 7.6"
+      "headline": "황희찬 1골 (FC Schalke 04 2-1 승) · 12.21",
+      "detail": "Bundesliga vs Borussia M'gladbach | 82분 출전 | 평점 8.1"
     },
     {
       "headline": "엄지성 1골 (Swansea City 1-1 무) · 12.19",
@@ -16,25 +16,19 @@
       "team": "FC Schalke 04",
       "recent": {
         "event": "Bundesliga",
-        "opponent": "Hamburger SV",
-        "venue": "away",
-        "date": "12.12",
-        "team_score": 3,
-        "opponent_score": 1,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 65,
-        "goals": 1,
-        "assists": 0,
-        "rating": 7.6
-      },
-      "next": {
-        "event": "Bundesliga",
         "opponent": "Borussia M'gladbach",
         "venue": "home",
         "date": "12.21",
-        "time_kst": "03:30"
-      }
+        "team_score": 2,
+        "opponent_score": 1,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 82,
+        "goals": 1,
+        "assists": 0,
+        "rating": 8.1
+      },
+      "next": null
     },
     {
       "player": "이재성",
@@ -107,14 +101,14 @@
         "opponent": "Çaykur Rizespor",
         "venue": "home",
         "date": "12.21",
-        "team_score": 1,
+        "team_score": 3,
         "opponent_score": 0,
         "result": "W",
-        "player_status": "DNP",
-        "minutes": 0,
+        "player_status": "PLAYED",
+        "minutes": 15,
         "goals": 0,
         "assists": 0,
-        "rating": null
+        "rating": 6.5
       },
       "next": null
     },
