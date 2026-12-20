@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 05:58:19 KST",
+  "updated": "2026-12-20 13:02:40 KST",
   "hot_issues": [
     {
       "headline": "오현규 2골 (Beşiktaş JK 3-1 승) · 12.15",
@@ -95,7 +95,13 @@
         "assists": 0,
         "rating": 7.7
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "Wrexham",
+        "venue": "home",
+        "date": "12.27",
+        "time_kst": "00:00"
+      }
     },
     {
       "player": "오현규",
@@ -158,7 +164,13 @@
         "assists": 0,
         "rating": 7.6
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "Wolverhampton",
+        "venue": "away",
+        "date": "12.27",
+        "time_kst": "00:00"
+      }
     },
     {
       "player": "조규성",
