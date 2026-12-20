@@ -1,10 +1,6 @@
 {
-  "updated": "2026-12-20 20:46:07 KST",
+  "updated": "2026-12-21 01:58:39 KST",
   "hot_issues": [
-    {
-      "headline": "오현규 2골 (Beşiktaş JK 3-1 승) · 12.15",
-      "detail": "Trendyol Süper Lig vs Gaziantep FK | 21분 출전 | 평점 7.8"
-    },
     {
       "headline": "황희찬 1골 (FC Schalke 04 3-1 승) · 12.12",
       "detail": "Bundesliga vs Hamburger SV | 65분 출전 | 평점 7.6"
@@ -108,25 +104,19 @@
       "team": "Beşiktaş JK",
       "recent": {
         "event": "Trendyol Süper Lig",
-        "opponent": "Gaziantep FK",
-        "venue": "away",
-        "date": "12.15",
-        "team_score": 3,
-        "opponent_score": 1,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 21,
-        "goals": 2,
-        "assists": 0,
-        "rating": 7.8
-      },
-      "next": {
-        "event": "Trendyol Süper Lig",
         "opponent": "Çaykur Rizespor",
         "venue": "home",
         "date": "12.21",
-        "time_kst": "01:00"
-      }
+        "team_score": 1,
+        "opponent_score": 0,
+        "result": "W",
+        "player_status": "DNP",
+        "minutes": 0,
+        "goals": 0,
+        "assists": 0,
+        "rating": null
+      },
+      "next": null
     },
     {
       "player": "백승호",
