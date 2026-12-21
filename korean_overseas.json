@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-21 06:13:23 KST",
+  "updated": "2026-12-21 13:35:38 KST",
   "hot_issues": [
     {
       "headline": "황희찬 1골 (FC Schalke 04 2-1 승) · 12.21",
-      "detail": "Bundesliga vs Borussia M'gladbach | 82분 출전 | 평점 8.1"
+      "detail": "Bundesliga vs Borussia M'gladbach | 82분 출전 | 평점 7.9"
     },
     {
       "headline": "엄지성 1골 (Swansea City 1-1 무) · 12.19",
@@ -26,7 +26,7 @@
         "minutes": 82,
         "goals": 1,
         "assists": 0,
-        "rating": 8.1
+        "rating": 7.9
       },
       "next": null
     },
