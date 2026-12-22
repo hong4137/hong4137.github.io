@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 23:31:59 KST",
+  "updated": "2026-12-22 09:09:58 KST",
   "hot_issues": [
     {
       "headline": "황희찬 1골 (FC Schalke 04 2-1 승) · 12.21",
@@ -53,14 +53,14 @@
       "player": "황인범",
       "team": "FC Porto",
       "recent": {
-        "event": "Taça de Portugal",
-        "opponent": "União de Leiria",
+        "event": "Liga Portugal Betclic",
+        "opponent": "Famalicão",
         "venue": "away",
-        "date": "12.18",
-        "team_score": 2,
-        "opponent_score": 0,
+        "date": "12.22",
+        "team_score": 4,
+        "opponent_score": 3,
         "result": "W",
-        "player_status": "NOT_IN_SQUAD",
+        "player_status": "DNP",
         "minutes": 0,
         "goals": 0,
         "assists": 0,

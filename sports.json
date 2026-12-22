@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-21 23:31:59 KST",
+  "updated": "2026-12-22 09:09:58 KST",
   "epl": {
     "matchday": 16,
-    "selected_round": 16,
-    "display_matchday": "R16",
+    "selected_round": 17,
+    "display_matchday": "R17",
     "leader": "Arsenal",
     "top4": [
       "Arsenal",
@@ -13,100 +13,96 @@
     ],
     "matches": [
       {
-        "match_id": 560700,
-        "home": "Liverpool",
-        "away": "Tottenham",
-        "kst_time": "12.20 02:30 (KST)",
-        "uk_time": "Saturday 17:30 (UK)",
-        "local": "",
-        "rules": [
-          "Big Match"
-        ],
-        "rule_str": "Big Match",
-        "matchday": 16,
-        "status": "FINISHED",
-        "score": "2-1"
-      },
-      {
-        "match_id": 560699,
-        "home": "Arsenal",
-        "away": "Manchester United",
-        "kst_time": "12.21 01:30 (KST)",
+        "match_id": 560703,
+        "home": "Manchester United",
+        "away": "Nottingham Forest",
+        "kst_time": "12.28 01:30 (KST)",
         "uk_time": "Sunday 16:30 (UK)",
         "local": "",
         "rules": [
-          "Big Match",
-          "Prime Time",
-          "Leader"
+          "Prime Time"
         ],
-        "rule_str": "Big Match, Prime Time, Leader",
-        "matchday": 16,
-        "status": "FINISHED",
-        "score": "3-2"
+        "rule_str": "Prime Time",
+        "matchday": 17,
+        "status": "SCHEDULED",
+        "score": "-"
       },
       {
-        "match_id": 560695,
-        "home": "Brentford",
-        "away": "Newcastle United",
-        "kst_time": "12.19 21:30 (KST)",
+        "match_id": 560702,
+        "home": "Aston Villa",
+        "away": "Leeds United",
+        "kst_time": "12.26 21:30 (KST)",
         "uk_time": "Saturday 12:30 (UK)",
         "local": "",
         "rules": [
           "Early KO"
         ],
         "rule_str": "Early KO",
-        "matchday": 16,
-        "status": "FINISHED",
-        "score": "1-4"
+        "matchday": 17,
+        "status": "SCHEDULED",
+        "score": "-"
+      },
+      {
+        "match_id": 560704,
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "kst_time": "12.28 04:00 (KST)",
+        "uk_time": "Sunday 19:00 (UK)",
+        "local": "",
+        "rules": [
+          "Leader"
+        ],
+        "rule_str": "Leader",
+        "matchday": 17,
+        "status": "SCHEDULED",
+        "score": "-"
       }
     ],
     "selected_matches": [
       {
-        "match_id": 560700,
-        "home": "Liverpool",
-        "away": "Tottenham",
-        "kst_time": "12.20 02:30 (KST)",
-        "uk_time": "Saturday 17:30 (UK)",
-        "local": "",
-        "rules": [
-          "Big Match"
-        ],
-        "rule_str": "Big Match",
-        "matchday": 16,
-        "status": "FINISHED",
-        "score": "2-1"
-      },
-      {
-        "match_id": 560699,
-        "home": "Arsenal",
-        "away": "Manchester United",
-        "kst_time": "12.21 01:30 (KST)",
+        "match_id": 560703,
+        "home": "Manchester United",
+        "away": "Nottingham Forest",
+        "kst_time": "12.28 01:30 (KST)",
         "uk_time": "Sunday 16:30 (UK)",
         "local": "",
         "rules": [
-          "Big Match",
-          "Prime Time",
-          "Leader"
+          "Prime Time"
         ],
-        "rule_str": "Big Match, Prime Time, Leader",
-        "matchday": 16,
-        "status": "FINISHED",
-        "score": "3-2"
+        "rule_str": "Prime Time",
+        "matchday": 17,
+        "status": "SCHEDULED",
+        "score": "-"
       },
       {
-        "match_id": 560695,
-        "home": "Brentford",
-        "away": "Newcastle United",
-        "kst_time": "12.19 21:30 (KST)",
+        "match_id": 560702,
+        "home": "Aston Villa",
+        "away": "Leeds United",
+        "kst_time": "12.26 21:30 (KST)",
         "uk_time": "Saturday 12:30 (UK)",
         "local": "",
         "rules": [
           "Early KO"
         ],
         "rule_str": "Early KO",
-        "matchday": 16,
-        "status": "FINISHED",
-        "score": "1-4"
+        "matchday": 17,
+        "status": "SCHEDULED",
+        "score": "-"
+      },
+      {
+        "match_id": 560704,
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "kst_time": "12.28 04:00 (KST)",
+        "uk_time": "Sunday 19:00 (UK)",
+        "local": "",
+        "rules": [
+          "Leader"
+        ],
+        "rule_str": "Leader",
+        "matchday": 17,
+        "status": "SCHEDULED",
+        "score": "-"
       }
     ]
   },
@@ -267,7 +263,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-21 23:31:59 (KST)",
+      "🚀 [Start] 2026-12-22 09:09:58 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -286,11 +282,21 @@
       "   T5. Early KO: 토요일 12:30 UK",
       "   T6. Leader: 1위 팀 포함",
       "   [최대 선정: 3경기]",
-      "   📋 전체: 20경기 (라운드: [16, 17])",
-      "   🎯 선정 대상: R16 (10경기)",
-      "   📊 상태별: {'FINISHED': 9, 'TIMED': 1}",
-      "   🔄 R16 경기 모두 종료 → 새로 선정 불필요",
-      "   ✅ 기존 선정 유지: 3경기 (R16)",
+      "   📋 전체: 23경기 (라운드: [16, 17, 18])",
+      "   🎯 선정 대상: R17 (10경기)",
+      "   📊 상태별: {'TIMED': 10}",
+      "   🔄 라운드 변경: R16 → R17 (새로 선정)",
+      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   🏆 R17에서 3경기 선정:",
+      "      • [T4] Manchester United vs Nottingham Forest [Prime Time] 12.28 01:30 (KST)",
+      "      • [T5] Aston Villa vs Leeds United [Early KO] 12.26 21:30 (KST)",
+      "      • [T6] Crystal Palace vs Arsenal [Leader] 12.28 04:00 (KST)",
+      "   ✅ 새로 선정됨: 3경기 (R17)",
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   ✅ 전적: 46-54 | 순위: -",
