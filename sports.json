@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23 22:17:33 KST",
+  "updated": "2026-12-24 07:39:37 KST",
   "epl": {
     "matchday": 16,
     "selected_round": 17,
@@ -116,19 +116,19 @@
     },
     "schedule": [
       {
-        "opp": "Clippers",
-        "date": "12.24",
-        "kst_time": "12:30",
-        "local_time": "7:30 PM PT",
-        "location": "away",
-        "venue": "@ LA",
-        "channel": ""
-      },
-      {
         "opp": "Nuggets",
         "date": "12.26",
         "kst_time": "12:30",
         "local_time": "7:30 PM PT",
+        "location": "home",
+        "venue": "Chase Center",
+        "channel": ""
+      },
+      {
+        "opp": "Timberwolves",
+        "date": "12.28",
+        "kst_time": "10:30",
+        "local_time": "5:30 PM PT",
         "location": "home",
         "venue": "Chase Center",
         "channel": ""
@@ -263,7 +263,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-23 22:17:33 (KST)",
+      "🚀 [Start] 2026-12-24 07:39:37 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -301,8 +301,8 @@
       "   ✅ 전적: 46-54 | 순위: -",
       "   ✅ 최근 경기: vs Mavericks L (118-128)",
       "   ✅ 다음 일정: 2경기",
-      "      ✈️ 12.24 vs Clippers | 12:30 KST | @ LA",
       "      🏠 12.26 vs Nuggets | 12:30 KST | Chase Center",
+      "      🏠 12.28 vs Timberwolves | 10:30 KST | Chase Center",
       "\n🏎️ [Step 4/5] F1 (v2.5: 순위 + 세부 스케줄)...",
       "   [F1] 드라이버 순위 조회...",
       "      ✅ 순위 직접 파싱 성공 (www.formula1.com): 22명",
