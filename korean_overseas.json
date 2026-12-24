@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 22:27:15 KST",
+  "updated": "2026-12-25 07:34:49 KST",
   "hot_issues": [
     {
       "headline": "황희찬 1골 (FC Schalke 04 2-1 승) · 12.21",
@@ -97,18 +97,18 @@
       "player": "오현규",
       "team": "Beşiktaş JK",
       "recent": {
-        "event": "Trendyol Süper Lig",
-        "opponent": "Çaykur Rizespor",
+        "event": "Turkiye Kupasi, Knockout stage",
+        "opponent": "Eskişehirspor",
         "venue": "home",
-        "date": "12.21",
-        "team_score": 3,
+        "date": "12.25",
+        "team_score": 5,
         "opponent_score": 0,
         "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 15,
+        "player_status": "NOT_IN_SQUAD",
+        "minutes": 0,
         "goals": 0,
         "assists": 0,
-        "rating": 6.5
+        "rating": null
       },
       "next": null
     },
