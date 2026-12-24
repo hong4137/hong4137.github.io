@@ -187,6 +187,7 @@ def convert_utc_to_kst(utc_datetime_str):
             'kst_date': kst_dt.strftime("%m.%d"),
             'kst_time': kst_dt.strftime("%H:%M"),
             'kst_full': kst_dt.strftime("%m.%d %H:%M (KST)"),
+            'kst_iso': kst_dt.isoformat(timespec='minutes'),   # 2026-12-24: 연도 포함 — 지난 경기 판정용
             'uk_time': uk_dt.strftime("%H:%M"),
             'uk_day': uk_dt.strftime("%A"),
             'uk_date': uk_dt.strftime("%m.%d"),
@@ -585,20 +586,46 @@ def load_json_safe(file_path, default=None):
 # =============================================================================
 # v2.4 신규: 경기 시간 경과 확인
 # =============================================================================
-def is_match_past(kst_time_str):
+def resolve_kst_datetime(md_hm, iso=None):
+    """경기 시각(KST)을 연도까지 붙여 돌려준다.
+    iso(예 "2027-01-02T22:00+09:00")가 있으면 그것을 쓴다. 없으면 "MM.DD HH:MM" 에
+    오늘에서 가장 가까운 해(작년·올해·내년 중)를 붙인다.
+    2026-12-24: 예전엔 늘 올해를 붙여 12월에 받은 1월 경기를 '지난 경기'로 버렸다(해넘이 버그)."""
+    if iso:
+        try:
+            dt = datetime.datetime.fromisoformat(str(iso).replace('Z', '+00:00'))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=TZ_KST)
+            return dt.astimezone(TZ_KST)
+        except Exception:
+            pass
+    clean = str(md_hm or "").replace(" (KST)", "").strip()
+    m = re.match(r'^(\d{1,2})\.(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?', clean)
+    if not m:
+        return None
+    month, day = int(m.group(1)), int(m.group(2))
+    hour, minute = (int(m.group(3)), int(m.group(4))) if m.group(3) else (0, 0)
+    now = get_kst_now()
+    best = None
+    for year in (now.year - 1, now.year, now.year + 1):
+        try:
+            cand = datetime.datetime(year, month, day, hour, minute, tzinfo=TZ_KST)
+        except ValueError:      # 2월 29일 등
+            continue
+        if best is None or abs((cand - now).total_seconds()) < abs((best - now).total_seconds()):
+            best = cand
+    return best
+
+
+def is_match_past(kst_time_str, iso=None):
     """
     v2.4: 경기 시간이 3시간 이상 지났는지 확인 (경기 종료 여유)
-    kst_time_str 예: "02.23 01:30 (KST)"
+    kst_time_str 예: "02.23 01:30 (KST)" / iso 예: "2027-02-23T01:30+09:00"
     """
-    try:
-        kst_now = get_kst_now()
-        clean = kst_time_str.replace(" (KST)", "").strip()
-        year = kst_now.year
-        match_dt = datetime.datetime.strptime(f"{year}.{clean}", "%Y.%m.%d %H:%M")
-        match_dt = match_dt.replace(tzinfo=TZ_KST)
-        return kst_now > match_dt + timedelta(hours=3)
-    except:
+    match_dt = resolve_kst_datetime(kst_time_str, iso)
+    if not match_dt:
         return False
+    return get_kst_now() > match_dt + timedelta(hours=3)
 
 def select_matches_from_round(matches, top_4, leader, serper_key=None):
     """
@@ -644,6 +671,7 @@ def select_matches_from_round(matches, top_4, leader, serper_key=None):
                 'home': home_norm,
                 'away': away_norm,
                 'kst_time': time_info['kst_full'],
+                'kst_iso': time_info.get('kst_iso'),
                 'uk_time': f"{time_info['uk_day']} {time_info['uk_time']} (UK)",
                 'local': channel or '',
                 'rules': rules,
@@ -771,14 +799,14 @@ def process_epl_matches(matches, top_4, leader, serper_key=None, existing_data=N
                         has_in_play = True
                         all_finished = False
                     else:
-                        if is_match_past(sel_match.get('kst_time', '')):
+                        if is_match_past(sel_match.get('kst_time', ''), sel_match.get('kst_iso')):
                             log(f"      ⏰ 강제 FINISHED: {sel_match['home']} vs {sel_match['away']}")
                             status = 'FINISHED'
                             score = 'N/A'
                         else:
                             all_finished = False
                 else:
-                    if is_match_past(sel_match.get('kst_time', '')):
+                    if is_match_past(sel_match.get('kst_time', ''), sel_match.get('kst_iso')):
                         status = 'FINISHED'
                         score = 'N/A'
                     elif status != 'FINISHED':
@@ -1148,14 +1176,15 @@ def inject_allstar_data(nba_data, kst_now):
 # =============================================================================
 
 # 코리안리거 추적 대상 (하이브리드 소스: API 우선 → 검색 폴백)
+# 2026-12-24: 1순위 출처는 ESPN 팀 일정(espn_team_id, 모든 대회·친선전 제외). 무료·키 없음.
+#   손흥민은 TheSportsDB eventsnext 가 시즌 개막전 대신 8월 리그스컵을 첫 경기로 줘서 뺐다.
 KOREAN_PLAYERS = [
     {"player": "이강인", "team_label": "ATM", "team_name": "Atletico Madrid",
-     "team_id": 78, "competition_label": "La Liga", "thesportsdb_url": None},
+     "team_id": 78, "espn_team_id": 1068, "competition_label": "La Liga", "thesportsdb_url": None},
     {"player": "김민재", "team_label": "Bayern", "team_name": "Bayern Munich",
-     "team_id": 5, "competition_label": "Bundesliga", "thesportsdb_url": None},
+     "team_id": 5, "espn_team_id": 132, "competition_label": "Bundesliga", "thesportsdb_url": None},
     {"player": "손흥민", "team_label": "LAFC", "team_name": "LAFC",
-     "team_id": None, "competition_label": "MLS",
-     "thesportsdb_url": "https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id=136050"},
+     "team_id": None, "espn_team_id": 18966, "competition_label": "MLS", "thesportsdb_url": None},
 ]
 
 # 해외파 코리안리거 돋보기 — 위 KOREAN_PLAYERS 3인은 별도 파이프라인으로 유지
@@ -1214,12 +1243,8 @@ def format_match_round_label(match, fallback_label):
         return f"{short} R{matchday}"
     return short
 
-# 하드코딩 — F1_2026_CALENDAR와 동일한 관리 방식. API/검색 모두 실패 시 최종 폴백.
-KOREAN_PLAYERS_DEFAULT_FALLBACK = {
-    "이강인": {"opponent": "Málaga CF", "venue": "home", "kst_date": "08.20", "kst_time": "04:00", "competition": "La Liga R1"},
-    "김민재": {"opponent": "VfB Stuttgart", "venue": "home", "kst_date": "08.29", "kst_time": "03:30", "competition": "Bundesliga R1"},
-    "손흥민": {"opponent": "Portland Timbers", "venue": "home", "kst_date": "08.23", "kst_time": "11:30", "competition": "MLS"},
-}
+# 2026-12-24: 하드코딩 예비 일정(KOREAN_PLAYERS_DEFAULT_FALLBACK, 8월 개막전)은 없앴다.
+#   해가 바뀌면 지난 경기가 '다음 경기'처럼 남았다. 못 찾으면 '일정 미정'(NO_SCHEDULE)·'수집 실패'(FETCH_FAILED)로 둔다.
 
 # =============================================================================
 # F1 함수 - v2.5 (순위 + 세부 스케줄)
@@ -1951,6 +1976,66 @@ def search_f1_data(serper_key, gemini_key=None):
 # =============================================================================
 # Korean Players 데이터 수집 함수
 # =============================================================================
+ESPN_ALL_SCHEDULE = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/{}/schedule?fixture=true"
+NO_SCHEDULE = "NO_SCHEDULE"   # 출처가 답은 했는데 앞으로 잡힌 경기가 없음 (수집 실패와 구분)
+
+
+def get_korean_player_match_from_espn(espn_team_id, team_name):
+    """ESPN 팀 일정(모든 대회)에서 가장 가까운 다음 공식 경기.
+    돌려주는 값: 경기 dict / NO_SCHEDULE(앞으로 공식 경기 없음) / None(수집 실패)"""
+    if not espn_team_id:
+        return None
+    try:
+        r = requests.get(ESPN_ALL_SCHEDULE.format(espn_team_id), timeout=10)
+        if r.status_code != 200:
+            log(f"   ⚠️ ESPN 일정 실패({team_name}): {r.status_code}")
+            return None
+        events = r.json().get("events")
+        if events is None:
+            return None
+        now = get_kst_now()
+        upcoming = []
+        for e in events:
+            league = (e.get("league") or {})
+            lname = league.get("abbreviation") or league.get("name") or ""
+            if "friendly" in lname.lower():
+                continue
+            comp = (e.get("competitions") or [{}])[0]
+            if ((comp.get("status") or {}).get("type") or {}).get("state") not in (None, "pre"):
+                continue
+            time_info = convert_utc_to_kst(e.get("date", ""))
+            if not time_info or time_info["datetime_kst"] <= now:
+                continue
+            upcoming.append((time_info["datetime_kst"], e, comp, time_info, lname))
+        if not upcoming:
+            return NO_SCHEDULE
+        upcoming.sort(key=lambda x: x[0])
+        _, e, comp, time_info, lname = upcoming[0]
+        me = them = None
+        for c in comp.get("competitors") or []:
+            if str((c.get("team") or {}).get("id")) == str(espn_team_id):
+                me = c
+            else:
+                them = c
+        if not me or not them:
+            return None
+        time_known = e.get("timeValid") is not False
+        return {
+            "opponent": (them.get("team") or {}).get("displayName") or "-",
+            "venue": "home" if me.get("homeAway") == "home" else "away",
+            "kst_date": time_info["kst_date"],
+            # 시각 미확정(timeValid false)이면 ESPN 자리표시 시각을 보여 주지 않는다
+            "kst_time": time_info["kst_time"] if time_known else "미정",
+            "kst_iso": time_info["kst_iso"],
+            "competition": lname or "-",
+            "status": "SCHEDULED",
+            "source": "espn",
+        }
+    except Exception as ex:
+        log(f"   ⚠️ ESPN 일정 예외({team_name}): {ex}")
+        return None
+
+
 def get_korean_player_match_from_thesportsdb(event_url, team_name):
     """TheSportsDB 무료 API로 다음 경기 조회 (Serper 크레딧 소진과 무관하게 항상 사용 가능)"""
     try:
@@ -1992,6 +2077,7 @@ def get_korean_player_match_from_thesportsdb(event_url, team_name):
             "venue": "home" if is_home else "away",
             "kst_date": time_info["kst_date"],
             "kst_time": time_info["kst_time"],
+            "kst_iso": time_info.get("kst_iso"),
             "competition": competition,
             "status": "SCHEDULED",
         }
@@ -2028,6 +2114,7 @@ def get_korean_player_match_from_api(team_id, football_key, fallback_label):
             "venue": "home" if is_home else "away",
             "kst_date": time_info["kst_date"],
             "kst_time": time_info["kst_time"],
+            "kst_iso": time_info.get("kst_iso"),
             "competition": format_match_round_label(m, fallback_label),
             "status": "SCHEDULED",
         }
@@ -2081,6 +2168,7 @@ def get_korean_player_match_from_search(team_name, serper_key, gemini_key, fallb
             "venue": data.get("venue", "-"),
             "kst_date": time_info["kst_date"],
             "kst_time": time_info["kst_time"],
+            "kst_iso": time_info.get("kst_iso"),
             "competition": data.get("competition") or fallback_label,
             "status": "SCHEDULED",
         }
@@ -2092,15 +2180,19 @@ def is_future_match(entry):
     """분리 저장된 KST 날짜와 시간으로 아직 지나지 않은 경기인지 확인한다."""
     kst_date = entry.get("kst_date", "-")
     kst_time = entry.get("kst_time", "-")
+    if entry.get("kst_iso"):
+        return not is_match_past("", entry.get("kst_iso"))
     if kst_date in ("-", None) or kst_time in ("-", None):
         return False
     combined = f"{kst_date} {kst_time} (KST)"
-    return not is_match_past(combined)
+    return not is_match_past(combined, entry.get("kst_iso"))
 
 
 def get_korean_players_data(football_key, serper_key, gemini_key, existing_data=None):
     """코리안리거 3인 다음 경기 데이터 수집
-    우선순위: TheSportsDB → API 조회 → 검색 폴백 → 기존 sports.json 데이터 유지 → 기본 예상 매치업
+    우선순위: ESPN 팀 일정 → TheSportsDB → football-data → 웹 검색 → 기존 sports.json 의 아직 안 지난 경기
+    못 찾으면: 출처가 '앞으로 경기 없음'이라 답했으면 NO_SCHEDULE(일정 미정), 아니면 FETCH_FAILED(수집 실패).
+    2026-12-24: 하드코딩 8월 예비 일정은 더 이상 넣지 않는다.
     """
     existing_list = (existing_data or {}).get("korean_players") or []
     existing_by_player = {e.get("player"): e for e in existing_list if e.get("player")}
@@ -2108,16 +2200,24 @@ def get_korean_players_data(football_key, serper_key, gemini_key, existing_data=
     results = []
     for p in KOREAN_PLAYERS:
         match_info = None
-        if p.get("thesportsdb_url"):
-            match_info = get_korean_player_match_from_thesportsdb(p["thesportsdb_url"], p["team_name"])
-        if not match_info and p["team_id"]:
-            match_info = get_korean_player_match_from_api(p["team_id"], football_key, p["competition_label"])
-        if not match_info:
-            match_info = get_korean_player_match_from_search(p["team_name"], serper_key, gemini_key, p["competition_label"])
-
-        if match_info and not is_future_match(match_info):
-            log(f"   ⚠️ {p['player']} 검색 결과가 과거 날짜({match_info.get('kst_date', '-')}) → 폐기")
-            match_info = None
+        said_none = False
+        sources = [
+            lambda: get_korean_player_match_from_espn(p.get("espn_team_id"), p["team_name"]),
+            lambda: get_korean_player_match_from_thesportsdb(p["thesportsdb_url"], p["team_name"]) if p.get("thesportsdb_url") else None,
+            lambda: get_korean_player_match_from_api(p["team_id"], football_key, p["competition_label"]) if p["team_id"] else None,
+            lambda: get_korean_player_match_from_search(p["team_name"], serper_key, gemini_key, p["competition_label"]),
+        ]
+        for src in sources:
+            got = src()
+            if got == NO_SCHEDULE:
+                said_none = True
+                continue
+            if got and not is_future_match(got):
+                log(f"   ⚠️ {p['player']} 출처가 지난 경기({got.get('kst_date', '-')})를 줌 → 버림")
+                got = None
+            if got:
+                match_info = got
+                break
 
         if match_info:
             entry = {
@@ -2127,41 +2227,32 @@ def get_korean_players_data(football_key, serper_key, gemini_key, existing_data=
                 "venue": match_info["venue"],
                 "kst_date": match_info["kst_date"],
                 "kst_time": match_info["kst_time"],
+                "kst_iso": match_info.get("kst_iso"),
                 "competition": match_info["competition"],
                 "status": match_info["status"],
             }
             log(f"   ✅ {p['player']} ({p['team_label']}): vs {entry['opponent']} | {entry['kst_date']} {entry['kst_time']} KST")
         else:
             existing_entry = existing_by_player.get(p["player"])
-            existing_has_schedule = (
-                existing_entry
-                and existing_entry.get("opponent", "-") not in ("-", None)
-                and existing_entry.get("kst_date", "-") not in ("-", None)
-                and existing_entry.get("kst_time", "-") not in ("-", None)
-                and existing_entry.get("competition", "-") not in ("-", None)
-                and is_future_match(existing_entry)
-            )
-            if existing_has_schedule:
+            if (existing_entry and existing_entry.get("status") == "SCHEDULED"
+                    and existing_entry.get("opponent", "-") not in ("-", None)
+                    and is_future_match(existing_entry)):
                 entry = existing_entry
                 log(f"   ⚠️ {p['player']} 수집 실패 → 기존 데이터 유지 (vs {entry.get('opponent', '-')})")
             else:
-                if existing_entry and not is_future_match(existing_entry):
-                    log(f"   ⚠️ {p['player']} 기존 데이터 만료(과거 경기: {existing_entry.get('kst_date', '-')}) → 폴백으로 대체")
-                fb = KOREAN_PLAYERS_DEFAULT_FALLBACK.get(p["player"], {})
+                status = NO_SCHEDULE if said_none else "FETCH_FAILED"
                 entry = {
                     "player": p["player"],
                     "team": p["team_label"],
-                    "opponent": fb.get("opponent", "-"),
-                    "venue": fb.get("venue", "-"),
-                    "kst_date": fb.get("kst_date", "-"),
-                    "kst_time": fb.get("kst_time", "-"),
-                    "competition": fb.get("competition", p["competition_label"]),
-                    "status": "ESTIMATED",
+                    "opponent": "-",
+                    "venue": "-",
+                    "kst_date": "-",
+                    "kst_time": "-",
+                    "kst_iso": None,
+                    "competition": p["competition_label"],
+                    "status": status,
                 }
-                if not is_future_match(entry):
-                    log(f"   🚨 {p['player']} 폴백 데이터도 만료됨(과거: {entry['kst_date']} {entry['kst_time']}) — KOREAN_PLAYERS_DEFAULT_FALLBACK 수동 갱신 필요! (vs {entry['opponent']})")
-                else:
-                    log(f"   ⚠️ {p['player']} 수집 실패, 기존 데이터 없음 → 기본 예상 일정 사용 (vs {entry['opponent']})")
+                log(f"   {'ℹ️' if said_none else '🚨'} {p['player']}: {'앞으로 잡힌 공식 경기 없음 → 일정 미정' if said_none else '모든 출처 수집 실패 → 수집 실패 표시'}")
         results.append(entry)
     return results
 
@@ -2214,6 +2305,7 @@ def get_overseas_team_next_match(team_id, team_label):
                 "venue": "home" if is_home else "away",
                 "kst_date": time_info["kst_date"],
                 "kst_time": time_info["kst_time"],
+                "kst_iso": time_info.get("kst_iso"),
                 "competition": competition,
                 "status": "SCHEDULED",
             }
@@ -2262,6 +2354,7 @@ def get_overseas_team_last_match(team_id, team_label):
                 "venue": "home" if is_home else "away",
                 "kst_date": time_info["kst_date"],
                 "kst_time": time_info["kst_time"],
+                "kst_iso": time_info.get("kst_iso"),
                 "competition": competition,
                 "result": result,
                 "goals_for": goals_for,
@@ -2404,6 +2497,12 @@ def append_history(history, player, new_record, cap=10):
     return history
 
 
+def _match_year(m):
+    """경기 dict 의 연도 (kst_iso 우선, 없으면 가장 가까운 해)."""
+    dt = resolve_kst_datetime(f"{m.get('kst_date', '')} {m.get('kst_time', '')}", m.get("kst_iso"))
+    return dt.year if dt else get_kst_now().year
+
+
 def _same_overseas_match(cached, latest):
     if not cached or not latest:
         return False
@@ -2435,6 +2534,7 @@ def get_korean_overseas_data(serper_key, existing_history=None, existing_data=No
                 "venue": existing_entry.get("venue", "-"),
                 "kst_date": existing_entry.get("kst_date", "-"),
                 "kst_time": existing_entry.get("kst_time", "-"),
+                "kst_iso": existing_entry.get("kst_iso"),
                 "competition": existing_entry.get("competition", "-"),
                 "status": existing_entry.get("status", "SCHEDULED"),
             }
@@ -2459,7 +2559,7 @@ def get_korean_overseas_data(serper_key, existing_history=None, existing_data=No
                 serper_key,
                 espn_player_id=player.get("espn_player_id"),
                 match_context=(
-                    f"{get_kst_now().year} {team_result.get('kst_date')} "
+                    f"{_match_year(team_result)} {team_result.get('kst_date')} "
                     f"{team_result.get('goals_for')}-{team_result.get('goals_against')}"
                 ),
                 include_involvement=True,
@@ -2491,6 +2591,7 @@ def get_korean_overseas_data(serper_key, existing_history=None, existing_data=No
             "venue": (schedule_info or {}).get("venue", "-"),
             "kst_date": (schedule_info or {}).get("kst_date", "-"),
             "kst_time": (schedule_info or {}).get("kst_time", "-"),
+            "kst_iso": (schedule_info or {}).get("kst_iso"),
             "status": (schedule_info or {}).get("status", "UNKNOWN"),
             "team_result": team_result,
             "involvement": involvement,
@@ -3224,6 +3325,7 @@ def get_worldcup_data(football_key):
             "away":     away,
             "kst_date": time_info["kst_date"],
             "kst_time": time_info["kst_time"],
+            "kst_iso": time_info.get("kst_iso"),
             "score":    score,
             "status":   status,
             "group":    group

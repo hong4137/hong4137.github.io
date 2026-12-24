@@ -716,7 +716,7 @@
                 const matchLine = competition
                     ? `🏆 ${competition} · ${locIcon} ${vsLabel}${opponent}`
                     : `${locIcon} ${vsLabel}${opponent}`;
-                const dateText = p.kst_date && p.kst_date !== '-' ? p.kst_date : 'TBD';
+                const dateText = p.status === 'FETCH_FAILED' ? '수집 실패' : (p.kst_date && p.kst_date !== '-' ? p.kst_date : '일정 미정');
                 const timeText = p.kst_time && p.kst_time !== '-' ? `${p.kst_time} KST` : '';
                 h += `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:6px; background:rgba(255,255,255,0.03);">` +
                         `<div>` +
@@ -874,6 +874,6 @@
         if (!window.matchMedia('(min-width: 768px)').matches) window.oldStart();
         if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
     </script>
-    <script src="/pc.js?v=20261219a"></script>
+    <script src="/pc.js?v=20261224a"></script>
 </body>
 </html>

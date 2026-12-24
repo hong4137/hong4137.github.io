@@ -114,6 +114,15 @@
     });
     return best;
   }
+  // "MM.DD HH:MM" 또는 연도 포함 iso → 시각(ms). 연도가 없으면 mdDiff 와 같은 '가장 가까운 해'
+  //   2026-12-24: EPL 정렬이 문자열 비교라 12.31 경기가 01.01 경기 뒤로 갔다(해넘이)
+  function mdTs(md, iso) {
+    if (iso) { var t = Date.parse(iso); if (!isNaN(t)) return t; }
+    var m = /^(\d{1,2})\.(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/.exec(String(md || '')); if (!m) return null;
+    var n = mdDiff(m[1] + '.' + m[2]); if (n == null) return null;
+    var base = Date.parse(seoulYMD() + 'T00:00:00+09:00');
+    return base + n * 864e5 + ((+m[3] || 0) * 60 + (+m[4] || 0)) * 6e4;
+  }
   // "2026-11-19 16:09:46 KST" → 몇 시간 전
   function ageHours(kst) { var m = /(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/.exec(kst || ''); if (!m) return null; return (Date.now() - Date.parse(m[1] + 'T' + m[2] + ':00+09:00')) / 36e5; }
   function md(ymd) { return ymd.slice(5, 7) + '.' + ymd.slice(8, 10); }
@@ -350,7 +359,7 @@
     $('pcEplMeta').textContent = (e && (e.display_matchday || (e.matchday ? 'R' + e.matchday : ''))) || '';
     var ms = (e && e.matches) || [];
     if (!ms.length) { box.appendChild(el('div', 'empty', '이번 라운드 경기 정보 없음')); return; }
-    ms = ms.slice().sort(function (a, b) { return String(a.kst_time).localeCompare(String(b.kst_time)); });
+    ms = ms.slice().sort(function (a, b) { return (mdTs(a.kst_time, a.kst_iso) || 0) - (mdTs(b.kst_time, b.kst_iso) || 0); });
     ms.forEach(function (m) {
       var t = String(m.kst_time || '').replace(/\s*\(KST\)\s*/, '');
       var rk = (m.rules || [])[0], rl = RULE_KO[rk] || [rk || '', 0];
@@ -362,9 +371,12 @@
   function renderKorean(list, sportsAge) {
     var box = $('pcKr'); box.innerHTML = '';
     (list || []).slice().sort(function (a, b) { var x = mdDiff(a.kst_date), y = mdDiff(b.kst_date); return (x == null ? 999 : (x < 0 ? 500 + x : x)) - (y == null ? 999 : (y < 0 ? 500 + y : y)); }).forEach(function (p) {
+      var comp = String(p.competition || '').replace(/\s*R\d+$/, '');
+      // 2026-12-24: 수집기가 '일정 미정'(출처에 앞으로 잡힌 경기 없음)과 '수집 실패'를 나눠 준다
+      if (p.status === 'NO_SCHEDULE') { box.appendChild(row('미정', midWithSub(p.player, '일정 미정'), el('span', 'tag', comp))); return; }
+      if (p.status === 'FETCH_FAILED') { var ft = staleTag('수집 실패'); ft.title = '일정 출처를 모두 읽지 못함'; box.appendChild(row('-', midWithSub(p.player, '일정 확인 안 됨'), ft)); return; }
       var n = mdDiff(p.kst_date), stale = n == null || n < 0;
       var vs = (p.venue === 'away' ? '@ ' : 'vs ') + (p.opponent && p.opponent !== '-' ? p.opponent : '미정');
-      var comp = String(p.competition || '').replace(/\s*R\d+$/, '');
       var tag = stale ? staleTag('갱신 멈춤') : el('span', 'tag', comp);
       if (stale) tag.title = '수집 실패로 지난 경기가 남아 있음';
       box.appendChild(row((p.kst_date || '-') + ' ' + (p.kst_time && p.kst_time !== '-' ? p.kst_time : ''), midWithSub(p.player, vs), tag));
@@ -413,10 +425,9 @@
     var L = el('div'), R = el('div');
     st.slice(0, 5).forEach(function (d, i) { var x = el('div', 'x'); x.appendChild(el('span', 'num', String(d.pos || i + 1))).style.color = 'var(--muted)'; x.appendChild(document.createTextNode((d.driver || '').split(' ').pop())); x.appendChild(el('span', 'num', String(d.points || 0))); L.appendChild(x); });
     if (!st.length) L.appendChild(el('div', 'empty', '순위 준비 중'));
-    var year = seoulYMD().slice(0, 4);
     sc.forEach(function (s) {
-      var past = false; var m = /^(\d{2})\.(\d{2})$/.exec(s.date || '');
-      if (m && s.kst_time) past = Date.parse(year + '-' + m[1] + '-' + m[2] + 'T' + s.kst_time + ':00+09:00') + 2 * 36e5 < Date.now();
+      var past = false, ts = /^\d{1,2}:\d{2}$/.test(s.kst_time || '') ? mdTs((s.date || '') + ' ' + s.kst_time) : null;
+      if (ts != null) past = ts + 2 * 36e5 < Date.now();
       var x = el('div', 'x' + (s.name === 'Race' ? ' race' : /Qualifying/.test(s.name) ? ' q' : '') + (past ? ' past' : ''));
       x.appendChild(el('span', 'num', (s.date || '') + ' ' + (s.kst_time || ''))); x.appendChild(el('span', '', SESS_KO[s.name] || s.name)); R.appendChild(x);
     });
