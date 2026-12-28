@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 06:57:11 KST",
+  "updated": "2026-12-28 14:16:02 KST",
   "epl": {
     "matchday": 17,
     "selected_round": 18,
@@ -25,7 +25,7 @@
         ],
         "rule_str": "Challenger",
         "matchday": 18,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       },
       {
@@ -41,7 +41,7 @@
         ],
         "rule_str": "Leader",
         "matchday": 18,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       }
     ],
@@ -59,7 +59,7 @@
         ],
         "rule_str": "Challenger",
         "matchday": 18,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       },
       {
@@ -75,7 +75,7 @@
         ],
         "rule_str": "Leader",
         "matchday": 18,
-        "status": "SCHEDULED",
+        "status": "TIMED",
         "score": "-"
       }
     ]
@@ -84,9 +84,9 @@
     "record": "46-54",
     "rank": "-",
     "last": {
-      "opp": "Nuggets",
-      "result": "L",
-      "score": "108-116"
+      "opp": "Timberwolves",
+      "result": "W",
+      "score": "105-104"
     },
     "schedule": [
       {
@@ -240,7 +240,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-28 06:57:11 (KST)",
+      "🚀 [Start] 2026-12-28 14:16:02 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -262,19 +262,18 @@
       "   📋 전체: 30경기 (라운드: [17, 18, 19])",
       "   🎯 선정 대상: R18 (10경기)",
       "   📊 상태별: {'TIMED': 10}",
-      "   🔄 라운드 변경: R17 → R18 (새로 선정)",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   🏆 R18에서 2경기 선정:",
-      "      • [T3] Tottenham vs Brighton & Hove Albion [Challenger] 12.30 04:30 (KST)",
-      "      • [T6] Fulham vs Arsenal [Leader] 12.31 04:30 (KST)",
-      "   ✅ 새로 선정됨: 2경기 (R18)",
+      "   📌 기존 선정 유지 (R18)",
+      "      ⏳ Tottenham vs Brighton & Hove Albion [TIMED] -",
+      "      ⏳ Fulham vs Arsenal [TIMED] -",
+      "   ✅ 기존 선정 유지: 2경기 (R18)",
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   ✅ 전적: 46-54 | 순위: -",
-      "   ✅ 최근 경기: vs Nuggets L (108-116)",
+      "   ✅ 최근 경기: vs Timberwolves W (105-104)",
       "   ✅ 다음 일정: 2경기",
       "      ✈️ 12.29 vs Suns | 11:00 KST | @ Phoenix",
       "      🏠 12.31 vs Rockets | 12:00 KST | Chase Center",
