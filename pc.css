@@ -210,9 +210,9 @@
 
 @media (min-width:768px) and (max-width:1180px){
   #pc .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #pc .st-head{height:auto}
-  #pc .top{flex-wrap:wrap;padding-block:8px}
-  #pc .ops{margin-left:auto}
-  #pc .cmd{order:9;margin-left:0;width:100%}
+  #pc .st-head{height:auto;position:relative}
+  #pc .top{flex-wrap:wrap;gap:8px;padding-block:8px}
+  #pc .cmd{order:9;margin-left:0;flex:1 1 300px}
+  #pc .ops{order:10}
 }
 @media (prefers-reduced-motion:reduce){#pc *{transition:none!important;animation:none!important}}
