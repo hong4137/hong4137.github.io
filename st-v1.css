@@ -1,4 +1,4 @@
-/* SharkTalk 디자인 꾸러미 st-v1.0 (2026-12-28)
+/* SharkTalk 디자인 꾸러미 st-v1.1 (2026-12-28)
    정본: sharktalk-brand/step7-system (12-28 사용자 확정). 이 파일은 step8-kit/make_kit.py 가 만든다. 손으로 고치지 않는다.
    서비스에는 복사해 넣고, 판 번호를 서비스 README에 적는다. 값은 확정판과 같다.
    글꼴: Wanted Sans Variable 1.0.3 (SIL OFL 1.1), 대체 Pretendard (SIL OFL 1.1)
@@ -7,7 +7,8 @@
    ② 전체 * box-sizing → st- 부품 안에서만
    ③ .is-ok/.is-warn/.is-danger → .st-ok/.st-warn/.st-danger
    ④ 움직임 줄이기 설정의 * → st- 부품 안에서만
-   ⑤ 새 부품: .st-nav(서비스 메뉴), .st-rank(순위 목록), .st-fold(펼침 목록) */
+   ⑤ 새 부품: .st-nav(서비스 메뉴), .st-rank(순위 목록), .st-fold(펼침 목록)
+   v1.1: 순위 모양을 --st-rank-* 토큰으로 뽑음(모습 같음), manifest 상대 경로 */
 @import url("https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css");
 :root {
   --st-c-sky-500: #51B4F8;
@@ -219,13 +220,18 @@
   .st-nav a,.st-body .st-nav a{flex:1 1 0;justify-content:center;min-height:42px;padding:0 4px}
 }
 
-/* 순위 목록: 번호 = 제목(같은 글꼴·크기·색, 둘레 선만). 숫자 값은 오른쪽 고정폭 */
-.st-rank{list-style:none;margin:0;padding:0;border-top:1px solid var(--st-line)}
-.st-rank>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--st-sp-1) var(--st-sp-3);align-items:start;padding:var(--st-sp-3) 0;border-bottom:1px solid var(--st-line)}
-.st-rank .st-num{font-size:var(--st-fs-lg);font-weight:var(--st-fw-title);margin:0}
-.st-rank-title{font-size:var(--st-fs-lg);line-height:var(--st-lh-title);font-weight:var(--st-fw-title);letter-spacing:var(--st-track-title);color:var(--st-text);text-decoration:none;margin:2px 0 0;display:block}
+/* 순위 모양 토큰: .st-rank 와, 클래스를 못 바꾸는 서비스 마크업이 같은 값을 쓴다(README '순위 모양 빌려 쓰기') */
+:root,[data-theme]{--st-rank-row-pad:var(--st-sp-3) 0;--st-rank-line:1px solid var(--st-line);--st-rank-gap:var(--st-sp-1) var(--st-sp-3);
+  --st-rank-num-size:var(--st-fs-lg);--st-rank-num-weight:var(--st-fw-title);--st-rank-num-border:1.5px solid currentColor;--st-rank-num-radius:var(--st-r-sm);--st-rank-num-box:1.6em;
+  --st-rank-title-size:var(--st-fs-lg);--st-rank-title-weight:var(--st-fw-title);--st-rank-title-lh:var(--st-lh-title);--st-rank-title-track:var(--st-track-title);
+  --st-rank-sub-size:var(--st-fs-sm)}
+/* 순위 목록: 번호 = 제목(같은 글꼴·크기·색, 둘레 선만). 오른쪽 값(.st-rank-val)은 고를 수 있다: 값이 작은 부가 정보면 설명 줄에 둔다 */
+.st-rank{list-style:none;margin:0;padding:0;border-top:var(--st-rank-line)}
+.st-rank>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--st-rank-gap);align-items:start;padding:var(--st-rank-row-pad);border-bottom:var(--st-rank-line)}
+.st-rank .st-num{font-size:var(--st-rank-num-size);font-weight:var(--st-rank-num-weight);border:var(--st-rank-num-border);border-radius:var(--st-rank-num-radius);min-width:var(--st-rank-num-box);height:var(--st-rank-num-box);margin:0}
+.st-rank-title{font-size:var(--st-rank-title-size);line-height:var(--st-rank-title-lh);font-weight:var(--st-rank-title-weight);letter-spacing:var(--st-rank-title-track);color:var(--st-text);text-decoration:none;margin:2px 0 0;display:block}
 a.st-rank-title:hover{text-decoration:underline;text-decoration-color:var(--st-accent)}
-.st-rank-sub{margin:var(--st-sp-1) 0 0;font-size:var(--st-fs-sm);color:var(--st-text-muted);line-height:1.55}
+.st-rank-sub{margin:var(--st-sp-1) 0 0;font-size:var(--st-rank-sub-size);color:var(--st-text-muted);line-height:1.55}
 .st-rank-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--st-sp-2)}
 .st-rank-val{font-variant-numeric:tabular-nums;font-weight:var(--st-fw-title);font-size:var(--st-fs-lg);white-space:nowrap;padding-top:2px}
 .st-rank-val small{display:block;text-align:right;font-size:var(--st-fs-xs);font-weight:var(--st-fw-label);color:var(--st-text-muted)}

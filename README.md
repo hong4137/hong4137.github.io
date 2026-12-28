@@ -25,7 +25,7 @@ git push
 
 ## 디자인
 
-SharkTalk 디자인 꾸러미 **`st-v1.0`** (`st-v1.css`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 복사해 쓴다. 이 파일들은 여기서 고치지 않는다. 서비스 CSS 는 `--st-*` 쓰임 이름만 쓴다. 밝은·어두운 화면은 기기 설정을 따른다.
+SharkTalk 디자인 꾸러미 **`st-v1.1`** (`st-v1.css`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 복사해 쓴다. 이 파일들은 여기서 고치지 않는다. 서비스 CSS 는 `--st-*` 쓰임 이름만 쓴다. 밝은·어두운 화면은 기기 설정을 따른다.
 
 ## 구조
 

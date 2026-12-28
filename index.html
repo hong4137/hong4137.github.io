@@ -497,7 +497,7 @@
             for (const [id, zone] of Object.entries(tz)) { document.getElementById(id).textContent = now.toLocaleTimeString('ko-KR', { timeZone: zone, hour: '2-digit', minute: '2-digit', hour12: false }); }
         }
 
-        // 시세 색: 오름 빨강 · 내림 파랑 (샤크토크 공통, 2026-12-28). 값은 st-v1.0 의 --st-up / --st-down (모드별).
+        // 시세 색: 오름 빨강 · 내림 파랑 (샤크토크 공통, 2026-12-28). 값은 st-v1.1 의 --st-up / --st-down (모드별).
         // 위젯은 iframe 이라 CSS 가 닿지 않아 설정값으로 넘긴다. 부호(+/−)는 위젯이 숫자 앞에 붙인다.
         // changeUpColor·changeDownColor 는 위젯 스크립트가 받는 이름이지만 공식 문서에는 없다 → 초록으로 돌아오면 여기부터 본다.
         window.stIsDark = function () { return window.matchMedia('(prefers-color-scheme: dark)').matches; };
