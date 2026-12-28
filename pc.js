@@ -337,7 +337,7 @@
     c.innerHTML = '<div class="tvz tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
     var box = c.firstChild;
     var s = document.createElement('script'); s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js'; s.async = true;
-    s.innerHTML = JSON.stringify(Object.assign({ colorTheme: 'dark', dateRange: '12M', showChart: true, locale: 'kr', largeChartUrl: '', isTransparent: true, showSymbolLogo: true, showFloatingTooltip: false, width: '100%', height: '100%', gridLineColor: 'rgba(255,255,255,0.04)', scaleFontColor: '#8A96A8', symbolActiveColor: 'rgba(255,122,46,0.12)', tabs: [{ title: '관심 종목', symbols: stocks }] }, window.stQuoteColors()));
+    s.innerHTML = JSON.stringify(Object.assign({ dateRange: '12M', showChart: true, locale: 'kr', largeChartUrl: '', isTransparent: true, showSymbolLogo: true, showFloatingTooltip: false, width: '100%', height: '100%', tabs: [{ title: '관심 종목', symbols: stocks }] }, window.stQuoteColors()));
     box.appendChild(s);
   }
   window.pcRenderMarket = renderMarket;
@@ -513,28 +513,30 @@
     }
     // 낮 쪽 빛·격자는 1분마다 한 번만 다시 그린다 (맥박만 매 프레임)
     function base(W, H) {
-      var key = W + 'x' + H + ':' + Math.floor(Date.now() / 6e4);
+      var css = getComputedStyle($('pc')), v = function (n) { return css.getPropertyValue(n).trim(); };
+      var key = W + 'x' + H + ':' + (window.stIsDark() ? 'd' : 'l') + ':' + Math.floor(Date.now() / 6e4);
       if (cache && cacheKey === key) return cache;
       var off = document.createElement('canvas'); off.width = W; off.height = H; var o = off.getContext('2d');
       var s = sun(new Date());
-      o.fillStyle = '#0A0D12'; o.fillRect(0, 0, W, H);
+      o.fillStyle = v('--sky-base'); o.fillRect(0, 0, W, H);
       var iw = Math.ceil(W / 8), ih = Math.ceil(H / 8), sm = document.createElement('canvas'); sm.width = iw; sm.height = ih;
+      var day = v('--sky-day').split(' ').map(Number); // r g b 세기
       var sc = sm.getContext('2d'), img = sc.createImageData(iw, ih);
       for (var y = 0; y < ih; y++) { var lat = (90 - y / ih * 180) * rad; for (var x = 0; x < iw; x++) { var lon = (x / iw * 360 - 180) * rad;
         var cz = Math.sin(lat) * Math.sin(s.dec) + Math.cos(lat) * Math.cos(s.dec) * Math.cos(lon - s.lon * rad);
-        var a = Math.max(0, Math.min(1, (cz + 0.1) / 0.5)); var i = (y * iw + x) * 4; img.data[i] = 40; img.data[i + 1] = 64; img.data[i + 2] = 92; img.data[i + 3] = Math.round(a * 70); } }
+        var a = Math.max(0, Math.min(1, (cz + 0.1) / 0.5)); var i = (y * iw + x) * 4; img.data[i] = day[0]; img.data[i + 1] = day[1]; img.data[i + 2] = day[2]; img.data[i + 3] = Math.round(a * day[3]); } }
       sc.putImageData(img, 0, 0); o.imageSmoothingEnabled = true; o.drawImage(sm, 0, 0, W, H);
-      o.strokeStyle = 'rgba(255,255,255,0.03)'; o.lineWidth = 1;
+      o.strokeStyle = v('--sky-grid'); o.lineWidth = 1;
       for (var k = 1; k < 12; k++) { var gx = Math.round(W * k / 12) + .5; o.beginPath(); o.moveTo(gx, 0); o.lineTo(gx, H); o.stroke(); }
       for (var m = 1; m < 6; m++) { var gy = Math.round(H * m / 6) + .5; o.beginPath(); o.moveTo(0, gy); o.lineTo(W, gy); o.stroke(); }
-      CITY_LL.forEach(function (c) { var px = (c[1] + 180) / 360 * W, py = (90 - c[0]) / 180 * H; o.fillStyle = c[2] ? '#FF7A2E' : 'rgba(233,238,245,0.45)'; o.beginPath(); o.arc(px, py, c[2] ? 3.5 : 2.5, 0, 7); o.fill(); });
+      CITY_LL.forEach(function (c) { var px = (c[1] + 180) / 360 * W, py = (90 - c[0]) / 180 * H; o.fillStyle = c[2] ? v('--sky-dot') : v('--sky-dot2'); o.beginPath(); o.arc(px, py, c[2] ? 3.5 : 2.5, 0, 7); o.fill(); });
       cache = off; cacheKey = key; return off;
     }
     function draw(t) {
       if (!MQ.matches) return;
       var W = innerWidth, H = innerHeight; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       cx.drawImage(base(W, H), 0, 0);
-      if (!reduce) { var px = (126.98 + 180) / 360 * W, py = (90 - 37.57) / 180 * H, ph = ((t || 0) / 6000) % 1; cx.strokeStyle = 'rgba(255,122,46,' + (0.5 * (1 - ph)) + ')'; cx.beginPath(); cx.arc(px, py, 4 + ph * 18, 0, 7); cx.stroke(); }
+      if (!reduce) { var px = (126.98 + 180) / 360 * W, py = (90 - 37.57) / 180 * H, ph = ((t || 0) / 6000) % 1; cx.strokeStyle = 'rgba(81,180,248,' + (0.7 * (1 - ph)) + ')'; cx.beginPath(); cx.arc(px, py, 4 + ph * 18, 0, 7); cx.stroke(); }
     }
     draw(0);
     if (reduce) setInterval(function () { draw(0); }, 6e4);

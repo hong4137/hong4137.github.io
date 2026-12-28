@@ -5,118 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SharkTalk Dashboard</title>
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#151411" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Dashboard">
-    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" media="(min-width: 768px)">
-    <link rel="stylesheet" href="/pc.css?v=20261121a">
+    <link rel="stylesheet" href="/st-v1.css">
+    <link rel="stylesheet" href="/pc.css?v=20261228a">
     <style>
+        /* 색은 꾸러미 st-v1.css 의 쓰임 이름(--st-*)만 쓴다. 모드는 기기 설정을 따른다 */
         :root {
             --sidebar-width: 260px;
-            --bg-color: #121212;
-            --sidebar-bg: #1e1e1e;
-            --card-bg: #252525;
-            --accent-color: #ff4400;
-            --text-main: #e0e0e0;
-            --text-sub: #a0a0a0;
-            --border-color: #333;
+            --bg-color: light-dark(var(--st-surface), var(--st-bg));
+            --sidebar-bg: var(--st-bg);
+            --card-bg: var(--st-bg);
+            --box-bg: var(--st-surface);
+            --accent-color: var(--st-accent);
+            --text-main: var(--st-text);
+            --text-sub: var(--st-text-muted);
+            --border-color: var(--st-line);
+            /* 스포츠 고유색: 어두운 화면은 예전 값 그대로, 밝은 화면은 같은 색을 읽히게 진하게만 */
+            --sp-win: light-dark(var(--st-ok), #4CAF50);
+            --sp-loss: light-dark(var(--st-danger), #f44336);
+            --sp-sprint: light-dark(#B8400F, #ff6b35);
+            --sp-gold: light-dark(#7A6000, #FFD700);
+            --sp-silver: light-dark(#5F6B73, #C0C0C0);
+            --sp-bronze: light-dark(#94531A, #CD7F32);
         }
-        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); height: 100vh; display: flex; overflow: hidden; }
-        .mobile-header { display: none; align-items: center; justify-content: space-between; padding: 15px 20px; background-color: var(--sidebar-bg); border-bottom: 1px solid var(--border-color); position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 60px; box-sizing: border-box; }
-        .mobile-brand { font-weight: bold; font-size: 18px; color: white; display:flex; align-items:center; gap:10px;}
+        iframe { color-scheme: normal; }
+        #quick-links-container a { border: 1px solid var(--st-line); }
+        body.st-body { line-height: normal; }
+        body { margin: 0; padding: 0; font-family: var(--st-font); background-color: var(--bg-color); color: var(--text-main); height: 100vh; display: flex; overflow: hidden; }
+        .mobile-header { display: none; align-items: center; justify-content: space-between; padding: 0 16px; background-color: var(--sidebar-bg); border-bottom: 1px solid var(--border-color); position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--st-head-h); box-sizing: border-box; }
+        .mobile-brand { font-weight: bold; font-size: 18px; color: var(--st-text); display:flex; align-items:center; gap:10px;}
         .hamburger-btn { font-size: 24px; cursor: pointer; color: var(--text-main); background:none; border:none;}
         .sidebar { width: var(--sidebar-width); background-color: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 20px; box-sizing: border-box; flex-shrink: 0; z-index: 1000; transition: left 0.3s ease-in-out; overflow-y: auto; }
-        .sidebar-close-btn { display: none; position: absolute; top: 15px; right: 15px; font-size: 24px; cursor: pointer; color: #666; }
-        .logo-area { font-size: 20px; font-weight: bold; color: white; margin-bottom: 40px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .sidebar-close-btn { display: none; position: absolute; top: 15px; right: 15px; font-size: 24px; cursor: pointer; color: var(--st-text-muted); }
+        .logo-area { font-size: 20px; font-weight: bold; color: var(--st-text); margin-bottom: 40px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
         .logo-icon { color: var(--accent-color); font-size: 1.2em; }
-        .brand-text { font-family: 'Consolas', 'Monaco', 'Courier New', monospace; letter-spacing: -0.5px; }
+        .brand-text { font-weight: var(--st-fw-brand); }
         .menu-label { font-size: 11px; color: var(--text-sub); text-transform: uppercase; margin-bottom: 8px; margin-top: 15px; font-weight: 600; }
         .nav-item { display: flex; align-items: center; padding: 12px; color: var(--text-main); text-decoration: none; border-radius: 8px; transition: background 0.2s; cursor: pointer; font-size: 14px; }
-        .nav-item:hover { background-color: rgba(255, 255, 255, 0.05); color: white; }
+        .nav-item:hover { background-color: var(--box-bg); color: var(--st-text); }
         .nav-item i { width: 24px; color: var(--text-sub); }
-        .nav-item.active { background-color: rgba(255, 68, 0, 0.1); color: var(--accent-color); }
+        .nav-item.active { background-color: var(--st-highlight); color: var(--accent-color); }
         .nav-item.active i { color: var(--accent-color); }
         .submenu { margin-left: 10px; padding-left: 10px; border-left: 1px solid #333; margin-top: 5px; margin-bottom: 15px; max-height: 280px; overflow-y: auto; }
         .submenu-item { cursor: pointer; padding: 6px 8px; display:flex; justify-content:space-between; align-items:center; }
-        .submenu-item:hover { background: rgba(255,255,255,0.05); border-radius: 4px; }
+        .submenu-item:hover { background: var(--box-bg); border-radius: 4px; }
         .month-folder { margin-bottom: 4px; }
-        .month-header:hover { background: rgba(255,255,255,0.08) !important; }
+        .month-header:hover { background: var(--box-bg) !important; }
         .shortcut-item { display: flex; align-items: center; padding: 8px 12px; color: var(--text-sub); text-decoration: none; border-radius: 6px; transition: all 0.2s; font-size: 13px; gap: 10px; }
-        .shortcut-item:hover { background-color: rgba(255, 255, 255, 0.05); color: white; }
+        .shortcut-item:hover { background-color: var(--box-bg); color: var(--st-text); }
         .shortcut-item i { font-size: 14px; width: 20px; text-align: center; }
         .main-content { flex: 1; position: relative; background-color: var(--bg-color); overflow: hidden; display: flex; flex-direction: column; }
         #dashboard-view { padding: 40px; flex: 1; overflow-y: auto; box-sizing: border-box; }
-        #briefing-view { display: none; width: 100%; height: 100%; background-color: #fff; }
+        #briefing-view { display: none; width: 100%; height: 100%; background-color: var(--st-text); }
         iframe { width: 100%; height: 100%; border: none; display: block; }
-        .overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; backdrop-filter: blur(2px); }
+        .overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgb(17 36 45 / .45); z-index: 999; backdrop-filter: blur(2px); }
         .header { margin-bottom: 30px; }
         .welcome-msg h1 { margin: 0; font-size: 28px; font-weight: 600; }
-        .welcome-msg p { margin: 5px 0 0; color: var(--text-sub); font-size: 14px; }
+        .welcome-msg p { margin: 5px 0 0; font-size: 14px; }
         .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
-        .card { background-color: var(--card-bg); border-radius: 12px; padding: 20px; min-height: 350px; box-sizing: border-box; }
+        .card { background-color: var(--card-bg); border: 1px solid var(--st-line); border-radius: var(--st-r-lg); padding: 20px; min-height: 350px; box-sizing: border-box; }
         .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
         .card-title { font-weight: bold; font-size: 14px; color: var(--text-sub); }
-        .sport-title-link { text-decoration: none; color: #ccc; font-weight: bold; transition: all 0.2s; }
+        .sport-title-link { text-decoration: none; color: var(--st-text); font-weight: bold; transition: all 0.2s; }
         .sport-title-link:hover { color: var(--accent-color); text-decoration: underline; }
         .sports-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .sport-card { background-color: var(--card-bg); border-radius: 12px; padding: 15px; }
+        .sport-card { background-color: var(--card-bg); border: 1px solid var(--st-line); border-radius: var(--st-r-lg); padding: 15px; }
         .sport-header { display: flex; justify-content: space-between; align-items: center; }
-        .loading-text { color: #555; font-style: italic; font-size: 13px; }
-        .overseas-player-row { display:grid; grid-template-columns:70px minmax(110px, 150px) minmax(140px, 1fr) 105px 120px; gap:8px; align-items:center; padding:7px 8px; border-radius:4px; background:rgba(255,255,255,0.02); font-size:11px; }
+        .loading-text { color: var(--st-text-muted); font-style: italic; font-size: 13px; }
+        .overseas-player-row { display:grid; grid-template-columns:70px minmax(110px, 150px) minmax(140px, 1fr) 105px 120px; gap:8px; align-items:center; padding:7px 8px; border-radius:4px; background:var(--box-bg); font-size:11px; }
         .weather-info { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
         .temp-big { font-size: 48px; font-weight: bold; }
         .weather-desc { font-size: 14px; color: var(--text-sub); }
         .hourly-forecast { display: flex; justify-content: space-between; margin-top: 10px; }
         .hourly-item { display: flex; flex-direction: column; align-items: center; gap: 6px; flex:1; }
-        .world-clock { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #333; margin-bottom: 15px; }
+        .world-clock { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--st-line); margin-bottom: 15px; }
         .clock-item { text-align: center; flex: 1; }
-        .clock-city { font-size: 11px; color: #888; margin-bottom: 4px; }
-        .clock-time { font-size: 16px; font-weight: bold; color: #fff; font-family: 'Consolas', monospace; }
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center; }
-        .modal-content { background: var(--card-bg); border-radius: 12px; padding: 25px; width: 90%; max-width: 450px; max-height: 80vh; overflow-y: auto; }
+        .clock-city { font-size: 11px; color: var(--st-text-muted); margin-bottom: 4px; }
+        .clock-time { font-size: 16px; font-weight: bold; color: var(--st-text); font-variant-numeric: tabular-nums; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgb(17 36 45 / .6); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: var(--card-bg); border-radius: var(--st-r-lg); box-shadow: var(--st-shadow-pop); padding: 25px; width: 90%; max-width: 450px; max-height: 80vh; overflow-y: auto; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .modal-title { font-size: 18px; font-weight: bold; color: white; }
-        .modal-close { background: none; border: none; color: #888; font-size: 24px; cursor: pointer; }
-        .modal-close:hover { color: white; }
-        .stock-list-item { display: flex; align-items: center; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 6px; margin-bottom: 8px; gap: 8px; transition: background 0.15s; }
-        .stock-list-item.dragging { opacity: 0.4; background: rgba(255,68,0,0.1); }
+        .modal-title { font-size: 18px; font-weight: bold; color: var(--st-text); }
+        .modal-close { background: none; border: none; color: var(--st-text-muted); font-size: 24px; cursor: pointer; }
+        .modal-close:hover { color: var(--st-text); }
+        .stock-list-item { display: flex; align-items: center; padding: 10px; background: var(--box-bg); border-radius: 6px; margin-bottom: 8px; gap: 8px; transition: background 0.15s; }
+        .stock-list-item.dragging { opacity: 0.4; background: var(--st-highlight); }
         .stock-list-item.drag-over { border-top: 2px solid var(--accent-color); }
         .stock-list-item span { font-size: 13px; flex: 1; }
-        .stock-drag-handle { cursor: grab; color: #555; font-size: 14px; padding: 2px 4px; }
+        .stock-drag-handle { cursor: grab; color: var(--st-text-muted); font-size: 14px; padding: 2px 4px; }
         .stock-drag-handle:active { cursor: grabbing; }
-        .stock-move-btn { background: none; border: none; color: #666; cursor: pointer; font-size: 13px; padding: 2px 5px; }
-        .stock-move-btn:hover { color: white; }
-        .stock-move-btn:disabled { color: #333; cursor: default; }
-        .stock-delete-btn { background: #e74c3c; border: none; color: white; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; }
-        .stock-delete-btn:hover { background: #c0392b; }
+        .stock-move-btn { background: none; border: none; color: var(--st-text-muted); cursor: pointer; font-size: 13px; padding: 2px 5px; }
+        .stock-move-btn:hover { color: var(--st-text); }
+        .stock-move-btn:disabled { color: var(--st-line); cursor: default; }
+        .stock-delete-btn { background: transparent; border: 1px solid var(--st-line); color: var(--st-danger); padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; }
+        .stock-delete-btn:hover { background: var(--st-surface-2); }
         .stock-add-form { display: flex; gap: 8px; margin-top: 15px; }
-        .stock-add-form input { flex: 1; padding: 10px; border: 1px solid #444; border-radius: 6px; background: #333; color: white; font-size: 13px; }
-        .stock-add-form input::placeholder { color: #666; }
-        .stock-add-btn { background: var(--accent-color); border: none; color: white; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-        .stock-add-btn:hover { background: #e03d00; }
-        .stock-hint { font-size: 11px; color: #666; margin-top: 10px; line-height: 1.5; }
+        .stock-add-form input { flex: 1; padding: 10px; border: 1px solid var(--st-line); border-radius: 6px; background: var(--st-bg); color: var(--st-text); font-size: 13px; }
+        .stock-add-form input::placeholder { color: var(--st-text-muted); }
+        .stock-add-btn { background: var(--st-brand); border: none; color: var(--st-on-brand); font-weight: 700; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .stock-add-btn:hover { filter: brightness(1.06); }
+        .stock-hint { font-size: 11px; color: var(--st-text-muted); margin-top: 10px; line-height: 1.5; }
         .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
-        .btn-save { background: #27ae60; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
-        .btn-save:hover { background: #219a52; }
-        .btn-cancel { background: #555; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
-        .btn-cancel:hover { background: #666; }
-        .stock-edit-btn { background: none; border: none; color: #666; cursor: pointer; font-size: 14px; padding: 5px; }
+        .btn-save { background: var(--st-brand); border: none; color: var(--st-on-brand); font-weight: 700; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+        .btn-save:hover { filter: brightness(1.06); }
+        .btn-cancel { background: transparent; border: 1px solid var(--st-line); color: var(--st-text); padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+        .btn-cancel:hover { background: var(--st-surface); }
+        .stock-edit-btn { background: none; border: none; color: var(--st-text-muted); cursor: pointer; font-size: 14px; padding: 5px; }
         .stock-edit-btn:hover { color: var(--accent-color); }
         @media (max-width: 768px) {
             body { flex-direction: column; }
             .mobile-header { display: flex; }
-            .sidebar { position: fixed; top: 0; left: -100%; height: 100%; width: 280px; box-shadow: 2px 0 10px rgba(0,0,0,0.5); padding-top: 60px; }
+            .sidebar { position: fixed; top: 0; left: -100%; height: 100%; width: 280px; box-shadow: var(--st-shadow-pop); padding-top: var(--st-head-h); }
             .sidebar.active { left: 0; }
             .sidebar-close-btn { display: block; }
             .logo-area { display: none; }
-            .main-content { margin-top: 60px; padding-top: 0; }
+            .main-content { margin-top: var(--st-head-h); padding-top: 0; }
             #dashboard-view { padding: 14px; }
-            .header { margin-bottom: 16px; }
+            /* 첫 칸(하늘·물결): 인사 줄. 화면 끝까지 붙인다 */
+            .header { margin: -14px -14px 14px; padding: 12px 16px; }
             .welcome-msg h1 { font-size: 20px; }
             .welcome-msg p { font-size: 12px; }
             .dashboard-grid { grid-template-columns: 1fr !important; gap: 14px; margin-bottom: 20px; }
@@ -144,15 +158,14 @@
         }
     </style>
 </head>
-<body>
+<body class="st-body">
     <!-- ═══ PC 화면 (768px 이상) — pc.css / pc.js. 768px 미만은 아래 옛 화면 그대로 ═══ -->
     <canvas id="sky" aria-hidden="true"></canvas>
     <div id="pc">
-        <header class="panel top">
-            <a class="brand" href="./" title="새로 고침">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF7A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.2 3.8 5.2 5.8 5.2 10.2a5.2 5.2 0 0 1-10.4 0c0-2.4 1.4-3.6 2-5.2 1 1 1.6 2 1.6 3.1 1-1.6 1.6-4.1 1.6-8.1z"/></svg>
-                <div><b>SharkTalk</b><br><span id="pcToday"></span></div>
-            </a>
+        <header class="st-head pc-head"><div class="st-wrap top">
+            <a class="st-brand" href="./" title="새로 고침"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#51B4F8"/><path d="M84 74 C74 52 60 32 36 12 C41 34 39 54 22 74 C30 68 38 68 46 74 C54 80 62 80 70 74 C76 70 80 70 84 74 Z" fill="#11242D" stroke="#11242D" stroke-width="4" stroke-linejoin="round"/></svg>SharkTalk</a>
+            <span class="st-service">대시보드</span>
+            <span class="today" id="pcToday"></span>
             <div class="clocks" id="pcClocks" aria-label="세계 시계"></div>
             <div class="wx">
                 <button type="button" class="wx-btn" id="pcWxBtn" aria-expanded="false" aria-controls="pcWxPop">서울 날씨 …</button>
@@ -164,7 +177,7 @@
                 <span class="kbd">Ctrl K</span>
             </button>
             <a class="ops" id="pcOps" href="https://vaaj-35yd.sharktalk.co.kr/" target="_blank" rel="noopener" title="관제실 열기"><span class="dot"></span><span id="pcOpsTxt">관제실</span></a>
-        </header>
+        </div></header>
 
         <nav class="panel launch" aria-label="바로가기">
             <div class="lrow"><h2 class="label">내 서비스</h2><div class="clusters" id="pcMine"></div></div>
@@ -176,7 +189,7 @@
             <section class="panel brief">
                 <div class="head">
                     <a class="label" href="https://news.sharktalk.co.kr/" target="_blank" rel="noopener">외신 브리핑</a>
-                    <span class="num" id="pcEd" style="font-size:11px;color:var(--accent-ink)"></span>
+                    <span class="num" id="pcEd" style="font-size:12px;color:var(--accent-ink)"></span>
                     <div class="tabs" id="pcTabs" role="tablist" aria-label="브리핑 묶음"></div>
                 </div>
                 <ol class="news" id="pcNews"><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li></ol>
@@ -236,7 +249,7 @@
     </div>
 
     <div class="mobile-header">
-        <a href="./" class="mobile-brand" style="text-decoration:none;"><i class="fas fa-fire" style="color:var(--accent-color);"></i> SharkTalk</a>
+        <a href="./" class="st-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#51B4F8"/><path d="M84 74 C74 52 60 32 36 12 C41 34 39 54 22 74 C30 68 38 68 46 74 C54 80 62 80 70 74 C76 70 80 70 84 74 Z" fill="#11242D" stroke="#11242D" stroke-width="4" stroke-linejoin="round"/></svg>SharkTalk<span class="st-service">대시보드</span></a>
         <button class="hamburger-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
     </div>
     <div id="sidebar-overlay" class="overlay" onclick="toggleSidebar()"></div>
@@ -244,7 +257,7 @@
     <nav class="sidebar" id="mySidebar">
         <span class="sidebar-close-btn" onclick="toggleSidebar()">&times;</span>
         <a href="./" class="logo-area" style="text-decoration: none;">
-            <i class="fas fa-fire logo-icon"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#51B4F8"/><path d="M84 74 C74 52 60 32 36 12 C41 34 39 54 22 74 C30 68 38 68 46 74 C54 80 62 80 70 74 C76 70 80 70 84 74 Z" fill="#11242D" stroke="#11242D" stroke-width="4" stroke-linejoin="round"/></svg>
             <span class="brand-text">SharkTalk</span>
         </a>
         <div class="menu-label">MENU</div>
@@ -253,7 +266,7 @@
         </div>
         <div style="margin-top: 20px;">
             <div class="nav-item"><i class="fas fa-newspaper"></i><span>외신 브리핑</span></div>
-            <div id="briefing-menu" class="submenu"><span style="color:#555; font-size:12px; padding:10px;">Loading...</span></div>
+            <div id="briefing-menu" class="submenu"><span style="color:var(--st-text-muted); font-size:12px; padding:10px;">Loading...</span></div>
         </div>
         <div class="menu-label">바로가기</div>
         <div style="display: flex; flex-direction: column; gap: 2px;">
@@ -280,7 +293,7 @@
 
     <main class="main-content">
         <div id="dashboard-view">
-            <header class="header">
+            <header class="header st-hero">
                 <div class="welcome-msg">
                     <h1>안녕하세요, Hong님! 👋</h1>
                     <p id="current-date">오늘 날짜 로딩중...</p>
@@ -298,7 +311,7 @@
                         <div class="card-header"><span class="card-title">☁️ 서울 날씨</span></div>
                         <div class="weather-info" id="weather-widget"><div class="temp-big">--°</div><div class="weather-desc">데이터 불러오는 중...</div></div>
                         <div id="hourly-forecast-container" class="hourly-forecast"></div>
-                        <div style="border-top: 1px solid #333; margin: 15px 0;"></div>
+                        <div style="border-top: 1px solid var(--st-line); margin: 15px 0;"></div>
                         <div id="weekly-forecast-container" style="display: flex; justify-content: space-between; text-align: center;"></div>
                     </div>
                 </div>
@@ -309,21 +322,21 @@
             </div>
             <div style="margin-bottom: 15px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
                 <span>📌 My Workspace (Sports)</span>
-                <span style="font-size:11px; color:#666;" id="update-time">업데이트: --:--</span>
+                <span style="font-size:11px; color:var(--st-text-muted);" id="update-time">업데이트: --:--</span>
             </div>
             <div class="sports-grid">
                 <div style="display:flex; flex-direction:column; gap:15px;">
                     <div class="sport-card">
                         <div class="sport-header">
                             <div style="display:flex; align-items:center; gap:8px;"><i class="fas fa-futbol" style="color:#a000ff; font-size: 1.2rem;"></i><a href="https://www.premierleague.com" target="_blank" class="sport-title-link">Premier League Picks</a></div>
-                            <span id="epl-badge" style="font-size:10px; background:#333; padding:2px 6px; border-radius:4px; color:#aaa;">R20</span>
+                            <span id="epl-badge" style="font-size:10px; background:var(--box-bg); padding:2px 6px; border-radius:4px; color:var(--st-text-muted);">R20</span>
                         </div>
                         <div id="epl-content" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"><div class="loading-text">Analyzing...</div></div>
                     </div>
                     <div class="sport-card">
                         <div class="sport-header">
                             <div style="display:flex; align-items:center; gap:8px;"><span style="font-size: 1.2rem;">🇰🇷</span><span class="sport-title-link" style="cursor:default;">Korean Players</span></div>
-                            <span id="korean-players-badge" style="font-size:10px; background:#333; padding:2px 6px; border-radius:4px; color:#aaa;">EU/MLS</span>
+                            <span id="korean-players-badge" style="font-size:10px; background:var(--box-bg); padding:2px 6px; border-radius:4px; color:var(--st-text-muted);">EU/MLS</span>
                         </div>
                         <div id="korean-players-content" style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;"><div class="loading-text">Loading...</div></div>
                     </div>
@@ -349,28 +362,28 @@
                 <div class="sport-card">
                     <div class="sport-header">
                         <div style="display:flex; align-items:center; gap:8px;"><span style="font-size: 1.2rem;">📅</span><a href="https://www.investing.com/economic-calendar/" target="_blank" class="sport-title-link">Macro Calendar</a></div>
-                        <div style="display:flex; align-items:center; gap:10px;"><span id="macro-badge" style="font-size:10px; background:#333; padding:2px 6px; border-radius:4px; color:#aaa;">7d</span><div id="macro-next" style="font-size:14px; font-weight:bold; color:white;">-</div></div>
+                        <div style="display:flex; align-items:center; gap:10px;"><span id="macro-badge" style="font-size:10px; background:var(--box-bg); padding:2px 6px; border-radius:4px; color:var(--st-text-muted);">7d</span><div id="macro-next" style="font-size:14px; font-weight:bold; color:var(--st-text);">-</div></div>
                     </div>
                     <div id="macro-content" style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;"><div class="loading-text">Loading...</div></div>
                 </div>
                 <div class="sport-card">
                     <div class="sport-header">
-                        <div style="display:flex; align-items:center; gap:8px;"><span style="color:#ccff00; font-size: 1.2rem;">🎾</span><a href="https://www.google.com/search?gs_ssp=eJzj4tVP1zc0TDM1MLI0qiwzYPRiT8xJTixKrAIAT2sG9g&q=alcaraz&rlz=1C1FKPE_koKR997KR997&oq=alc&gs_lcrp=EgZjaHJvbWUqDAgBEC4YJxiABBiKBTIJCAAQRRg5GIAEMgwIARAuGCcYgAQYigUyBwgCEAAYgAQyBggDEEUYPDIGCAQQRRg8MgYIBRBFGDwyBggGEEUYPDIGCAcQRRg80gEIMjA3MGowajeoAgCwAgA&sourceid=chrome&ie=UTF-8" target="_blank" class="sport-title-link">Carlos Alcaraz</a></div>
-                        <span id="tennis-status" style="font-size:10px; background:#333; padding:2px 6px; border-radius:4px; color:#aaa;">-</span>
+                        <div style="display:flex; align-items:center; gap:8px;"><span style="color:var(--st-accent); font-size: 1.2rem;">🎾</span><a href="https://www.google.com/search?gs_ssp=eJzj4tVP1zc0TDM1MLI0qiwzYPRiT8xJTixKrAIAT2sG9g&q=alcaraz&rlz=1C1FKPE_koKR997KR997&oq=alc&gs_lcrp=EgZjaHJvbWUqDAgBEC4YJxiABBiKBTIJCAAQRRg5GIAEMgwIARAuGCcYgAQYigUyBwgCEAAYgAQyBggDEEUYPDIGCAQQRRg8MgYIBRBFGDwyBggGEEUYPDIGCAcQRRg80gEIMjA3MGowajeoAgCwAgA&sourceid=chrome&ie=UTF-8" target="_blank" class="sport-title-link">Carlos Alcaraz</a></div>
+                        <span id="tennis-status" style="font-size:10px; background:var(--box-bg); padding:2px 6px; border-radius:4px; color:var(--st-text-muted);">-</span>
                     </div>
                     <div id="tennis-content" style="text-align: center; margin-top: 15px;"><div class="loading-text">Loading...</div></div>
                 </div>
                 <div class="sport-card">
                     <div class="sport-header">
                         <div style="display:flex; align-items:center; gap:8px;"><i class="fas fa-flag-checkered" style="color:#e10600; font-size: 1.2rem;"></i><a href="https://www.formula1.com" target="_blank" class="sport-title-link">Formula 1</a></div>
-                        <span id="f1-badge" style="font-size:10px; background:#333; padding:2px 6px; border-radius:4px; color:#aaa;">Next GP</span>
+                        <span id="f1-badge" style="font-size:10px; background:var(--box-bg); padding:2px 6px; border-radius:4px; color:var(--st-text-muted);">Next GP</span>
                     </div>
                     <div id="f1-content" style="margin-top: 10px;"><div class="loading-text">Loading...</div></div>
                 </div>
                 <div class="sport-card" style="grid-column:1 / -1;">
                     <div id="overseas-header" class="sport-header" role="button" tabindex="0" aria-expanded="false" style="cursor:pointer;" onclick="toggleOverseasDetail()" onkeydown="if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); toggleOverseasDetail(); }">
                         <div style="display:flex; align-items:center; gap:8px;"><span style="font-size:1.2rem;">🌍</span><span class="sport-title-link" style="cursor:default;">해외파 코리안리거 돋보기</span></div>
-                        <span id="overseas-toggle-icon" style="font-size:11px; color:#666;">▾ 상세보기</span>
+                        <span id="overseas-toggle-icon" style="font-size:11px; color:var(--st-text-muted);">▾ 상세보기</span>
                     </div>
                     <div id="overseas-summary" style="margin-top:10px;"><div class="loading-text">Loading...</div></div>
                     <div id="overseas-detail" style="display:none; margin-top:10px;">
@@ -386,7 +399,7 @@
                 </div>
                 <div id="quick-links-container" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
             </div>
-            <div style="text-align: center; padding: 30px 0 20px; color: #333; font-size: 11px; letter-spacing: 0.5px;">Jae's Dashboard · hong4137.github.io</div>
+            <div style="text-align: center; padding: 30px 0 20px; color:var(--st-text-muted); font-size: 11px; letter-spacing: 0.5px;">Jae's Dashboard · hong4137.github.io</div>
         </div>
         <div id="briefing-view"><iframe id="content-frame" src=""></iframe></div>
     </main>
@@ -394,9 +407,9 @@
     <div id="stock-modal" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-header"><span class="modal-title">📈 주식 종목 편집</span><button class="modal-close" onclick="closeStockModal()">&times;</button></div>
-            <div style="margin-bottom: 15px;"><div style="font-size: 12px; color: #888; margin-bottom: 10px;">현재 종목 (최대 6개)</div><div id="stock-list"></div></div>
-            <div style="border-top: 1px solid #333; padding-top: 15px;">
-                <div style="font-size: 12px; color: #888; margin-bottom: 10px;">종목 추가</div>
+            <div style="margin-bottom: 15px;"><div style="font-size: 12px; color:var(--st-text-muted); margin-bottom: 10px;">현재 종목 (최대 6개)</div><div id="stock-list"></div></div>
+            <div style="border-top: 1px solid var(--st-line); padding-top: 15px;">
+                <div style="font-size: 12px; color:var(--st-text-muted); margin-bottom: 10px;">종목 추가</div>
                 <div class="stock-add-form"><input type="text" id="stock-symbol" placeholder="NASDAQ:AAPL"><input type="text" id="stock-name" placeholder="애플"><button class="stock-add-btn" onclick="addStock()">추가</button></div>
                 <div class="stock-hint">💡 심볼 예시: NASDAQ:AAPL, NYSE:DIS, KRX:005930, FX_IDC:USDKRW</div>
             </div>
@@ -407,9 +420,9 @@
     <div id="links-modal" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-header"><span class="modal-title">🔗 바로가기 편집</span><button class="modal-close" onclick="closeLinksModal()">&times;</button></div>
-            <div style="margin-bottom: 15px;"><div style="font-size: 12px; color: #888; margin-bottom: 10px;">현재 바로가기</div><div id="links-list"></div></div>
-            <div style="border-top: 1px solid #333; padding-top: 15px;">
-                <div style="font-size: 12px; color: #888; margin-bottom: 10px;">바로가기 추가</div>
+            <div style="margin-bottom: 15px;"><div style="font-size: 12px; color:var(--st-text-muted); margin-bottom: 10px;">현재 바로가기</div><div id="links-list"></div></div>
+            <div style="border-top: 1px solid var(--st-line); padding-top: 15px;">
+                <div style="font-size: 12px; color:var(--st-text-muted); margin-bottom: 10px;">바로가기 추가</div>
                 <div class="stock-add-form"><input type="text" id="link-emoji" placeholder="🔗" style="max-width:50px; text-align:center;"><input type="text" id="link-name" placeholder="이름"><input type="text" id="link-url" placeholder="https://..."><button class="stock-add-btn" onclick="addLink()">추가</button></div>
             </div>
             <div class="modal-actions"><button class="btn-cancel" onclick="closeLinksModal()">취소</button><button class="btn-save" onclick="saveLinks()">저장</button></div>
@@ -454,15 +467,15 @@
 
         function renderQuickLinks() {
             const c = document.getElementById('quick-links-container');
-            if (!currentLinks.length) { c.innerHTML = '<span style="color:#555; font-size:12px;">바로가기가 없습니다.</span>'; return; }
-            c.innerHTML = currentLinks.map(l => `<a href="${l.url}" target="_blank" style="display:flex; align-items:center; gap:6px; padding:8px 14px; background:var(--card-bg); border-radius:8px; text-decoration:none; color:var(--text-main); font-size:13px; transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.background='var(--card-bg)'">${l.emoji} ${l.name}</a>`).join('');
+            if (!currentLinks.length) { c.innerHTML = '<span style="color:var(--st-text-muted); font-size:12px;">바로가기가 없습니다.</span>'; return; }
+            c.innerHTML = currentLinks.map(l => `<a href="${l.url}" target="_blank" style="display:flex; align-items:center; gap:6px; padding:8px 14px; background:var(--card-bg); border-radius:8px; text-decoration:none; color:var(--text-main); font-size:13px; transition:background 0.2s;" onmouseover="this.style.background='var(--box-bg)'" onmouseout="this.style.background='var(--card-bg)'">${l.emoji} ${l.name}</a>`).join('');
         }
         function openLinksModal() { tempLinks = JSON.parse(JSON.stringify(currentLinks)); renderLinksList(); document.getElementById('links-modal').style.display = 'flex'; }
         function closeLinksModal() { document.getElementById('links-modal').style.display = 'none'; }
         function renderLinksList() {
             const l = document.getElementById('links-list');
-            if (!tempLinks.length) { l.innerHTML = '<div style="color:#666; font-size:12px; padding:10px;">바로가기가 없습니다.</div>'; return; }
-            l.innerHTML = tempLinks.map((lk, i) => `<div class="stock-list-item" draggable="true" data-lidx="${i}" ondragstart="linkDragStart(event)" ondragover="dragOver(event)" ondragenter="linkDragEnter(event)" ondragleave="dragLeave(event)" ondrop="linkDrop(event)" ondragend="linkDragEnd(event)"><span class="stock-drag-handle"><i class="fas fa-grip-vertical"></i></span><span style="flex:1;">${lk.emoji} ${lk.name} <span style="color:#555; font-size:11px;">${lk.url.replace('https://','').substring(0,25)}...</span></span><button class="stock-move-btn" onclick="moveLink(${i},-1)" ${i===0?'disabled':''}><i class="fas fa-chevron-up"></i></button><button class="stock-move-btn" onclick="moveLink(${i},1)" ${i===tempLinks.length-1?'disabled':''}><i class="fas fa-chevron-down"></i></button><button class="stock-delete-btn" onclick="removeLink(${i})">삭제</button></div>`).join('');
+            if (!tempLinks.length) { l.innerHTML = '<div style="color:var(--st-text-muted); font-size:12px; padding:10px;">바로가기가 없습니다.</div>'; return; }
+            l.innerHTML = tempLinks.map((lk, i) => `<div class="stock-list-item" draggable="true" data-lidx="${i}" ondragstart="linkDragStart(event)" ondragover="dragOver(event)" ondragenter="linkDragEnter(event)" ondragleave="dragLeave(event)" ondrop="linkDrop(event)" ondragend="linkDragEnd(event)"><span class="stock-drag-handle"><i class="fas fa-grip-vertical"></i></span><span style="flex:1;">${lk.emoji} ${lk.name} <span style="color:var(--st-text-muted); font-size:11px;">${lk.url.replace('https://','').substring(0,25)}...</span></span><button class="stock-move-btn" onclick="moveLink(${i},-1)" ${i===0?'disabled':''}><i class="fas fa-chevron-up"></i></button><button class="stock-move-btn" onclick="moveLink(${i},1)" ${i===tempLinks.length-1?'disabled':''}><i class="fas fa-chevron-down"></i></button><button class="stock-delete-btn" onclick="removeLink(${i})">삭제</button></div>`).join('');
         }
         function moveLink(i,dir) { const j=i+dir; if(j<0||j>=tempLinks.length) return; [tempLinks[i],tempLinks[j]]=[tempLinks[j],tempLinks[i]]; renderLinksList(); }
         let linkDragIdx=null;
@@ -484,12 +497,15 @@
             for (const [id, zone] of Object.entries(tz)) { document.getElementById(id).textContent = now.toLocaleTimeString('ko-KR', { timeZone: zone, hour: '2-digit', minute: '2-digit', hour12: false }); }
         }
 
-        // 시세 색: 오름 빨강 · 내림 파랑 (샤크토크 공통, 2026-12-28). 값은 st-v1.0 의 어두운 화면 --st-up / --st-down.
+        // 시세 색: 오름 빨강 · 내림 파랑 (샤크토크 공통, 2026-12-28). 값은 st-v1.0 의 --st-up / --st-down (모드별).
         // 위젯은 iframe 이라 CSS 가 닿지 않아 설정값으로 넘긴다. 부호(+/−)는 위젯이 숫자 앞에 붙인다.
         // changeUpColor·changeDownColor 는 위젯 스크립트가 받는 이름이지만 공식 문서에는 없다 → 초록으로 돌아오면 여기부터 본다.
+        window.stIsDark = function () { return window.matchMedia('(prefers-color-scheme: dark)').matches; };
         window.stQuoteColors = function () {
-            const up = '241,112,112', down = '81,180,248', c = (rgb, a) => `rgba(${rgb},${a})`;
+            const dark = window.stIsDark(), up = dark ? '241,112,112' : '201,46,59', down = dark ? '81,180,248' : '31,108,176', c = (rgb, a) => `rgba(${rgb},${a})`;
             return {
+                colorTheme: dark ? 'dark' : 'light', symbolActiveColor: dark ? 'rgba(81,180,248,0.14)' : 'rgba(81,180,248,0.18)',
+                gridLineColor: dark ? 'rgba(255,255,255,0.05)' : 'rgba(17,36,45,0.07)', scaleFontColor: dark ? '#A5B4BB' : '#4D5E66',
                 changeUpColor: c(up, 1), changeDownColor: c(down, 1),
                 lastGrowingFlashColor: c(up, 0.3), lastFallingFlashColor: c(down, 0.3),
                 plotLineColorGrowing: c(up, 1), plotLineColorFalling: c(down, 1),
@@ -509,7 +525,7 @@
 
         function openStockModal() { tempStocks = [...currentStocks]; renderStockList(); document.getElementById('stock-modal').style.display = 'flex'; }
         function closeStockModal() { document.getElementById('stock-modal').style.display = 'none'; document.getElementById('stock-symbol').value = ''; document.getElementById('stock-name').value = ''; }
-        function renderStockList() { const l = document.getElementById('stock-list'); if (tempStocks.length === 0) { l.innerHTML = '<div style="color:#666; font-size:12px; padding:10px;">종목이 없습니다.</div>'; return; } l.innerHTML = tempStocks.map((s, i) => `<div class="stock-list-item" draggable="true" data-idx="${i}" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="dropItem(event)" ondragend="dragEnd(event)"><span class="stock-drag-handle" title="드래그하여 순서 변경"><i class="fas fa-grip-vertical"></i></span><span>${s.s} - ${s.d}</span><button class="stock-move-btn" onclick="moveStock(${i},-1)" ${i===0?'disabled':''}><i class="fas fa-chevron-up"></i></button><button class="stock-move-btn" onclick="moveStock(${i},1)" ${i===tempStocks.length-1?'disabled':''}><i class="fas fa-chevron-down"></i></button><button class="stock-delete-btn" onclick="removeStock(${i})">삭제</button></div>`).join(''); }
+        function renderStockList() { const l = document.getElementById('stock-list'); if (tempStocks.length === 0) { l.innerHTML = '<div style="color:var(--st-text-muted); font-size:12px; padding:10px;">종목이 없습니다.</div>'; return; } l.innerHTML = tempStocks.map((s, i) => `<div class="stock-list-item" draggable="true" data-idx="${i}" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="dropItem(event)" ondragend="dragEnd(event)"><span class="stock-drag-handle" title="드래그하여 순서 변경"><i class="fas fa-grip-vertical"></i></span><span>${s.s} - ${s.d}</span><button class="stock-move-btn" onclick="moveStock(${i},-1)" ${i===0?'disabled':''}><i class="fas fa-chevron-up"></i></button><button class="stock-move-btn" onclick="moveStock(${i},1)" ${i===tempStocks.length-1?'disabled':''}><i class="fas fa-chevron-down"></i></button><button class="stock-delete-btn" onclick="removeStock(${i})">삭제</button></div>`).join(''); }
         function moveStock(i,dir) { const j=i+dir; if(j<0||j>=tempStocks.length) return; [tempStocks[i],tempStocks[j]]=[tempStocks[j],tempStocks[i]]; renderStockList(); }
         let dragIdx=null;
         function dragStart(e) { dragIdx=+e.currentTarget.dataset.idx; e.currentTarget.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; }
@@ -535,12 +551,12 @@
                 sorted.forEach((ym, mi) => {
                     const items = g[ym]; let dm; if (ym === 'special') { dm = '특별판'; } else { const [y, m] = ym.split('-'); const mn = ['', '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월']; dm = `${y}년 ${mn[parseInt(m)] || m + '월'}`; }
                     const exp = (ym !== 'special' && mi <= 1); const icon = ym === 'special' ? '⭐' : '📁';
-                    html += `<div class="month-folder"><div class="month-header" onclick="toggleMonth(this)" style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; cursor:pointer; background:rgba(255,255,255,0.03); border-radius:4px; margin-bottom:2px;"><span style="color:#aaa; font-size:12px; font-weight:bold;">${icon} ${dm}</span><span style="color:#666; font-size:10px;">${items.length}개</span></div><div class="month-items" style="display:${exp ? 'block' : 'none'}; padding-left:8px;">`;
-                    items.forEach(item => { let ds = (item.date && /^\d{4}-\d{2}-\d{2}/.test(item.date)) ? item.date.substring(5).replace('-', '.') : (item.date || ''); let ct = item.title.replace('외신 브리핑 | ', '').replace('외신 브리핑 - ', '').replace("Jae's Briefing - ", '').trim(); html += `<div class="submenu-item" onclick="openBriefing('${item.link}')"><span style="color:#ccc; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:130px;">${ct}</span><span style="color:#666; font-size:10px;">${ds}</span></div>`; });
+                    html += `<div class="month-folder"><div class="month-header" onclick="toggleMonth(this)" style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; cursor:pointer; background:var(--box-bg); border-radius:4px; margin-bottom:2px;"><span style="color:var(--st-text-muted); font-size:12px; font-weight:bold;">${icon} ${dm}</span><span style="color:var(--st-text-muted); font-size:10px;">${items.length}개</span></div><div class="month-items" style="display:${exp ? 'block' : 'none'}; padding-left:8px;">`;
+                    items.forEach(item => { let ds = (item.date && /^\d{4}-\d{2}-\d{2}/.test(item.date)) ? item.date.substring(5).replace('-', '.') : (item.date || ''); let ct = item.title.replace('외신 브리핑 | ', '').replace('외신 브리핑 - ', '').replace("Jae's Briefing - ", '').trim(); html += `<div class="submenu-item" onclick="openBriefing('${item.link}')"><span style="color:var(--st-text); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:130px;">${ct}</span><span style="color:var(--st-text-muted); font-size:10px;">${ds}</span></div>`; });
                     html += `</div></div>`;
                 });
                 mc.innerHTML = html;
-            } catch (e) { mc.innerHTML = '<span style="color:#555; padding:10px; font-size:12px;">목록 로딩 실패</span>'; }
+            } catch (e) { mc.innerHTML = '<span style="color:var(--st-text-muted); padding:10px; font-size:12px;">목록 로딩 실패</span>'; }
         }
         function toggleMonth(h) { const items = h.nextElementSibling; items.style.display = items.style.display === 'none' ? 'block' : 'none'; }
 
@@ -580,24 +596,24 @@
                 const d = new Date(ev.date);
                 const days = Math.max(0, Math.ceil((d - today)/86400000));
                 const isImp5 = ev.importance === 5;
-                const dot = isImp5 ? '#ff4400' : '#ffae00';
-                const bg = isImp5 ? 'background: rgba(255,68,0,0.08); border-left: 3px solid #ff4400;'
-                                  : 'background: rgba(255,174,0,0.05); border-left: 3px solid #ffae00;';
+                const dot = isImp5 ? 'var(--st-accent)' : 'var(--st-warn)';
+                const bg = isImp5 ? 'background: var(--st-highlight); border-left: 3px solid var(--st-accent);'
+                                  : 'background: var(--box-bg); border-left: 3px solid var(--st-warn);';
                 const dStr = `${d.getMonth()+1}.${d.getDate()}`;
                 const cat = catLabel[ev.category] || ev.category || '';
-                const cons = ev.consensus ? ` · <span style="color:#ccff00;">${ev.consensus}</span>` : '';
+                const cons = ev.consensus ? ` · <span style="color:var(--st-accent);">${ev.consensus}</span>` : '';
                 const link = ev.source_url ? `<a href="${ev.source_url}" target="_blank" style="color:inherit; text-decoration:none;">` : '<span>';
                 const linkClose = ev.source_url ? '</a>' : '</span>';
                 h += `<div style="${bg} padding: 6px 8px; border-radius: 6px;">` +
                      `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">` +
                        `<div style="display:flex; align-items:center; gap:6px; min-width:0; flex:1;">` +
                          `<span style="width:6px; height:6px; border-radius:50%; background:${dot}; flex-shrink:0;"></span>` +
-                         `<span style="font-size:10px; color:#888; flex-shrink:0; width:32px;">D-${days}</span>` +
-                         `${link}<span style="font-size:12px; color:white; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ev.title || '-'}</span>${linkClose}` +
+                         `<span style="font-size:10px; color:var(--st-text-muted); flex-shrink:0; width:32px;">D-${days}</span>` +
+                         `${link}<span style="font-size:12px; color:var(--st-text); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ev.title || '-'}</span>${linkClose}` +
                        `</div>` +
-                       `<span style="font-size:10px; color:#666; flex-shrink:0;">${dStr}</span>` +
+                       `<span style="font-size:10px; color:var(--st-text-muted); flex-shrink:0;">${dStr}</span>` +
                      `</div>` +
-                     `<div style="font-size:9px; color:#666; margin-top:2px; padding-left:14px;">${cat}${cons}</div>` +
+                     `<div style="font-size:9px; color:var(--st-text-muted); margin-top:2px; padding-left:14px;">${cat}${cons}</div>` +
                      `</div>`;
             });
             el.innerHTML = h;
@@ -644,7 +660,7 @@
 
             // v1 호환: 기존 flat 구조 (next_race 없는 경우)
             if (!f1.next_race && !f1.standings) {
-                el.innerHTML = `<div style="text-align:center;"><div style="font-size:13px; font-weight:bold; color:white; margin-bottom:4px;">${f1.name || '-'}</div><div style="font-size:14px; color:#e10600; font-weight:bold;">${f1.date || '-'}</div><div style="font-size:10px; color:#666; margin-top:4px;">${f1.circuit || '-'}</div></div>`;
+                el.innerHTML = `<div style="text-align:center;"><div style="font-size:13px; font-weight:bold; color:var(--st-text); margin-bottom:4px;">${f1.name || '-'}</div><div style="font-size:14px; color:#e10600; font-weight:bold;">${f1.date || '-'}</div><div style="font-size:10px; color:var(--st-text-muted); margin-top:4px;">${f1.circuit || '-'}</div></div>`;
                 return;
             }
 
@@ -659,53 +675,53 @@
             // 왼쪽: 드라이버 순위 (Top 5, 포인트만)
             let standingsHtml = '';
             if (standings.length > 0) {
-                standingsHtml = `<div style="font-size:10px; color:#666; margin-bottom:8px; text-transform:uppercase;">Standings</div>`;
+                standingsHtml = `<div style="font-size:10px; color:var(--st-text-muted); margin-bottom:8px; text-transform:uppercase;">Standings</div>`;
                 standings.slice(0, 5).forEach((d, i) => {
-                    const tc = teamColors[d.team] || '#888';
+                    const tc = teamColors[d.team] || 'var(--st-text-muted)';
                     const surname = (d.driver || '').split(' ').pop();
-                    const posColor = i === 0 ? '#FFD700' : i === 1 ? '#C0C0C0' : i === 2 ? '#CD7F32' : '#888';
+                    const posColor = i === 0 ? 'var(--sp-gold)' : i === 1 ? 'var(--sp-silver)' : i === 2 ? 'var(--sp-bronze)' : 'var(--st-text-muted)';
                     standingsHtml += `<div style="display:flex; align-items:center; gap:6px; padding:4px 0;">` +
                         `<span style="font-size:11px; color:${posColor}; width:12px; text-align:right; font-weight:bold;">${d.pos || i+1}</span>` +
                         `<span style="width:3px; height:14px; background:${tc}; border-radius:1px;"></span>` +
-                        `<span style="font-size:12px; color:#ddd; flex:1;">${surname}</span>` +
-                        `<span style="font-size:11px; color:#fff; font-weight:bold;">${d.points || 0}</span>` +
+                        `<span style="font-size:12px; color:var(--st-text); flex:1;">${surname}</span>` +
+                        `<span style="font-size:11px; color:var(--st-text); font-weight:bold;">${d.points || 0}</span>` +
                     `</div>`;
                 });
             } else {
-                standingsHtml = `<div style="font-size:10px; color:#555; text-align:center; padding:10px 0;">시즌 순위 준비 중</div>`;
+                standingsHtml = `<div style="font-size:10px; color:var(--st-text-muted); text-align:center; padding:10px 0;">시즌 순위 준비 중</div>`;
             }
 
             // 오른쪽: 세부 스케줄
             let scheduleHtml = '';
             if (schedule.length > 0) {
                 const sprintTag = nr.sprint ? ' <span style="font-size:8px; background:#e10600; color:#fff; padding:1px 4px; border-radius:2px; vertical-align:middle;">SPRINT</span>' : '';
-                scheduleHtml = `<div style="font-size:12px; font-weight:bold; color:white; margin-bottom:2px;">${nr.name || '-'}${sprintTag}</div>`;
-                scheduleHtml += `<div style="font-size:10px; color:#666; margin-bottom:8px;">${nr.circuit || '-'}</div>`;
+                scheduleHtml = `<div style="font-size:12px; font-weight:bold; color:var(--st-text); margin-bottom:2px;">${nr.name || '-'}${sprintTag}</div>`;
+                scheduleHtml += `<div style="font-size:10px; color:var(--st-text-muted); margin-bottom:8px;">${nr.circuit || '-'}</div>`;
 
                 schedule.forEach(s => {
                     const isRace = s.name === 'Race';
                     const isSprint = s.name === 'Sprint';
                     const isQual = s.name === 'Qualifying' || s.name === 'Sprint Qualifying';
-                    let accent = '#888';
+                    let accent = 'var(--st-text-muted)';
                     let bg = 'transparent';
                     if (isRace) { accent = '#e10600'; bg = 'rgba(225,6,0,0.1)'; }
-                    else if (isSprint) { accent = '#ff6b35'; bg = 'rgba(255,107,53,0.06)'; }
-                    else if (isQual) { accent = '#ffae00'; }
+                    else if (isSprint) { accent = 'var(--sp-sprint)'; bg = 'rgba(255,107,53,0.06)'; }
+                    else if (isQual) { accent = 'var(--st-warn)'; }
 
                     scheduleHtml += `<div style="display:flex; align-items:center; gap:6px; padding:4px 6px; border-radius:4px; background:${bg}; margin-bottom:2px;">` +
-                        `<span style="font-size:10px; color:#666; width:32px;">${s.date || ''}</span>` +
+                        `<span style="font-size:10px; color:var(--st-text-muted); width:32px;">${s.date || ''}</span>` +
                         `<span style="font-size:11px; color:${accent}; font-weight:bold; width:38px;">${s.kst_time || '-'}</span>` +
-                        `<span style="font-size:10px; color:${isRace ? '#fff' : '#bbb'}; ${isRace ? 'font-weight:bold;' : ''}">${s.name || '-'}</span>` +
+                        `<span style="font-size:10px; color:${isRace ? 'var(--st-text)' : 'var(--st-text-muted)'}; ${isRace ? 'font-weight:bold;' : ''}">${s.name || '-'}</span>` +
                     `</div>`;
                 });
             } else {
-                scheduleHtml = `<div style="text-align:center;"><div style="font-size:13px; font-weight:bold; color:white; margin-bottom:4px;">${nr.name || '-'}</div><div style="font-size:14px; color:#e10600; font-weight:bold;">${nr.date || '-'}</div><div style="font-size:10px; color:#666; margin-top:4px;">${nr.circuit || '-'}</div></div>`;
+                scheduleHtml = `<div style="text-align:center;"><div style="font-size:13px; font-weight:bold; color:var(--st-text); margin-bottom:4px;">${nr.name || '-'}</div><div style="font-size:14px; color:#e10600; font-weight:bold;">${nr.date || '-'}</div><div style="font-size:10px; color:var(--st-text-muted); margin-top:4px;">${nr.circuit || '-'}</div></div>`;
             }
 
             // 좌우 분할 조합
             el.innerHTML = `<div style="display:flex; gap:12px;">` +
-                `<div style="flex:1; padding:8px; background:rgba(255,255,255,0.03); border-radius:6px;">${standingsHtml}</div>` +
-                `<div style="flex:1; padding:8px; background:rgba(255,255,255,0.03); border-radius:6px;">${scheduleHtml}</div>` +
+                `<div style="flex:1; padding:8px; background:var(--box-bg); border-radius:6px;">${standingsHtml}</div>` +
+                `<div style="flex:1; padding:8px; background:var(--box-bg); border-radius:6px;">${scheduleHtml}</div>` +
             `</div>`;
         }
 
@@ -732,14 +748,14 @@
                     : `${locIcon} ${vsLabel}${opponent}`;
                 const dateText = p.status === 'FETCH_FAILED' ? '수집 실패' : (p.kst_date && p.kst_date !== '-' ? p.kst_date : '일정 미정');
                 const timeText = p.kst_time && p.kst_time !== '-' ? `${p.kst_time} KST` : '';
-                h += `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:6px; background:rgba(255,255,255,0.03);">` +
+                h += `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:6px; background:var(--box-bg);">` +
                         `<div>` +
-                            `<div style="font-size:12px; font-weight:bold; color:white;">🇰🇷 ${p.player} <span style="color:#888; font-weight:normal;">(${p.team})</span></div>` +
-                            `<div style="font-size:11px; color:#aaa; margin-top:2px;">${matchLine}</div>` +
+                            `<div style="font-size:12px; font-weight:bold; color:var(--st-text);">🇰🇷 ${p.player} <span style="color:var(--st-text-muted); font-weight:normal;">(${p.team})</span></div>` +
+                            `<div style="font-size:11px; color:var(--st-text-muted); margin-top:2px;">${matchLine}</div>` +
                         `</div>` +
                         `<div style="text-align:right;">` +
-                            `<div style="font-size:12px; font-weight:bold; color:#ddd;">${dateText}</div>` +
-                            `<div style="font-size:10px; color:#666;">${timeText}</div>` +
+                            `<div style="font-size:12px; font-weight:bold; color:var(--st-text);">${dateText}</div>` +
+                            `<div style="font-size:10px; color:var(--st-text-muted);">${timeText}</div>` +
                         `</div>` +
                     `</div>`;
             });
@@ -769,9 +785,9 @@
             const shown = issues.slice(0, 3);
             const moreCount = issues.length - shown.length;
             el.innerHTML = shown.map(issue =>
-                `<div style="font-size:12px; font-weight:bold; color:#ffc400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🔥 ${escapeOverseasHtml(issue.headline || '-')}</div>`
+                `<div style="font-size:12px; font-weight:bold; color:var(--st-warn); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🔥 ${escapeOverseasHtml(issue.headline || '-')}</div>`
             ).join('') +
-                `<div style="font-size:11px; color:#666; margin-top:2px;">${moreCount > 0 ? `외 ${moreCount}건의 소식 · ` : ''}선수 ${players.length}명 추적 중</div>`;
+                `<div style="font-size:11px; color:var(--st-text-muted); margin-top:2px;">${moreCount > 0 ? `외 ${moreCount}건의 소식 · ` : ''}선수 ${players.length}명 추적 중</div>`;
         }
 
         function toggleOverseasDetail() {
@@ -793,7 +809,7 @@
 
             const issues = (data && data.hot_issues) || [];
             issuesEl.innerHTML = issues.length
-                ? issues.map(issue => `<div style="padding:8px; border-radius:6px; background:rgba(255,196,0,0.08); border-left:3px solid #ffc400;"><div style="font-size:12px; font-weight:bold; color:#ffc400;">🔥 ${escapeOverseasHtml(issue.headline || '-')}</div><div style="font-size:11px; color:#aaa; margin-top:2px;">${escapeOverseasHtml(issue.detail || '-')}</div></div>`).join('')
+                ? issues.map(issue => `<div style="padding:8px; border-radius:6px; background:var(--st-warn-bg); border-left:3px solid var(--st-warn);"><div style="font-size:12px; font-weight:bold; color:var(--st-warn);">🔥 ${escapeOverseasHtml(issue.headline || '-')}</div><div style="font-size:11px; color:var(--st-text-muted); margin-top:2px;">${escapeOverseasHtml(issue.detail || '-')}</div></div>`).join('')
                 : '<div class="loading-text">특별한 이슈 없음</div>';
 
             const players = (data && data.players) || [];
@@ -809,16 +825,16 @@
                 const showingNext = !!next;
                 const source = next || recent;
 
-                let statText = '<span style="color:#666;">-</span>';
+                let statText = '<span style="color:var(--st-text-muted);">-</span>';
                 if (!showingNext && recent) {
                     if (recent.player_status === 'PLAYED') {
                         const ratingLabel = recent.rating != null ? ` (${escapeOverseasHtml(recent.rating)})` : '';
                         statText = `${escapeOverseasHtml(recent.minutes)}' ${escapeOverseasHtml(recent.goals || 0)}G ${escapeOverseasHtml(recent.assists || 0)}A${ratingLabel}`;
                     } else {
-                        statText = '<span style="color:#666;">결장</span>';
+                        statText = '<span style="color:var(--st-text-muted);">결장</span>';
                     }
                 } else if (showingNext) {
-                    statText = '<span style="color:#666;">예정</span>';
+                    statText = '<span style="color:var(--st-text-muted);">예정</span>';
                 }
 
                 const opponent = source && source.opponent && source.opponent !== '-' ? source.opponent : 'TBD';
@@ -826,11 +842,11 @@
                 const dateText = source ? `${source.date || '-'}${source.time_kst ? ' ' + source.time_kst : ''}` : '-';
 
                 return `<div class="overseas-player-row">` +
-                    `<span style="color:white; font-weight:bold;">${escapeOverseasHtml(player.player || '-')}</span>` +
-                    `<span class="overseas-competition" style="color:#888;">${escapeOverseasHtml(competition)}</span>` +
-                    `<span class="overseas-opponent" style="color:#aaa;">vs ${escapeOverseasHtml(opponent)}</span>` +
-                    `<span class="overseas-match-time" style="color:#ddd;">${escapeOverseasHtml(dateText)}</span>` +
-                    `<span class="overseas-stat" style="color:#66ccff; text-align:right;">${statText}</span>` +
+                    `<span style="color:var(--st-text); font-weight:bold;">${escapeOverseasHtml(player.player || '-')}</span>` +
+                    `<span class="overseas-competition" style="color:var(--st-text-muted);">${escapeOverseasHtml(competition)}</span>` +
+                    `<span class="overseas-opponent" style="color:var(--st-text-muted);">vs ${escapeOverseasHtml(opponent)}</span>` +
+                    `<span class="overseas-match-time" style="color:var(--st-text);">${escapeOverseasHtml(dateText)}</span>` +
+                    `<span class="overseas-stat" style="color:var(--st-accent); text-align:right;">${statText}</span>` +
                 `</div>`;
             }).join('');
         }
@@ -851,12 +867,12 @@
             try {
                 const r = await fetch('./sports.json?v=' + Date.now()); if (!r.ok) throw new Error("fail"); const data = await r.json();
                 if(data.updated) document.getElementById('update-time').innerText = `Update: ${data.updated}`;
-                try { const e = data.epl; if (e) { document.getElementById('epl-badge').innerText = e.display_matchday || (e.matchday ? `R${e.matchday}` : 'EPL'); } const el = e && e.matches ? e.matches : []; const ec = document.getElementById('epl-content'); if (ec) { if (el.length > 0) { let h = ''; el.forEach((m, i) => { const bg = i === 0 ? 'background: rgba(160, 0, 255, 0.1); border-left: 3px solid #a000ff;' : 'background: rgba(255, 255, 255, 0.05); border-left: 3px solid #666;'; h += `<div style="${bg} padding: 8px; border-radius: 6px; margin-bottom: 6px;"><div style="font-size:13px; font-weight:bold; color:white; margin-bottom:6px;">${m.home} vs ${m.away}</div><div style="display:flex; justify-content:space-between; align-items:end;"><div><div style="font-size:12px; font-weight:bold; color:#ddd;">${m.kst_time || '-'}</div><div style="font-size:10px; color:#666; margin-top:1px;">Local: ${m.local || '-'}</div></div><div style="font-size:9px; color:#a000ff; font-weight:bold; background:rgba(0,0,0,0.3); padding:2px 5px; border-radius:4px;">${m.rule_str || 'Match'}</div></div></div>`; }); ec.innerHTML = h; } else { ec.innerHTML = '<div class="loading-text">No Match Data</div>'; } } } catch (e) {}
+                try { const e = data.epl; if (e) { document.getElementById('epl-badge').innerText = e.display_matchday || (e.matchday ? `R${e.matchday}` : 'EPL'); } const el = e && e.matches ? e.matches : []; const ec = document.getElementById('epl-content'); if (ec) { if (el.length > 0) { let h = ''; el.forEach((m, i) => { const bg = i === 0 ? 'background: rgba(160, 0, 255, 0.1); border-left: 3px solid #a000ff;' : 'background: var(--box-bg); border-left: 3px solid var(--st-line);'; h += `<div style="${bg} padding: 8px; border-radius: 6px; margin-bottom: 6px;"><div style="font-size:13px; font-weight:bold; color:var(--st-text); margin-bottom:6px;">${m.home} vs ${m.away}</div><div style="display:flex; justify-content:space-between; align-items:end;"><div><div style="font-size:12px; font-weight:bold; color:var(--st-text);">${m.kst_time || '-'}</div><div style="font-size:10px; color:var(--st-text-muted); margin-top:1px;">Local: ${m.local || '-'}</div></div><div style="font-size:9px; color:#a000ff; font-weight:bold; background:light-dark(var(--st-bg), rgb(0 0 0 / .3)); padding:2px 5px; border-radius:4px;">${m.rule_str || 'Match'}</div></div></div>`; }); ec.innerHTML = h; } else { ec.innerHTML = '<div class="loading-text">No Match Data</div>'; } } } catch (e) {}
                 // @disabled:worldcup — 월드컵 종료로 비활성. 다음 대회 시 주석 해제.
                 /* try { const wc = data.worldcup; if (wc) { document.getElementById('worldcup-badge').innerText = wc.phase || 'Group Stage'; const matches = wc.matches || []; const wcEl = document.getElementById('worldcup-content'); if (wcEl) { if (matches.length > 0) { let h = ''; matches.forEach((m, i) => { const isLive = m.status === 'LIVE'; const isFinished = m.status === 'FINISHED'; const borderColor = isLive ? '#ff6600' : (isFinished ? '#555' : '#00aa44'); const bg = isLive ? 'background: rgba(255, 102, 0, 0.12); border-left: 3px solid #ff6600;' : (isFinished ? 'background: rgba(255,255,255,0.03); border-left: 3px solid #555;' : 'background: rgba(0, 170, 68, 0.08); border-left: 3px solid #00aa44;'); const scoreHtml = (isLive || isFinished) && m.score ? `<span style="font-size:14px; font-weight:bold; color:${isLive ? '#ff6600' : '#ddd'};">${m.score}</span>` : ''; const statusLabel = isLive ? '<span style="font-size:9px; color:#ff6600; font-weight:bold; background:rgba(255,102,0,0.2); padding:1px 5px; border-radius:3px;">LIVE</span>' : (isFinished ? '<span style="font-size:9px; color:#888; background:rgba(255,255,255,0.06); padding:1px 5px; border-radius:3px;">FT</span>' : '<span style="font-size:9px; color:#00aa44; background:rgba(0,170,68,0.1); padding:1px 5px; border-radius:3px;">SCHEDULED</span>'); h += `<div style="${bg} padding: 8px; border-radius: 6px; margin-bottom: 6px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">${statusLabel}<span style="font-size:10px; color:#666;">${m.group || ''}</span></div><div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px; font-weight:bold; color:white;">${m.home} vs ${m.away}</span>${scoreHtml}</div><div style="font-size:10px; color:#888; margin-top:4px;">${m.kst_date || ''} ${m.kst_time || ''} KST</div></div>`; }); wcEl.innerHTML = h; } else { wcEl.innerHTML = '<div class="loading-text">No matches today or tomorrow</div>'; } } } } catch(e) {} */
                 // @disabled:nba-warriors — NBA 정규시즌 종료 후 비활성. 부활 시 'const n = null' → 'const n = data.nba' 로 복원
                 try { const n = null; if (n && document.getElementById('nba-content')) { document.getElementById('nba-record').innerText = `${n.record || '-'} | ${n.rank || '-'}`; let h = ''; if (n.last && n.last.opp && n.last.opp !== '-') { const rc = n.last.result === 'W' ? '#ff4400' : '#0088ff'; h += `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid #333;"><span style="font-size:11px; color:#888;">Recent</span><span style="font-size:12px;">vs ${n.last.opp} <span style="color:${rc}; font-weight:bold;">${n.last.result}</span> <span style="color:#666;">(${n.last.score})</span></span></div>`; } if (n.schedule && n.schedule.length > 0) { n.schedule.forEach(g => { const ih = g.location === 'home'; const bg = ih ? 'background: rgba(255, 174, 0, 0.1); border-left: 3px solid #ffae00;' : 'background: rgba(255, 255, 255, 0.05); border-left: 3px solid #666;'; const lp = g.location === 'away' ? '@ ' : 'vs '; h += `<div style="${bg} padding: 8px; border-radius: 6px; margin-bottom: 6px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"><span style="font-size:13px; font-weight:bold; color:white;">${lp}${g.opp || 'TBD'}</span><span style="font-size:10px; color:#888;">${g.date || ''}</span></div><div style="display:flex; justify-content:space-between; align-items:end;"><div><div style="font-size:12px; font-weight:bold; color:#ddd;">${g.kst_time || '-'}</div><div style="font-size:10px; color:#666; margin-top:1px;">Local: ${g.local_time || '-'}</div></div></div></div>`; }); } if (n.allstar && n.allstar.events) { h += `<div style="margin-top:10px; border-top:1px solid #333; padding-top:10px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><span style="font-size:12px; font-weight:bold; color:#ffd700;">⭐ ${n.allstar.title || 'All-Star Week'}</span><span style="font-size:10px; color:#888;">${n.allstar.location || ''}</span></div>`; if (n.allstar.note) { h += `<div style="font-size:10px; color:#ffae00; margin-bottom:8px; padding:4px 8px; background:rgba(255,215,0,0.08); border-radius:4px;">🏀 ${n.allstar.note}</div>`; } n.allstar.events.forEach(ev => { const isMain = ev.name.includes('All-Star Game'); const isDunk = ev.name.includes('Dunk'); const is3pt = ev.name.includes('3-Point'); let accent = '#ffd700'; if (isMain) accent = '#ff4400'; else if (isDunk) accent = '#ff6b35'; else if (is3pt) accent = '#00d4ff'; const bg = isMain ? 'background: rgba(255, 68, 0, 0.12); border-left: 3px solid #ff4400;' : `background: rgba(255, 215, 0, 0.06); border-left: 3px solid ${accent};`; h += `<div style="${bg} padding: 6px 8px; border-radius: 6px; margin-bottom: 4px;"><div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:12px; font-weight:${isMain ? 'bold' : '600'}; color:${isMain ? '#ff4400' : '#ddd'};">${ev.name}</span><span style="font-size:10px; color:#888;">${ev.date || ''}</span></div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:3px;"><span style="font-size:11px; color:#aaa;">${ev.kst_time || '-'} KST</span><span style="font-size:9px; color:#666;">${ev.channel || ''}</span></div></div>`; }); h += `</div>`; } document.getElementById('nba-content').innerHTML = h || '<div class="loading-text">No Data</div>'; } } catch (e) {}
-                try { const t = data.tennis; if (t && document.getElementById('tennis-content')) { const rc = t.recent || {}; const nx = t.next || {}; document.getElementById('tennis-status').innerText = nx.status || '-'; const rcol = rc.result === 'W' ? '#4CAF50' : rc.result === 'L' ? '#f44336' : '#888'; const rtxt = rc.result === 'W' ? 'Win' : rc.result === 'L' ? 'Loss' : '-'; document.getElementById('tennis-content').innerHTML = `<div style="display:flex; gap:15px;"><div style="flex:1; padding:8px; background:rgba(255,255,255,0.03); border-radius:6px;"><div style="font-size:10px; color:#666; margin-bottom:6px; text-transform:uppercase;">Recent</div><div style="font-size:11px; color:#aaa; margin-bottom:2px;">${rc.event || '-'}</div><div style="font-size:12px; font-weight:bold; color:white;">vs ${rc.opponent || '-'}</div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;"><span style="font-size:13px; font-weight:bold; color:${rcol};">${rtxt}</span><span style="font-size:10px; color:#888;">${rc.score || '-'}</span></div><div style="font-size:9px; color:#555; margin-top:4px;">${rc.date || '-'}</div></div><div style="flex:1; padding:8px; background:rgba(255,255,255,0.03); border-radius:6px;"><div style="font-size:10px; color:#666; margin-bottom:6px; text-transform:uppercase;">Next</div><div style="font-size:12px; font-weight:bold; color:white; margin-bottom:2px;">${nx.event || '-'}</div><div style="font-size:11px; color:#aaa;">${nx.detail || '-'}</div><div style="font-size:11px; color:${nx.match_time === 'TBD' ? '#888' : '#ccff00'}; margin-top:6px;">${nx.match_time || 'TBD'}</div><div style="font-size:9px; color:#555; margin-top:2px;">${nx.tournament_dates || ''}</div></div></div>`; } } catch (e) {}
+                try { const t = data.tennis; if (t && document.getElementById('tennis-content')) { const rc = t.recent || {}; const nx = t.next || {}; document.getElementById('tennis-status').innerText = nx.status || '-'; const rcol = rc.result === 'W' ? 'var(--sp-win)' : rc.result === 'L' ? 'var(--sp-loss)' : 'var(--st-text-muted)'; const rtxt = rc.result === 'W' ? 'Win' : rc.result === 'L' ? 'Loss' : '-'; document.getElementById('tennis-content').innerHTML = `<div style="display:flex; gap:15px;"><div style="flex:1; padding:8px; background:var(--box-bg); border-radius:6px;"><div style="font-size:10px; color:var(--st-text-muted); margin-bottom:6px; text-transform:uppercase;">Recent</div><div style="font-size:11px; color:var(--st-text-muted); margin-bottom:2px;">${rc.event || '-'}</div><div style="font-size:12px; font-weight:bold; color:var(--st-text);">vs ${rc.opponent || '-'}</div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;"><span style="font-size:13px; font-weight:bold; color:${rcol};">${rtxt}</span><span style="font-size:10px; color:var(--st-text-muted);">${rc.score || '-'}</span></div><div style="font-size:9px; color:var(--st-text-muted); margin-top:4px;">${rc.date || '-'}</div></div><div style="flex:1; padding:8px; background:var(--box-bg); border-radius:6px;"><div style="font-size:10px; color:var(--st-text-muted); margin-bottom:6px; text-transform:uppercase;">Next</div><div style="font-size:12px; font-weight:bold; color:var(--st-text); margin-bottom:2px;">${nx.event || '-'}</div><div style="font-size:11px; color:var(--st-text-muted);">${nx.detail || '-'}</div><div style="font-size:11px; color:${nx.match_time === 'TBD' ? 'var(--st-text-muted)' : 'var(--st-accent)'}; margin-top:6px;">${nx.match_time || 'TBD'}</div><div style="font-size:9px; color:var(--st-text-muted); margin-top:2px;">${nx.tournament_dates || ''}</div></div></div>`; } } catch (e) {}
                 // F1 v2.5: 새 렌더링 함수 호출
                 try { renderF1Card(data.f1); } catch (e) { console.error('F1 render error:', e); }
                 try { renderKoreanPlayersCard(data.korean_players); } catch (e) { console.error('Korean Players render error:', e); }
@@ -869,9 +885,9 @@
                 const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current_weather=true'); const d = await r.json();
                 document.getElementById('weather-widget').innerHTML = `<div class="temp-big">${Math.round(d.current_weather.temperature)}°C</div><div class="weather-desc">서울, 대한민국<br>풍속: ${d.current_weather.windspeed} km/h</div>`;
                 const r2 = await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&hourly=temperature_2m,weathercode&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=auto'); const d2 = await r2.json();
-                let hh = ''; const ch = new Date().getHours(); for(let i=0; i<6; i++) { const ti = ch + 1 + (i * 3); if(!d2.hourly.time[ti]) break; const t = Math.round(d2.hourly.temperature_2m[ti]); const ic = getWeatherIcon(d2.hourly.weathercode[ti]); const h = new Date(d2.hourly.time[ti]).getHours(); hh += `<div class="hourly-item"><span style="font-size:11px; color:#888;">${h}:00</span><i class="fas ${ic}" style="font-size:16px;"></i><span style="font-weight:bold;">${t}°</span></div>`; }
+                let hh = ''; const ch = new Date().getHours(); for(let i=0; i<6; i++) { const ti = ch + 1 + (i * 3); if(!d2.hourly.time[ti]) break; const t = Math.round(d2.hourly.temperature_2m[ti]); const ic = getWeatherIcon(d2.hourly.weathercode[ti]); const h = new Date(d2.hourly.time[ti]).getHours(); hh += `<div class="hourly-item"><span style="font-size:11px; color:var(--st-text-muted);">${h}:00</span><i class="fas ${ic}" style="font-size:16px;"></i><span style="font-weight:bold;">${t}°</span></div>`; }
                 document.getElementById('hourly-forecast-container').innerHTML = hh;
-                let wh = ''; const days = ['일','월','화','수','목','금','토']; for(let i=0; i<5; i++) { const dd = new Date(d2.daily.time[i]); const ic = getWeatherIcon(d2.daily.weathercode[i]); const ds = `${dd.getMonth() + 1}.${dd.getDate()}`; const dy = days[dd.getDay()]; wh += `<div style="flex:1;"><div style="font-size:11px; color:#888; margin-bottom:5px;">${ds} <span style="color:#aaa;">(${dy})</span></div><div style="font-size:16px; margin-bottom:5px;"><i class="fas ${ic}"></i></div><div style="font-size:11px; color:#666;">${Math.round(d2.daily.temperature_2m_min[i])}° / ${Math.round(d2.daily.temperature_2m_max[i])}°</div></div>`; }
+                let wh = ''; const days = ['일','월','화','수','목','금','토']; for(let i=0; i<5; i++) { const dd = new Date(d2.daily.time[i]); const ic = getWeatherIcon(d2.daily.weathercode[i]); const ds = `${dd.getMonth() + 1}.${dd.getDate()}`; const dy = days[dd.getDay()]; wh += `<div style="flex:1;"><div style="font-size:11px; color:var(--st-text-muted); margin-bottom:5px;">${ds} <span style="color:var(--st-text-muted);">(${dy})</span></div><div style="font-size:16px; margin-bottom:5px;"><i class="fas ${ic}"></i></div><div style="font-size:11px; color:var(--st-text-muted);">${Math.round(d2.daily.temperature_2m_min[i])}° / ${Math.round(d2.daily.temperature_2m_max[i])}°</div></div>`; }
                 document.getElementById('weekly-forecast-container').innerHTML = wh;
             } catch (e) { console.log("Weather Error", e); }
         }
@@ -886,8 +902,10 @@
             loadBriefingMenu(); loadSportsData(); loadOverseasData(); loadMacroCalendar(); loadWeather(); loadTradingViewWidget(); renderQuickLinks();
         };
         if (!window.matchMedia('(min-width: 768px)').matches) window.oldStart();
+        // 기기 모드가 바뀌면 시장 위젯만 다시 그린다 (나머지는 CSS 가 따라간다)
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (oldStarted || (window.pcIsPC && window.pcIsPC())) loadTradingViewWidget(); });
         if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
     </script>
-    <script src="/pc.js?v=20261228a"></script>
+    <script src="/pc.js?v=20261228b"></script>
 </body>
 </html>
