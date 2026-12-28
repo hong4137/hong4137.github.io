@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-28 14:16:02 KST",
+  "updated": "2026-12-29 00:49:41 KST",
   "epl": {
-    "matchday": 17,
+    "matchday": 18,
     "selected_round": 18,
     "display_matchday": "R18",
     "leader": "Arsenal",
@@ -90,19 +90,19 @@
     },
     "schedule": [
       {
-        "opp": "Suns",
-        "date": "12.29",
-        "kst_time": "11:00",
-        "local_time": "6:00 PM PT",
-        "location": "away",
-        "venue": "@ Phoenix",
-        "channel": ""
-      },
-      {
         "opp": "Rockets",
         "date": "12.31",
         "kst_time": "12:00",
         "local_time": "7:00 PM PT",
+        "location": "home",
+        "venue": "Chase Center",
+        "channel": ""
+      },
+      {
+        "opp": "Nets",
+        "date": "01.03",
+        "kst_time": "10:30",
+        "local_time": "5:30 PM PT",
         "location": "home",
         "venue": "Chase Center",
         "channel": ""
@@ -240,7 +240,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-28 14:16:02 (KST)",
+      "🚀 [Start] 2026-12-29 00:49:41 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -249,7 +249,7 @@
       "\n⚽ [Step 1/5] Premier League 순위...",
       "   ✅ 1위: Arsenal",
       "   ✅ Top 4: Arsenal, Manchester City, Brighton & Hove Albion, Liverpool",
-      "   ✅ 현재 라운드: R17",
+      "   ✅ 현재 라운드: R18",
       "\n⚽ [Step 2/5] Premier League 경기 선정 (v2.4)...",
       "   [티어 우선순위]",
       "   T1. Big Match: Big 6 vs Big 6",
@@ -259,7 +259,7 @@
       "   T5. Early KO: 토요일 12:30 UK",
       "   T6. Leader: 1위 팀 포함",
       "   [최대 선정: 3경기]",
-      "   📋 전체: 30경기 (라운드: [17, 18, 19])",
+      "   📋 전체: 25경기 (라운드: [18, 19, 20])",
       "   🎯 선정 대상: R18 (10경기)",
       "   📊 상태별: {'TIMED': 10}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
@@ -275,8 +275,8 @@
       "   ✅ 전적: 46-54 | 순위: -",
       "   ✅ 최근 경기: vs Timberwolves W (105-104)",
       "   ✅ 다음 일정: 2경기",
-      "      ✈️ 12.29 vs Suns | 11:00 KST | @ Phoenix",
       "      🏠 12.31 vs Rockets | 12:00 KST | Chase Center",
+      "      🏠 01.03 vs Nets | 10:30 KST | Chase Center",
       "\n🏎️ [Step 4/5] F1 (v2.5: 순위 + 세부 스케줄)...",
       "   [F1] 드라이버 순위 조회...",
       "      ✅ 순위 직접 파싱 성공 (www.formula1.com): 22명",
