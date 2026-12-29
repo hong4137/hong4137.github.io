@@ -15,7 +15,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/st-v1.css">
-    <link rel="stylesheet" href="/pc.css?v=20261229b">
+    <link rel="stylesheet" href="/pc.css?v=20261229c">
     <style>
         /* 색은 꾸러미 st-v1.css 의 쓰임 이름(--st-*)만 쓴다. 화면 배치는 pc.css, 여기는 바탕과 편집 창만 */
         :root {
@@ -100,7 +100,7 @@
         <div class="mday st-hero" id="mDay" aria-label="오늘"></div>
 
         <nav class="panel launch" aria-label="바로가기">
-            <div class="lrow"><h2 class="label">내 서비스</h2><div class="tiles" id="mTop"></div><div class="clusters" id="pcMine"></div></div>
+            <div class="lrow"><h2 class="label">내 서비스</h2><button type="button" id="mFold" aria-expanded="true" aria-controls="mTop" aria-label="내 서비스 접기·펴기"></button><div class="tiles" id="mTop"></div><div class="clusters" id="pcMine"></div></div>
             <div class="lrow pc-only"><h2 class="label">업무</h2><div class="chips" id="pcWork"></div></div>
             <div class="lrow pc-only"><h2 class="label">외부</h2><div class="chips" id="pcExt"></div></div>
         </nav>
@@ -294,6 +294,6 @@
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', loadTradingViewWidget);
         if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
     </script>
-    <script src="/pc.js?v=20261229b"></script>
+    <script src="/pc.js?v=20261229c"></script>
 </body>
 </html>

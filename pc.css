@@ -5,7 +5,7 @@
    폰(768px 미만)은 맨 아래 묶음에서 한 줄로 세운다. 폰에만 있는 것: .mday .tiles .mlinks #mNewsMore
    ═══════════════════════════════════════════════════════════ */
 #pc { display: flex; }
-#sky, .mday, .tiles, .mlinks, #mNewsMore { display: none; }
+#sky, .mday, .tiles, .mlinks, #mNewsMore, #mFold { display: none; }
 @media (min-width: 768px) { #sky { display: block; } }
 
 /* 2026-12-28: 색·글꼴은 디자인 꾸러미 st-v1.css 의 쓰임 이름(--st-*)을 옛 이름에 이어 쓴다. 모드는 기기 설정을 따른다. */
@@ -233,11 +233,16 @@
   #pc .mday .clock .num{font-size:14px}
 
   /* 자주 쓰는 서비스 */
-  #pc .launch{padding:10px 8px;gap:0}
+  #pc .launch{padding:0 8px;gap:0}
   #pc .lrow{display:block}
   #pc .lrow.pc-only{display:none}
-  #pc .lrow > .label{width:auto;padding:0 6px 4px}
-  #pc .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  #pc .lrow{position:relative}
+  #pc .lrow > .label{width:auto;padding:0 6px;line-height:44px}
+  #pc #mFold{display:block;position:absolute;top:0;left:0;width:100%;height:44px;border-radius:var(--st-r-md)}
+  #pc #mFold::after{content:"";position:absolute;right:12px;top:16px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(3px) rotate(225deg)}
+  #pc #mFold[aria-expanded="false"]::after{transform:translateY(-1px) rotate(45deg)}
+  #pc .launch.folded .tiles{display:none}
+  #pc .tiles{padding-bottom:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
   #pc .tile{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:5px 4px 3px!important;border-radius:var(--st-r-md);text-align:center;-webkit-tap-highlight-color:transparent}
   #pc .tile:active{background:var(--accent-soft)!important}
   #pc .tile .ico{width:34px;height:34px;border-radius:10px}

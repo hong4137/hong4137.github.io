@@ -171,6 +171,13 @@
       c.className = 'tile'; c.replaceChild(el('span', 'nm', i[0]), c.lastChild); $('mTop').appendChild(c);
     });
   }
+  // 폰: '내 서비스' 접기·펴기. 이 기기에서 마지막에 둔 상태를 기억한다 (처음에는 펼침)
+  function bindFold() {
+    var b = $('mFold'), box = document.querySelector('#pc .launch'), KEY = 'dashboard_services_folded';
+    function set(f) { box.classList.toggle('folded', f); b.setAttribute('aria-expanded', String(!f)); }
+    try { set(localStorage.getItem(KEY) === '1'); } catch (e) {}
+    b.addEventListener('click', function () { var f = !box.classList.contains('folded'); set(f); try { localStorage.setItem(KEY, f ? '1' : '0'); } catch (e) {} });
+  }
   // 폰: 저장해 둔 바로가기(dashboard_links) + 거기 없는 업무·외부 링크 (PC 에 있는 것은 폰에도 다 나온다)
   function renderLinks(links) {
     var box = $('mLinkList'), key = function (u) { return String(u || '').replace(/\/+$/, ''); }, has = {};
@@ -586,7 +593,7 @@
   function run(f) { try { f(); } catch (e) { console.error(e); } }            // 한 칸이 멈춰도 다른 칸은 나온다
   function start() {
     if (started) return; started = true;
-    run(place); run(buildLauncher); run(tickClocks); setInterval(tickClocks, 30000);
+    run(place); run(buildLauncher); run(bindFold); run(tickClocks); setInterval(tickClocks, 30000);
     popup('pcWxBtn', 'pcWxPop', '.wx'); popup('pcOvBtn', 'pcOvPop', '.ovwrap');
     $('pcStockBtn').addEventListener('click', function () { if (typeof openStockModal === 'function') openStockModal(); });
     $('mLinksBtn').addEventListener('click', function () { if (typeof openLinksModal === 'function') openLinksModal(); });
