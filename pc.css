@@ -238,17 +238,12 @@
   #pc .lrow.pc-only{display:none}
   #pc .lrow > .label{width:auto;padding:0 6px 4px}
   #pc .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
-  #pc .tile{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:76px;padding:7px 1px 4px!important;border-radius:var(--st-r-md);text-align:center;-webkit-tap-highlight-color:transparent}
+  #pc .tile{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:5px 1px 3px!important;border-radius:var(--st-r-md);text-align:center;-webkit-tap-highlight-color:transparent}
   #pc .tile:active{background:var(--accent-soft)!important}
-  #pc .tile .ico{width:36px;height:36px;border-radius:10px}
+  #pc .tile .ico{width:34px;height:34px;border-radius:10px}
   #pc .tile .ico svg{width:20px;height:20px}
   #pc .tile .nm{font-size:12px;line-height:1.2;letter-spacing:-.03em;max-width:100%;word-break:keep-all}
-  #pc #mAll .ico{background:var(--st-surface);color:var(--muted)}
-  #pc #mAll[aria-expanded="true"] svg{transform:rotate(180deg)}
   #pc .clusters{display:none}
-  #pc .launch.all .clusters{display:grid;gap:10px;margin:8px 0 0;padding:10px 6px 2px;border-top:1px solid var(--line)}
-  #pc .cluster{gap:6px}
-  #pc .cluster > em{flex:0 0 100%;margin:0}
   #pc .chip{height:44px;padding:0 12px 0 8px;font-size:14px}
   #pc .chip .key{display:none}
   #pc .ico.emo{background:none;font-size:16px;line-height:1}

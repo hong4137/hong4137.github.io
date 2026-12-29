@@ -15,7 +15,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/st-v1.css">
-    <link rel="stylesheet" href="/pc.css?v=20261229a">
+    <link rel="stylesheet" href="/pc.css?v=20261229b">
     <style>
         /* 색은 꾸러미 st-v1.css 의 쓰임 이름(--st-*)만 쓴다. 화면 배치는 pc.css, 여기는 바탕과 편집 창만 */
         :root {
@@ -62,6 +62,7 @@
             .stock-add-form { flex-wrap: wrap; }
             .stock-hint { font-size: 10px; }
         }
+        .phone-hint { display: none; margin: 8px 0 0; font-size: 12px; color: var(--st-text-muted); }
         /* 손가락으로 누르는 크기 (폰만) */
         @media (max-width: 767.98px) {
             .stock-list-item { flex-wrap: wrap; }
@@ -71,6 +72,7 @@
             .stock-add-form input { min-width: 0; min-height: 44px; font-size: 16px; }
             .stock-add-btn, .btn-save, .btn-cancel { min-height: 44px; }
             .modal-content { box-sizing: border-box; }
+            .phone-hint { display: block; }
         }
     </style>
 </head>
@@ -188,6 +190,7 @@
         <div class="modal-content">
             <div class="modal-header"><span class="modal-title">🔗 바로가기 편집</span><button class="modal-close" onclick="closeLinksModal()">&times;</button></div>
             <div style="margin-bottom: 15px;"><div style="font-size: 12px; color:var(--st-text-muted); margin-bottom: 10px;">현재 바로가기</div><div id="links-list"></div></div>
+            <p class="phone-hint">PC 화면에도 있는 업무 · 외부 링크는 여기서 지워도 폰에 남습니다.</p>
             <div style="border-top: 1px solid var(--st-line); padding-top: 15px;">
                 <div style="font-size: 12px; color:var(--st-text-muted); margin-bottom: 10px;">바로가기 추가</div>
                 <div class="stock-add-form"><input type="text" id="link-emoji" placeholder="🔗" style="max-width:50px; text-align:center;"><input type="text" id="link-name" placeholder="이름"><input type="text" id="link-url" placeholder="https://..."><button class="stock-add-btn" onclick="addLink()">추가</button></div>
@@ -291,6 +294,6 @@
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', loadTradingViewWidget);
         if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
     </script>
-    <script src="/pc.js?v=20261229a"></script>
+    <script src="/pc.js?v=20261229b"></script>
 </body>
 </html>

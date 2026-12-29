@@ -162,20 +162,16 @@
     EXT.forEach(function (x) { $('pcExt').appendChild(chip(x[0], x[1], x[2])); PAL_ITEMS.push({ t: x[0], s: '외부', u: x[2] }); });
   }
 
-  // 폰: 자주 쓰는 서비스 = MINE 에서 숫자키(1~9)를 준 것. 나머지는 '모두 보기'로 같은 자리에 펼친다
+  // 폰: MINE 전부를 아이콘 칸으로. 숫자키(1~9)를 준 것이 앞, 나머지는 PC 묶음 순서. MINE 에 더하면 여기에도 나온다
   function buildTiles() {
-    var box = $('mTop'), top = [];
-    MINE.forEach(function (g) { g[1].forEach(function (i) { if (i[2]) top.push(i); }); });
-    top.sort(function (a, b) { return a[2] - b[2]; }).forEach(function (i) {
-      var c = chip(i[0], i[1], i[3], { ids: i[4] }), t = c.lastChild, s = el('span', 'nm', i[0]);
-      c.className = 'tile'; c.replaceChild(s, t); box.appendChild(c);
+    var top = [], rest = [];
+    MINE.forEach(function (g) { g[1].forEach(function (i) { (i[2] ? top : rest).push([i, TINT[g[0]]]); }); });
+    top.sort(function (a, b) { return a[0][2] - b[0][2]; }).concat(rest).forEach(function (x) {
+      var i = x[0], c = chip(i[0], i[1], i[3], { ids: i[4], tint: x[1] });
+      c.className = 'tile'; c.replaceChild(el('span', 'nm', i[0]), c.lastChild); $('mTop').appendChild(c);
     });
-    var b = el('button', 'tile'), ic = el('span', 'ico'); b.type = 'button'; b.id = 'mAll'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'pcMine');
-    ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-    var nm = el('span', 'nm', '모두 보기'); b.appendChild(ic); b.appendChild(nm); box.appendChild(b);
-    b.addEventListener('click', function () { var o = document.querySelector('#pc .launch').classList.toggle('all'); b.setAttribute('aria-expanded', String(o)); nm.textContent = o ? '접기' : '모두 보기'; });
   }
-  // 폰: 저장해 둔 바로가기(dashboard_links) + 거기 없는 업무 링크 + GitHub(옛 메뉴에 늘 있던 것)
+  // 폰: 저장해 둔 바로가기(dashboard_links) + 거기 없는 업무·외부 링크 (PC 에 있는 것은 폰에도 다 나온다)
   function renderLinks(links) {
     var box = $('mLinkList'), key = function (u) { return String(u || '').replace(/\/+$/, ''); }, has = {};
     var fav = {}; EXT.forEach(function (x) { fav[key(x[2])] = x[1]; }); WORK.forEach(function (w) { fav[key(w[2])] = w[1]; });
@@ -188,7 +184,7 @@
       if (!own) { var i = c.querySelector('.ico'); i.className = 'ico emo'; i.textContent = l.emoji || '🔗'; } // 직접 고른 그림은 그대로
       box.appendChild(c);
     });
-    EXT.slice(0, 1).filter(function (x) { return !has[key(x[2])]; }).forEach(function (x) { box.appendChild(chip(x[0], x[1], x[2])); });
+    EXT.filter(function (x) { return !has[key(x[2])]; }).forEach(function (x) { box.appendChild(chip(x[0], x[1], x[2])); });
   }
   window.pcRenderLinks = renderLinks;
 
