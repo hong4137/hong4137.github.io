@@ -1,12 +1,12 @@
 // ═══════════════════════════════════════════════════════════
-// 메인 대시보드 PC 화면 (768px 이상) — 2026-11-19 개편
+// 메인 대시보드 (PC·폰 함께) — 2026-11-19 개편, 2026-12-29 폰도 이 코드로 합침
 // 정본 시안: 통합 개발/대시보드개편/시안-v2.html
 // 모든 칸은 지금 사이트가 쓰는 실제 데이터로만 채운다 (지어낸 내용 금지).
 //   외신 브리핑  news.sharktalk.co.kr/list.json
 //   UptoDate     signal.sharktalk.co.kr/data/front.json
 //   경제 일정    ./catalysts.json   (D-day 는 오늘 기준 계산, 지난 일정은 뺀다)
 //   스포츠       ./sports.json · ./korean_overseas.json
-//   시장         TradingView 위젯 (종목은 옛 화면과 같은 localStorage 'dashboard_stocks')
+//   시장         TradingView 위젯 (종목은 localStorage 'dashboard_stocks')
 //   날씨         open-meteo
 //   관제실       vaaj-35yd.sharktalk.co.kr/api/status (같은 .sharktalk.co.kr 쿠키)
 // ═══════════════════════════════════════════════════════════
@@ -157,9 +157,40 @@
       });
       mine.appendChild(c);
     });
+    buildTiles();
     WORK.forEach(function (w) { $('pcWork').appendChild(chip(w[0], w[1], w[2])); PAL_ITEMS.push({ t: w[0], s: '업무', u: w[2] }); });
     EXT.forEach(function (x) { $('pcExt').appendChild(chip(x[0], x[1], x[2])); PAL_ITEMS.push({ t: x[0], s: '외부', u: x[2] }); });
   }
+
+  // 폰: 자주 쓰는 서비스 = MINE 에서 숫자키(1~9)를 준 것. 나머지는 '모두 보기'로 같은 자리에 펼친다
+  function buildTiles() {
+    var box = $('mTop'), top = [];
+    MINE.forEach(function (g) { g[1].forEach(function (i) { if (i[2]) top.push(i); }); });
+    top.sort(function (a, b) { return a[2] - b[2]; }).forEach(function (i) {
+      var c = chip(i[0], i[1], i[3], { ids: i[4] }), t = c.lastChild, s = el('span', 'nm', i[0]);
+      c.className = 'tile'; c.replaceChild(s, t); box.appendChild(c);
+    });
+    var b = el('button', 'tile'), ic = el('span', 'ico'); b.type = 'button'; b.id = 'mAll'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'pcMine');
+    ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    var nm = el('span', 'nm', '모두 보기'); b.appendChild(ic); b.appendChild(nm); box.appendChild(b);
+    b.addEventListener('click', function () { var o = document.querySelector('#pc .launch').classList.toggle('all'); b.setAttribute('aria-expanded', String(o)); nm.textContent = o ? '접기' : '모두 보기'; });
+  }
+  // 폰: 저장해 둔 바로가기(dashboard_links) + 거기 없는 업무 링크 + GitHub(옛 메뉴에 늘 있던 것)
+  function renderLinks(links) {
+    var box = $('mLinkList'), key = function (u) { return String(u || '').replace(/\/+$/, ''); }, has = {};
+    var fav = {}; EXT.forEach(function (x) { fav[key(x[2])] = x[1]; }); WORK.forEach(function (w) { fav[key(w[2])] = w[1]; });
+    var emo = {}; (typeof DEFAULT_LINKS !== 'undefined' ? DEFAULT_LINKS : []).forEach(function (l) { emo[key(l.url)] = l.emoji; });
+    links = (links || []).filter(function (l) { return l && l.url; }); links.forEach(function (l) { has[key(l.url)] = 1; });
+    box.innerHTML = '';
+    WORK.filter(function (w) { return !has[key(w[2])]; }).forEach(function (w) { box.appendChild(chip(w[0], w[1], w[2])); });
+    links.forEach(function (l) {
+      var k = key(l.url), own = fav[k] && (!l.emoji || l.emoji === emo[k]), c = chip(l.name || k, own ? fav[k] : 'pen', l.url);
+      if (!own) { var i = c.querySelector('.ico'); i.className = 'ico emo'; i.textContent = l.emoji || '🔗'; } // 직접 고른 그림은 그대로
+      box.appendChild(c);
+    });
+    EXT.slice(0, 1).filter(function (x) { return !has[key(x[2])]; }).forEach(function (x) { box.appendChild(chip(x[0], x[1], x[2])); });
+  }
+  window.pcRenderLinks = renderLinks;
 
   // ── 관제실: 이상 있을 때만 빨간 점 ──────────────────────────
   // 관제실 대시보드 전용 요약 /api/summary (관제실 713c606). CORS 는 me.sharktalk.co.kr 에만 열려 있다.
@@ -183,11 +214,11 @@
       });
       var n = data.problemCount != null ? data.problemCount : bad.length;
       pill.className = 'ops ' + (n ? 'bad' : 'ok');
-      txt.textContent = n ? '관제실 이상 ' + n : '관제실 정상';
+      txt.textContent = n ? '관제실 이상 ' + n : '관제실 정상'; txt.dataset.s = n ? '이상 ' + n : '정상'; // 폰은 data-s 만 보인다
       pill.title = n ? bad.map(function (s) { return (s.name || s.id) + ' · ' + (s.label || '') + (s.note ? ' (' + s.note + ')' : ''); }).join('\n') : '모든 점검 정상 · 관제실 열기';
     }).catch(function (e) {
       // 상태를 못 읽으면 아무것도 주장하지 않는다 (초록도 빨강도 아님)
-      pill.className = 'ops'; txt.textContent = e && e.login ? '관제실 · 로그인 필요' : '관제실';
+      pill.className = 'ops'; txt.textContent = e && e.login ? '관제실 · 로그인 필요' : '관제실'; txt.dataset.s = e && e.login ? '로그인' : '관제실';
       pill.title = '상태를 읽지 못함 · 관제실 열기';
     });
   }
@@ -336,7 +367,8 @@
     var c = $('pcTv'); if (!c) return;
     c.innerHTML = '<div class="tvz tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
     var box = c.firstChild;
-    var s = document.createElement('script'); s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js'; s.async = true;
+    var s = document.createElement('script'); s.onerror = function () { c.innerHTML = '<div class="empty">시장 위젯을 불러오지 못했습니다.</div>'; };
+    s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js'; s.async = true;
     s.innerHTML = JSON.stringify(Object.assign({ dateRange: '12M', showChart: true, locale: 'kr', largeChartUrl: '', isTransparent: true, showSymbolLogo: true, showFloatingTooltip: false, width: '100%', height: '100%', tabs: [{ title: '관심 종목', symbols: stocks }] }, window.stQuoteColors()));
     box.appendChild(s);
   }
@@ -545,21 +577,33 @@
   }
 
   // ── 시작 ──────────────────────────────────────────────────
+  // 폰에서는 날짜·날씨·세계 시각을 머리띠 아래 하늘 칸(mDay)으로 옮긴다. PC 로 넓어지면 제자리로
+  var PAL_HINT = $('pcPalIn').placeholder;
+  function place() {
+    var today = $('pcToday'), clocks = $('pcClocks'), wx = $('pcWxBtn').parentNode;
+    if (MQ.matches) [today, clocks, wx].forEach(function (n) { $('pcCmd').parentNode.insertBefore(n, $('pcCmd')); });
+    else [today, wx, clocks].forEach(function (n) { $('mDay').appendChild(n); });
+    $('pcPalIn').placeholder = MQ.matches ? PAL_HINT : '서비스·도구·기사 제목'; // 폰에는 Esc 가 없다 (바깥을 누르면 닫힘)
+  }
+  var skyOn = false;
+  function startSky() { if (!skyOn && MQ.matches) { skyOn = true; sky(); } } // 폰은 바탕 지도를 그리지 않는다
+  function run(f) { try { f(); } catch (e) { console.error(e); } }            // 한 칸이 멈춰도 다른 칸은 나온다
   function start() {
     if (started) return; started = true;
-    buildLauncher(); tickClocks(); setInterval(tickClocks, 30000);
+    run(place); run(buildLauncher); run(tickClocks); setInterval(tickClocks, 30000);
     popup('pcWxBtn', 'pcWxPop', '.wx'); popup('pcOvBtn', 'pcOvPop', '.ovwrap');
     $('pcStockBtn').addEventListener('click', function () { if (typeof openStockModal === 'function') openStockModal(); });
-    bindKeys();
-    loadOps(); loadWeather(); loadBriefing(); loadFront(); loadCalendar(); loadSports();
-    renderMarket(typeof currentStocks !== 'undefined' ? currentStocks : []);
-    sky();
+    $('mLinksBtn').addEventListener('click', function () { if (typeof openLinksModal === 'function') openLinksModal(); });
+    $('mNewsMore').addEventListener('click', function () { var o = document.querySelector('#pc .brief').classList.toggle('open'); this.setAttribute('aria-expanded', String(o)); this.textContent = o ? '접기' : '5건 더 보기'; });
+    run(bindKeys);
+    [loadOps, loadWeather, loadBriefing, loadFront, loadCalendar, loadSports].forEach(run);
+    run(function () { renderMarket(typeof currentStocks !== 'undefined' ? currentStocks : []); });
+    run(function () { renderLinks(typeof currentLinks !== 'undefined' ? currentLinks : []); });
+    run(startSky);
     // 오래 켜 두는 탭: 30분마다 데이터 다시 읽기, 관제실은 5분마다
-    setInterval(function () { loadWeather(); loadBriefing(); loadFront(); loadCalendar(); loadSports(); }, 30 * 6e4);
+    setInterval(function () { [loadWeather, loadBriefing, loadFront, loadCalendar, loadSports].forEach(run); }, 30 * 6e4);
     setInterval(loadOps, 5 * 6e4);
   }
-  window.pcStart = start;
-  window.pcIsPC = function () { return MQ.matches; };
-  if (MQ.matches) start();
-  (MQ.addEventListener ? MQ.addEventListener.bind(MQ, 'change') : MQ.addListener.bind(MQ))(function () { if (MQ.matches) start(); else if (window.oldStart) window.oldStart(); });
+  start();
+  (MQ.addEventListener ? MQ.addEventListener.bind(MQ, 'change') : MQ.addListener.bind(MQ))(function () { closePops(); place(); startSky(); });
 })();

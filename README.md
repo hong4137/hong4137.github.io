@@ -31,7 +31,7 @@ SharkTalk 디자인 꾸러미 **`st-v1.1`** (`st-v1.css`, `favicon.svg`, `favico
 
 | 경로 | 역할 |
 |---|---|
-| `index.html` | 메인 대시보드 (날씨, 주식 위젯, 스포츠 카드, Quick Links) |
+| `index.html` | 메인 대시보드. 화면은 `pc.css`·`pc.js` 하나를 PC·폰이 함께 쓴다 (768px 미만은 `pc.css` 맨 아래 폰 묶음) |
 | `sports.json` | 스포츠 데이터 (자동 갱신, 직접 수정 금지) |
 | `scripts/update_sports.py` | 스포츠 데이터 수집 스크립트 (Actions가 실행) |
 | `manifest.json` / `sw.js` | PWA 설정 / Service Worker |

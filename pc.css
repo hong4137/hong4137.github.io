@@ -1,18 +1,12 @@
 /* ═══════════════════════════════════════════════════════════
-   메인 대시보드 PC 화면 (768px 이상) — 2026-11-19 개편
-   정본 시안: 통합 개발/대시보드개편/시안-v2.html
-   4칸 격자 하나: 위 줄(브리핑 2 · 시장 1 · UptoDate+일정 1) / 아래 스포츠 4장.
-   768px 미만은 이 파일이 아무것도 바꾸지 않는다 — 옛 화면 그대로.
+   메인 대시보드 (PC·폰 함께)
+   PC 정본 시안: 통합 개발/대시보드개편/시안-v2.html
+   PC 는 4칸 격자 하나: 위 줄(브리핑 · UptoDate · 시장 · 일정) / 아래 스포츠 4장.
+   폰(768px 미만)은 맨 아래 묶음에서 한 줄로 세운다. 폰에만 있는 것: .mday .tiles .mlinks #mNewsMore
    ═══════════════════════════════════════════════════════════ */
-#pc, #sky { display: none; }
-
-@media (min-width: 768px) {
-  /* 옛 화면 감추기 */
-  .mobile-header, .sidebar, .main-content, #sidebar-overlay { display: none !important; }
-  body { display: block !important; height: auto !important; overflow: auto !important; overflow-x: hidden !important; background: light-dark(var(--st-surface), var(--st-bg)) !important; }
-  #sky { display: block; }
-  #pc { display: flex; }
-}
+#pc { display: flex; }
+#sky, .mday, .tiles, .mlinks, #mNewsMore { display: none; }
+@media (min-width: 768px) { #sky { display: block; } }
 
 /* 2026-12-28: 색·글꼴은 디자인 꾸러미 st-v1.css 의 쓰임 이름(--st-*)을 옛 이름에 이어 쓴다. 모드는 기기 설정을 따른다. */
 #pc {
@@ -33,7 +27,7 @@
 @media (prefers-color-scheme: dark){
   #pc{--sky-base:#151411; --sky-day:4 47 84 150; --sky-grid:rgb(255 255 255 / .03); --sky-dot:#51B4F8; --sky-dot2:rgb(233 240 243 / .4)}
 }
-#pc > .launch,#pc > .grid4,#pc > .note{width:calc(100% - 32px);max-width:1408px;margin-inline:auto}
+#pc > .launch,#pc > .grid4,#pc > .mlinks,#pc > .note{width:calc(100% - 32px);max-width:1408px;margin-inline:auto}
 #pc *{box-sizing:border-box}
 #pc a{color:inherit;text-decoration:none}
 #pc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -207,6 +201,109 @@
 #pc .pal .none{color:var(--muted);cursor:default}
 #pc .sr{position:absolute;left:-9999px}
 #pc .note{margin:0;font-size:12px;color:var(--muted);text-align:right}
+
+/* ═══ 폰 (768px 미만) ═══ 누르는 곳은 높이 44px 이상 */
+@media (max-width:767.98px){
+  #pc{padding-bottom:24px;gap:10px}
+  #pc > .launch,#pc > .grid4,#pc > .mlinks,#pc > .note{width:calc(100% - 24px)}
+  #pc .st-head{height:var(--st-head-h)}
+  #pc .st-head > .top{gap:8px;padding-top:0;flex-wrap:nowrap}
+  #pc .st-brand{min-height:44px}
+  #pc .cmd{margin-left:0;flex:none;width:44px;min-width:0;height:44px;padding:0;justify-content:center;font-size:0;gap:0;order:2}
+  #pc .cmd svg{width:18px;height:18px}
+  #pc .cmd .kbd{display:none}
+  #pc #pcOpsTxt[data-s]{font-size:0}
+  #pc #pcOpsTxt[data-s]::after{content:attr(data-s);font-size:12px}
+  #pc .ops{height:44px;padding:0 10px;order:1;margin-left:auto}
+  #pc .st-service{flex:0 1 auto}
+
+  /* 오늘: 하늘 칸. 위 글자는 늘 잉크 */
+  #pc .mday{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;margin-top:-10px;padding:4px 16px 8px;color:var(--st-on-brand)}
+  #pc .mday .today{font-size:14px;color:inherit}
+  #pc .mday .wx{display:contents}
+  #pc .mday .wx-btn{justify-self:end;height:44px;padding:0 0 0 12px;border:0;color:inherit;font-size:14px;max-width:100%;white-space:nowrap}
+  #pc .mday .wx-btn .num{color:inherit!important}
+  #pc .mday .wx-btn b.num{font-size:18px}
+  #pc .mday .wx-btn::after{content:"";width:7px;height:7px;margin:-4px 2px 0 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  #pc .mday .wx-btn[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+  #pc .mday .wx-pop{position:static;grid-column:1/-1;order:2;width:auto;margin:2px 0 6px;color:var(--fg);box-shadow:none;border:0}
+  #pc .mday .clocks{grid-column:1/-1;order:3;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px}
+  #pc .mday .clock{padding:0;border:0;gap:5px}
+  #pc .mday .clock small,#pc .mday .clock .num{color:inherit}
+  #pc .mday .clock .num{font-size:14px}
+
+  /* 자주 쓰는 서비스 */
+  #pc .launch{padding:10px 8px;gap:0}
+  #pc .lrow{display:block}
+  #pc .lrow.pc-only{display:none}
+  #pc .lrow > .label{width:auto;padding:0 6px 4px}
+  #pc .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  #pc .tile{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:76px;padding:7px 1px 4px!important;border-radius:var(--st-r-md);text-align:center;-webkit-tap-highlight-color:transparent}
+  #pc .tile:active{background:var(--accent-soft)!important}
+  #pc .tile .ico{width:36px;height:36px;border-radius:10px}
+  #pc .tile .ico svg{width:20px;height:20px}
+  #pc .tile .nm{font-size:12px;line-height:1.2;letter-spacing:-.03em;max-width:100%;word-break:keep-all}
+  #pc #mAll .ico{background:var(--st-surface);color:var(--muted)}
+  #pc #mAll[aria-expanded="true"] svg{transform:rotate(180deg)}
+  #pc .clusters{display:none}
+  #pc .launch.all .clusters{display:grid;gap:10px;margin:8px 0 0;padding:10px 6px 2px;border-top:1px solid var(--line)}
+  #pc .cluster{gap:6px}
+  #pc .cluster > em{flex:0 0 100%;margin:0}
+  #pc .chip{height:44px;padding:0 12px 0 8px;font-size:14px}
+  #pc .chip .key{display:none}
+  #pc .ico.emo{background:none;font-size:16px;line-height:1}
+
+  #pc .grid4{grid-template-columns:minmax(0,1fr);gap:10px}
+  #pc .head{padding:8px 14px 4px;min-height:44px}
+  #pc .head > a.label{min-width:44px;display:flex;align-items:center;min-height:44px;margin:-6px 0}
+  #pc .market .head{padding-right:4px}
+  #pc .market .head button,#pc .mlinks .head button{width:44px;height:44px;margin:-6px 0;font-size:16px;color:var(--muted)}
+  #pc .mlinks .head{padding-right:4px}
+  #pc .mlinks .head button{margin-left:auto}
+
+  /* 외신: 한 줄씩. 다섯 건 먼저, 나머지 다섯은 눌러서 */
+  #pc .brief .tabs{margin:0 -4px}
+  #pc .tab{height:44px;padding:0 12px;font-size:13px;border-width:6px 0;border-radius:12px;background-clip:padding-box}
+  #pc .news a{min-height:44px;padding:0 2px;align-items:center}
+  #pc .news .t{font-size:14px}
+  #pc .brief:not(.open) .news li:nth-child(n+6){display:none}
+  #pc #mNewsMore{display:block}
+  #pc .more{padding:0 14px 4px}
+  #pc .more button,#pc .more a{display:flex;align-items:center;min-height:44px;font-size:13px}
+
+  /* 1면: 사진은 옆에 작게 */
+  #pc .utd{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-content:start}
+  #pc .utd > *{grid-column:1/-1}
+  #pc .utd-fig{grid-column:2;grid-row:1/span 2;margin:0;aspect-ratio:4/3;align-self:start}
+  #pc .utd-fig ~ b,#pc .utd-fig ~ span{grid-column:1}
+  #pc .utd .deck{-webkit-line-clamp:3;font-size:13px}
+
+  #pc .tv{flex:none;height:430px}
+  #pc .tvz{--s:.9}
+
+  #pc .cal li{min-height:44px;padding:0;align-items:center;grid-template-columns:36px minmax(0,1fr) auto}
+  #pc .cal .tt{font-size:14px;line-height:44px}
+
+  #pc .r{padding:9px 0;font-size:14px;grid-template-columns:76px minmax(0,1fr) auto}
+  #pc .f1{font-size:13px}
+  #pc .f1 .x{padding:6px 0}
+  #pc .foot{padding:0 4px 0 14px;flex-wrap:wrap}
+  #pc .foot > span{flex:1 1 0;font-size:13px}
+  #pc .foot button{min-width:56px;height:44px;font-size:13px}
+  #pc .ov-pop{position:static;flex:0 0 calc(100% - 10px);box-sizing:border-box;width:auto;max-height:none;margin:0 10px 10px 0;padding:0;border:0;box-shadow:none;background:none}
+  #pc .ov-row{grid-template-columns:52px minmax(0,1fr) auto;gap:2px 8px;padding:8px 0;font-size:13px}
+  #pc .ov-row > :nth-child(3){grid-column:2;grid-row:2}
+  #pc .ov-row > :nth-child(4){grid-column:3;grid-row:1;text-align:right}
+  #pc .ov-row > .st{grid-column:3;grid-row:2}
+
+  #pc .mlinks{display:block}
+  #pc .mlinks .chips{padding:2px 12px 14px;gap:6px}
+
+  #pc .pal-bg{padding:12px 12px 0}
+  #pc .pal input{height:52px}
+  #pc .pal ul{max-height:min(60vh,440px)}
+  #pc .pal li{min-height:44px;align-items:center;font-size:14px}
+}
 
 @media (min-width:768px) and (max-width:1180px){
   #pc .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
