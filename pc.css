@@ -238,7 +238,7 @@
   #pc .lrow.pc-only{display:none}
   #pc .lrow > .label{width:auto;padding:0 6px 4px}
   #pc .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
-  #pc .tile{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:5px 1px 3px!important;border-radius:var(--st-r-md);text-align:center;-webkit-tap-highlight-color:transparent}
+  #pc .tile{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:5px 4px 3px!important;border-radius:var(--st-r-md);text-align:center;-webkit-tap-highlight-color:transparent}
   #pc .tile:active{background:var(--accent-soft)!important}
   #pc .tile .ico{width:34px;height:34px;border-radius:10px}
   #pc .tile .ico svg{width:20px;height:20px}
