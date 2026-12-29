@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 14:16:02 KST",
+  "updated": "2026-12-29 10:33:27 KST",
   "hot_issues": [
     {
       "headline": "황희찬 1골 (FC Schalke 04 2-1 승) · 12.21",
@@ -54,17 +54,17 @@
       "team": "FC Porto",
       "recent": {
         "event": "Liga Portugal Betclic",
-        "opponent": "Famalicão",
-        "venue": "away",
-        "date": "12.22",
-        "team_score": 4,
-        "opponent_score": 3,
+        "opponent": "CD Nacional",
+        "venue": "home",
+        "date": "12.29",
+        "team_score": 3,
+        "opponent_score": 1,
         "result": "W",
-        "player_status": "DNP",
-        "minutes": 0,
+        "player_status": "PLAYED",
+        "minutes": 27,
         "goals": 0,
         "assists": 0,
-        "rating": null
+        "rating": 6.5
       },
       "next": null
     },
