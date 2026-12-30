@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 14:27:56 KST",
+  "updated": "2026-12-30 22:49:31 KST",
   "hot_issues": [
     {
       "headline": "엄지성 1골 1도움 (Swansea City 2-2 무) · 12.30",
@@ -89,7 +89,13 @@
         "assists": 0,
         "rating": 8.1
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "West Bromwich Albion",
+        "venue": "away",
+        "date": "01.02",
+        "time_kst": "00:00"
+      }
     },
     {
       "player": "오현규",
@@ -146,7 +152,13 @@
         "assists": 1,
         "rating": 8.9
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "Charlton Athletic",
+        "venue": "home",
+        "date": "01.02",
+        "time_kst": "00:00"
+      }
     },
     {
       "player": "조규성",
