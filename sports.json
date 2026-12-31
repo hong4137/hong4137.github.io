@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-31 14:29:20 KST",
+  "updated": "2026-12-31 23:00:50 KST",
   "epl": {
-    "matchday": 18,
+    "matchday": 19,
     "selected_round": 19,
     "display_matchday": "R19",
     "leader": "Arsenal",
@@ -120,9 +120,9 @@
     "record": "46-54",
     "rank": "-",
     "last": {
-      "opp": "Suns",
-      "result": "L",
-      "score": "107-110"
+      "opp": "Rockets",
+      "result": "W",
+      "score": "106-105"
     },
     "schedule": [
       {
@@ -276,7 +276,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-31 14:29:20 (KST)",
+      "🚀 [Start] 2026-12-31 23:00:50 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -285,7 +285,7 @@
       "\n⚽ [Step 1/5] Premier League 순위...",
       "   ✅ 1위: Arsenal",
       "   ✅ Top 4: Arsenal, Manchester City, Brighton & Hove Albion, Liverpool",
-      "   ✅ 현재 라운드: R18",
+      "   ✅ 현재 라운드: R19",
       "\n⚽ [Step 2/5] Premier League 경기 선정 (v2.4)...",
       "   [티어 우선순위]",
       "   T1. Big Match: Big 6 vs Big 6",
@@ -295,7 +295,7 @@
       "   T5. Early KO: 토요일 12:30 UK",
       "   T6. Leader: 1위 팀 포함",
       "   [최대 선정: 3경기]",
-      "   📋 전체: 30경기 (라운드: [18, 19, 20])",
+      "   📋 전체: 20경기 (라운드: [19, 20])",
       "   🎯 선정 대상: R19 (10경기)",
       "   📊 상태별: {'TIMED': 10}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
@@ -312,7 +312,7 @@
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   ✅ 전적: 46-54 | 순위: -",
-      "   ✅ 최근 경기: vs Suns L (107-110)",
+      "   ✅ 최근 경기: vs Rockets W (106-105)",
       "   ✅ 다음 일정: 2경기",
       "      🏠 01.03 vs Nets | 10:30 KST | Chase Center",
       "      🏠 01.07 vs Knicks | 12:00 KST | Chase Center",
