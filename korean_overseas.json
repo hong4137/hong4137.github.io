@@ -1,13 +1,17 @@
 {
-  "updated": "2026-12-29 10:33:27 KST",
+  "updated": "2026-12-31 08:22:23 KST",
   "hot_issues": [
+    {
+      "headline": "엄지성 1골 1도움 (Swansea City 2-2 무) · 12.30",
+      "detail": "Championship vs Queens Park Rangers | 90분 출전 | 평점 8.9"
+    },
     {
       "headline": "황희찬 1골 (FC Schalke 04 2-1 승) · 12.21",
       "detail": "Bundesliga vs Borussia M'gladbach | 82분 출전 | 평점 7.9"
     },
     {
-      "headline": "엄지성 1도움 (Swansea City 2-2 무) · 12.27",
-      "detail": "Championship vs Wolverhampton | 90분 출전 | 평점 6.6"
+      "headline": "배준호 1골 (Stoke City 3-0 승) · 12.30",
+      "detail": "Championship vs Bristol City | 90분 출전 | 평점 8.1"
     }
   ],
   "players": [
@@ -73,19 +77,25 @@
       "team": "Stoke City",
       "recent": {
         "event": "Championship",
-        "opponent": "Wrexham",
-        "venue": "home",
-        "date": "12.27",
-        "team_score": 1,
-        "opponent_score": 2,
-        "result": "L",
-        "player_status": "DNP",
-        "minutes": 0,
-        "goals": 0,
+        "opponent": "Bristol City",
+        "venue": "away",
+        "date": "12.30",
+        "team_score": 3,
+        "opponent_score": 0,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 90,
+        "goals": 1,
         "assists": 0,
-        "rating": null
+        "rating": 8.1
       },
-      "next": null
+      "next": {
+        "event": "Championship",
+        "opponent": "West Bromwich Albion",
+        "venue": "away",
+        "date": "01.02",
+        "time_kst": "00:00"
+      }
     },
     {
       "player": "오현규",
@@ -130,24 +140,24 @@
       "team": "Swansea City",
       "recent": {
         "event": "Championship",
-        "opponent": "Wolverhampton",
-        "venue": "away",
-        "date": "12.27",
+        "opponent": "Queens Park Rangers",
+        "venue": "home",
+        "date": "12.30",
         "team_score": 2,
         "opponent_score": 2,
         "result": "D",
         "player_status": "PLAYED",
         "minutes": 90,
-        "goals": 0,
+        "goals": 1,
         "assists": 1,
-        "rating": 6.6
+        "rating": 8.9
       },
       "next": {
         "event": "Championship",
-        "opponent": "Queens Park Rangers",
+        "opponent": "Charlton Athletic",
         "venue": "home",
-        "date": "12.30",
-        "time_kst": "04:45"
+        "date": "01.02",
+        "time_kst": "00:00"
       }
     },
     {

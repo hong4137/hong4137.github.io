@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-29 10:33:27 KST",
+  "updated": "2026-12-31 08:22:23 KST",
   "epl": {
     "matchday": 18,
-    "selected_round": 18,
-    "display_matchday": "R18",
+    "selected_round": 19,
+    "display_matchday": "R19",
     "leader": "Arsenal",
     "top4": [
       "Arsenal",
@@ -13,69 +13,105 @@
     ],
     "matches": [
       {
-        "match_id": 560719,
-        "home": "Tottenham",
-        "away": "Brighton & Hove Albion",
-        "kst_time": "12.30 04:30 (KST)",
-        "kst_iso": "2026-12-30T04:30+09:00",
-        "uk_time": "Tuesday 19:30 (UK)",
+        "match_id": 560731,
+        "home": "Manchester City",
+        "away": "Tottenham",
+        "kst_time": "01.04 01:30 (KST)",
+        "kst_iso": "2027-01-04T01:30+09:00",
+        "uk_time": "Sunday 16:30 (UK)",
         "local": "",
         "rules": [
-          "Challenger"
+          "Big Match",
+          "Prime Time"
         ],
-        "rule_str": "Challenger",
-        "matchday": 18,
-        "status": "TIMED",
+        "rule_str": "Big Match, Prime Time",
+        "matchday": 19,
+        "status": "SCHEDULED",
         "score": "-"
       },
       {
-        "match_id": 560712,
-        "home": "Fulham",
-        "away": "Arsenal",
-        "kst_time": "12.31 04:30 (KST)",
-        "kst_iso": "2026-12-31T04:30+09:00",
-        "uk_time": "Wednesday 19:30 (UK)",
+        "match_id": 560730,
+        "home": "Brighton & Hove Albion",
+        "away": "Manchester United",
+        "kst_time": "01.02 21:30 (KST)",
+        "kst_iso": "2027-01-02T21:30+09:00",
+        "uk_time": "Saturday 12:30 (UK)",
+        "local": "",
+        "rules": [
+          "Challenger",
+          "Early KO"
+        ],
+        "rule_str": "Challenger, Early KO",
+        "matchday": 19,
+        "status": "SCHEDULED",
+        "score": "-"
+      },
+      {
+        "match_id": 560725,
+        "home": "Arsenal",
+        "away": "Ipswich Town",
+        "kst_time": "01.03 00:00 (KST)",
+        "kst_iso": "2027-01-03T00:00+09:00",
+        "uk_time": "Saturday 15:00 (UK)",
         "local": "",
         "rules": [
           "Leader"
         ],
         "rule_str": "Leader",
-        "matchday": 18,
-        "status": "TIMED",
+        "matchday": 19,
+        "status": "SCHEDULED",
         "score": "-"
       }
     ],
     "selected_matches": [
       {
-        "match_id": 560719,
-        "home": "Tottenham",
-        "away": "Brighton & Hove Albion",
-        "kst_time": "12.30 04:30 (KST)",
-        "kst_iso": "2026-12-30T04:30+09:00",
-        "uk_time": "Tuesday 19:30 (UK)",
+        "match_id": 560731,
+        "home": "Manchester City",
+        "away": "Tottenham",
+        "kst_time": "01.04 01:30 (KST)",
+        "kst_iso": "2027-01-04T01:30+09:00",
+        "uk_time": "Sunday 16:30 (UK)",
         "local": "",
         "rules": [
-          "Challenger"
+          "Big Match",
+          "Prime Time"
         ],
-        "rule_str": "Challenger",
-        "matchday": 18,
-        "status": "TIMED",
+        "rule_str": "Big Match, Prime Time",
+        "matchday": 19,
+        "status": "SCHEDULED",
         "score": "-"
       },
       {
-        "match_id": 560712,
-        "home": "Fulham",
-        "away": "Arsenal",
-        "kst_time": "12.31 04:30 (KST)",
-        "kst_iso": "2026-12-31T04:30+09:00",
-        "uk_time": "Wednesday 19:30 (UK)",
+        "match_id": 560730,
+        "home": "Brighton & Hove Albion",
+        "away": "Manchester United",
+        "kst_time": "01.02 21:30 (KST)",
+        "kst_iso": "2027-01-02T21:30+09:00",
+        "uk_time": "Saturday 12:30 (UK)",
+        "local": "",
+        "rules": [
+          "Challenger",
+          "Early KO"
+        ],
+        "rule_str": "Challenger, Early KO",
+        "matchday": 19,
+        "status": "SCHEDULED",
+        "score": "-"
+      },
+      {
+        "match_id": 560725,
+        "home": "Arsenal",
+        "away": "Ipswich Town",
+        "kst_time": "01.03 00:00 (KST)",
+        "kst_iso": "2027-01-03T00:00+09:00",
+        "uk_time": "Saturday 15:00 (UK)",
         "local": "",
         "rules": [
           "Leader"
         ],
         "rule_str": "Leader",
-        "matchday": 18,
-        "status": "TIMED",
+        "matchday": 19,
+        "status": "SCHEDULED",
         "score": "-"
       }
     ]
@@ -84,25 +120,25 @@
     "record": "46-54",
     "rank": "-",
     "last": {
-      "opp": "Timberwolves",
-      "result": "W",
-      "score": "105-104"
+      "opp": "Suns",
+      "result": "L",
+      "score": "107-110"
     },
     "schedule": [
-      {
-        "opp": "Rockets",
-        "date": "12.31",
-        "kst_time": "12:00",
-        "local_time": "7:00 PM PT",
-        "location": "home",
-        "venue": "Chase Center",
-        "channel": ""
-      },
       {
         "opp": "Nets",
         "date": "01.03",
         "kst_time": "10:30",
         "local_time": "5:30 PM PT",
+        "location": "home",
+        "venue": "Chase Center",
+        "channel": ""
+      },
+      {
+        "opp": "Knicks",
+        "date": "01.07",
+        "kst_time": "12:00",
+        "local_time": "7:00 PM PT",
         "location": "home",
         "venue": "Chase Center",
         "channel": ""
@@ -240,7 +276,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2026-12-29 10:33:27 (KST)",
+      "🚀 [Start] 2026-12-31 08:22:23 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -259,24 +295,28 @@
       "   T5. Early KO: 토요일 12:30 UK",
       "   T6. Leader: 1위 팀 포함",
       "   [최대 선정: 3경기]",
-      "   📋 전체: 25경기 (라운드: [18, 19, 20])",
-      "   🎯 선정 대상: R18 (10경기)",
+      "   📋 전체: 30경기 (라운드: [18, 19, 20])",
+      "   🎯 선정 대상: R19 (10경기)",
       "   📊 상태별: {'TIMED': 10}",
+      "   🔄 라운드 변경: R18 → R19 (새로 선정)",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
-      "   📌 기존 선정 유지 (R18)",
-      "      ⏳ Tottenham vs Brighton & Hove Albion [TIMED] -",
-      "      ⏳ Fulham vs Arsenal [TIMED] -",
-      "   ✅ 기존 선정 유지: 2경기 (R18)",
+      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
+      "   🏆 R19에서 3경기 선정:",
+      "      • [T1] Manchester City vs Tottenham [Big Match, Prime Time] 01.04 01:30 (KST)",
+      "      • [T3] Brighton & Hove Albion vs Manchester United [Challenger, Early KO] 01.02 21:30 (KST)",
+      "      • [T6] Arsenal vs Ipswich Town [Leader] 01.03 00:00 (KST)",
+      "   ✅ 새로 선정됨: 3경기 (R19)",
       "\n🏀 [Step 3/5] NBA Warriors (balldontlie.io API)...",
       "   🚨 Serper API 크레딧 소진 — 검색 기반 데이터(LAFC 등 API 미지원 항목) 수집이 전면 중단됩니다. https://serper.dev 에서 크레딧 충전 필요. body={\"message\":\"Not enough credits\",\"statusCode\":400}",
       "   ✅ 전적: 46-54 | 순위: -",
-      "   ✅ 최근 경기: vs Timberwolves W (105-104)",
+      "   ✅ 최근 경기: vs Suns L (107-110)",
       "   ✅ 다음 일정: 2경기",
-      "      🏠 12.31 vs Rockets | 12:00 KST | Chase Center",
       "      🏠 01.03 vs Nets | 10:30 KST | Chase Center",
+      "      🏠 01.07 vs Knicks | 12:00 KST | Chase Center",
       "\n🏎️ [Step 4/5] F1 (v2.5: 순위 + 세부 스케줄)...",
       "   [F1] 드라이버 순위 조회...",
       "      ✅ 순위 직접 파싱 성공 (www.formula1.com): 22명",
@@ -300,7 +340,7 @@
       "      Recent: ATP Finals vs Alexander Zverev W (6-2, 7-6) | Nov 23",
       "      Next: - | - | TBD",
       "\n🌍 [Step 6] 해외파 코리안리거 돋보기...",
-      "   ✅ 해외파 9명 수집, 핫이슈 2건",
+      "   ✅ 해외파 9명 수집, 핫이슈 3건",
       "   ℹ️ All-Star 표시 기간 아님 (표시: 2026-02-13 ~ 2026-02-17)",
       "\n💾 [Save] 데이터 저장..."
     ]
