@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 23:40:33 KST",
+  "updated": "2027-01-02 08:21:08 KST",
   "epl": {
     "matchday": 19,
     "selected_round": 19,
@@ -9,7 +9,7 @@
       "Arsenal",
       "Manchester City",
       "Brighton & Hove Albion",
-      "Liverpool"
+      "Leeds United"
     ],
     "matches": [
       {
@@ -215,7 +215,7 @@
     "has_gemini_key": true,
     "has_balldontlie_key": true,
     "logs": [
-      "🚀 [Start] 2027-01-01 23:40:33 (KST)",
+      "🚀 [Start] 2027-01-02 08:21:08 (KST)",
       "   Data Sources:",
       "   - EPL: Football-Data.org ✅",
       "   - NBA: balldontlie.io ✅",
@@ -223,7 +223,7 @@
       "   - AI Parse: Claude claude-haiku-5-5 ✅",
       "\n⚽ [Step 1/5] Premier League 순위...",
       "   ✅ 1위: Arsenal",
-      "   ✅ Top 4: Arsenal, Manchester City, Brighton & Hove Albion, Liverpool",
+      "   ✅ Top 4: Arsenal, Manchester City, Brighton & Hove Albion, Leeds United",
       "   ✅ 현재 라운드: R19",
       "\n⚽ [Step 2/5] Premier League 경기 선정 (v2.4)...",
       "   [티어 우선순위]",
@@ -269,7 +269,7 @@
       "      Recent: ATP Finals vs Alexander Zverev W (6-2, 7-6) | Nov 23",
       "      Next: Australian Open | - | Jan 18",
       "\n🌍 [Step 6] 해외파 코리안리거 돋보기...",
-      "   ✅ 해외파 9명 수집, 핫이슈 3건",
+      "   ✅ 해외파 9명 수집, 핫이슈 2건",
       "   ℹ️ All-Star 표시 기간 아님 (표시: 2026-02-13 ~ 2026-02-17)",
       "\n💾 [Save] 데이터 저장..."
     ]

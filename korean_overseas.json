@@ -1,17 +1,13 @@
 {
-  "updated": "2027-01-01 23:40:33 KST",
+  "updated": "2027-01-02 08:21:08 KST",
   "hot_issues": [
-    {
-      "headline": "엄지성 1골 1도움 (Swansea City 2-2 무) · 12.30",
-      "detail": "Championship vs Queens Park Rangers | 90분 출전 | 평점 8.9"
-    },
     {
       "headline": "황희찬 1골 (FC Schalke 04 2-1 승) · 12.21",
       "detail": "Bundesliga vs Borussia M'gladbach | 82분 출전 | 평점 7.9"
     },
     {
-      "headline": "배준호 1골 (Stoke City 3-0 승) · 12.30",
-      "detail": "Championship vs Bristol City | 90분 출전 | 평점 8.1"
+      "headline": "엄지성 1골 (Swansea City 3-1 승) · 01.02",
+      "detail": "Championship vs Charlton Athletic | 89분 출전 | 평점 9.2"
     }
   ],
   "players": [
@@ -32,7 +28,13 @@
         "assists": 0,
         "rating": 7.9
       },
-      "next": null
+      "next": {
+        "event": "Bundesliga",
+        "opponent": "Eintracht Frankfurt",
+        "venue": "away",
+        "date": "01.09",
+        "time_kst": "23:30"
+      }
     },
     {
       "player": "이재성",
@@ -51,7 +53,13 @@
         "assists": 0,
         "rating": 6.8
       },
-      "next": null
+      "next": {
+        "event": "Bundesliga",
+        "opponent": "Borussia Dortmund",
+        "venue": "away",
+        "date": "01.09",
+        "time_kst": "04:30"
+      }
     },
     {
       "player": "황인범",
@@ -77,24 +85,24 @@
       "team": "Stoke City",
       "recent": {
         "event": "Championship",
-        "opponent": "Bristol City",
-        "venue": "away",
-        "date": "12.30",
-        "team_score": 3,
-        "opponent_score": 0,
-        "result": "W",
-        "player_status": "PLAYED",
-        "minutes": 90,
-        "goals": 1,
-        "assists": 0,
-        "rating": 8.1
-      },
-      "next": {
-        "event": "Championship",
         "opponent": "West Bromwich Albion",
         "venue": "away",
         "date": "01.02",
-        "time_kst": "00:00"
+        "team_score": 0,
+        "opponent_score": 1,
+        "result": "L",
+        "player_status": "PLAYED",
+        "minutes": 78,
+        "goals": 0,
+        "assists": 0,
+        "rating": 6.3
+      },
+      "next": {
+        "event": "Championship",
+        "opponent": "Derby County",
+        "venue": "home",
+        "date": "01.16",
+        "time_kst": "21:30"
       }
     },
     {
@@ -140,24 +148,24 @@
       "team": "Swansea City",
       "recent": {
         "event": "Championship",
-        "opponent": "Queens Park Rangers",
-        "venue": "home",
-        "date": "12.30",
-        "team_score": 2,
-        "opponent_score": 2,
-        "result": "D",
-        "player_status": "PLAYED",
-        "minutes": 90,
-        "goals": 1,
-        "assists": 1,
-        "rating": 8.9
-      },
-      "next": {
-        "event": "Championship",
         "opponent": "Charlton Athletic",
         "venue": "home",
         "date": "01.02",
-        "time_kst": "00:00"
+        "team_score": 3,
+        "opponent_score": 1,
+        "result": "W",
+        "player_status": "PLAYED",
+        "minutes": 89,
+        "goals": 1,
+        "assists": 0,
+        "rating": 9.2
+      },
+      "next": {
+        "event": "Championship",
+        "opponent": "West Ham United",
+        "venue": "away",
+        "date": "01.16",
+        "time_kst": "05:00"
       }
     },
     {
